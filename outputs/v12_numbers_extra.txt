@@ -1,0 +1,66 @@
+== Closed forms (Sec. II.C, III.A, App. A)
+C_b(conformal) = 2 pi^3/7 zeta(3) = 7.3698;  Q_conf = 4 pi^3/21 zeta(3) = 4.9132
+7 zeta(3)/(4 pi^(5/2)) = 0.120251  (coefficient of Patel et al. 2018)
+conformal I_w = 2 int x/(e^x+1) = 1.644934 vs pi^2/6 = 1.644934;  b = 1 + 3 I_w/pi^2 = 1.5000
+overshooting spectrum 1-e^-x+0.3 x e^(1-x): I_w = -0.6310, b = 0.8082, eta = 1.237
+
+== Table I: R_opt = 2 C_b/pi
+  tanh(x/2)          beta=2.00  C_b=7.37  R_opt=4.69
+  x^2/(0.6^2+x^2)    beta=2.60  C_b=9.47  R_opt=6.03
+  1-e^-x             beta=2.77  C_b=9.98  R_opt=6.35
+  tanh x             beta=3.14  C_b=11.26  R_opt=7.17
+  1-e^(-x/0.7)       beta=3.38  C_b=12.03  R_opt=7.66
+  min(1,x)           beta=3.44  C_b=12.28  R_opt=7.82
+  min(1,x/0.8)       beta=3.87  C_b=13.68  R_opt=8.71
+  arctan r=1.104     beta=2.00  C_b=7.28  R_opt=4.64
+  arctan r=0.45      beta=3.35  C_b=11.84  R_opt=7.54
+  arctan r=0.30      beta=4.04  C_b=14.13  R_opt=9.00
+arctan spectrum with beta = 2: r = 1.104
+
+== Local charge response (Fig. 2b, Sec. V)
+conformal half-plateau: x = 2 artanh(1/2) = 1.099
+boson: chi''/omega at low frequency = 4/(pi r) x conformal = 2.83 at r = 0.45;  falls to half at omega = 2.33 r T = 1.05 T
+
+== Inelastic Lorenz ratio L/L0 = (3/pi^2) <x^2 tau>/<tau> (Sec. V, Table II)
+  conformal: 0.713
+  arctan r=0.6: 0.764
+  arctan r=0.45: 0.779
+  arctan r=0.3: 0.798
+  arctan at beta = 2 (r = 1.104): 0.731
+  conformal with elastic scattering, rho0/rho = 0.5: 0.819
+
+== Eq. (Qlab) prefactor: pi e^2 kB N_A/(3 hbar), Asq in Ohm/K, B in mJ/K^2/mol
+  2.119
+
+== Large-M saddle tables (App. C) from data/universal_curves.json
+  Ec1.0_u1000: r at gamma T/E_L = 1e-5,1e-4,1e-3,1e-2: 0.348, 0.400, 0.476, 0.603
+  Ec1.0_u1: r at gamma T/E_L = 1e-5,1e-4,1e-3,1e-2: 0.299, 0.333, 0.379, 0.442
+  Ec1.0_u0.3: r at gamma T/E_L = 1e-5,1e-4,1e-3,1e-2: 0.230, 0.248, 0.268, 0.293
+  Ec0.3_u1000: r at gamma T/E_L = 1e-5,1e-4,1e-3,1e-2: 0.364, 0.422, 0.511, 0.672
+  Ec3.0_u1000: r at gamma T/E_L = 1e-5,1e-4,1e-3,1e-2: 0.341, 0.389, 0.460, 0.573
+  direct saddle solve at Ec = E_L (Table saddle, all rows incl. u rho = 3 and 10; same equation as universal_thermal_mass.py):
+   u rho = 0.3: 0.230, 0.248, 0.268, 0.293
+   u rho = 1: 0.299, 0.333, 0.379, 0.442
+   u rho = 3: 0.330, 0.374, 0.437, 0.534
+   u rho = 10: 0.342, 0.392, 0.463, 0.580
+   u rho = 1000: 0.348, 0.400, 0.476, 0.603
+  reservoir (Sec. III.D): fixed amplitude at T/E_L0 = 5e-4, damping c_L + c_R = c_L/eta, so gamma T/E_L = 5e-4/eta:
+   eta=1: beta=3.35, eta=0.5: beta=3.26, eta=0.1: beta=3.00, eta=0.02: beta=2.69
+
+== Esterlis et al. closed form r = pi W0(l/pi)/l (App. C)
+  l = 5.57: r = 0.450;  a0/T = 2 pi e^(l - gamma_E) = 926
+
+== Two-band SYK (Sec. III.A, App. D)
+  analytic lambda: U=0.17: 0.2076, U=0.3: 0.6465, U=0.5: 1.7959, U=0.3,Uf=0.1: 0.3233
+  U=0.17: alpha(T) from 1.470 at T=2.80e-03 to 1.527 at T=1.25e-04; alpha_0 = 1.5300 (spread 4.7e-05)
+  U=0.3: alpha(T) from 4.558 at T=2.80e-03 to 4.756 at T=1.25e-04; alpha_0 = 4.7647 (spread 3.3e-05)
+  U=0.5: alpha(T) from 12.512 at T=2.80e-03 to 13.203 at T=1.25e-04; alpha_0 = 13.2351 (spread 1.5e-05)
+
+== Yukawa-SYK model constants (Sec. III.C, App. E)
+  g^2=10: lambda = g^2 N0 rho_b = 0.507, c = pi g^2 N0^2 = 12.73
+  g^2=20: lambda = g^2 N0 rho_b = 1.013, c = pi g^2 N0^2 = 25.46
+  gamma_b (semicircle, D=1) = 2 pi/3 = 2.0944;  Chowdhury split: gamma_b lambda(U=0.3) = 1.354, analytic B = 1.5 x that = 2.031
+
+== Direct check of b = 3/2 with Eq. (F2) and the digamma kernel (App. B)
+  conformal: log slope B = 2 dG/dlnT = 9.870  (predicted 9.870)
+  flat: log slope B = 2 dG/dlnT = 6.580  (predicted 6.580)

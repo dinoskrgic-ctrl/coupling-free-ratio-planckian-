@@ -1,177 +1,66 @@
-# Reproducibility package for the v6 Letter
+# Coupling-free ratio for Planckian strange metals: reproducibility package (paper v12)
+
+Code and data for "Planckian dissipation per unit critical entropy: a coupling-free probe of strange metals" (D. Škrgić).
+
+- Preprint (earlier version): https://arxiv.org/pdf/2610.35939
+- Current manuscript source: `paper/entropy_v12.tex` with `paper/refs_v12.bib` (REVTeX 4.2). What changed since the preprint version is in `CHANGES_v12.md`.
+- The v6 package that this repository held before is in the git history (commit `8e0ddf5`).
+
+Claude (Anthropic) assisted with building this repository.
 
 
-Claude Opus 5.5 assisted with the code writing and repository formation.
+`bash run_all.sh` reruns every computed number and figure of `paper/entropy_v12.tex` in about 5.5 minutes on one core. The slowest step is the van Hove band, at about 3 minutes.
+- Each script writes its printout to `outputs/<name>.txt`. `outputs/RUNTIMES.tsv` has the time and status of each step, and `outputs/ENVIRONMENT.txt` the Python and library versions.
+- Figures go to `figures/`, and the ones the paper uses are then copied into `paper/`, next to `entropy_v12.tex`, so the paper compiles with the regenerated figures.
+- The last step, `check_numbers.py`, compares every number in the paper with the outputs.
+- **NUMBERS.md** maps each result of the paper to its script and output file. Start there.
 
+## Coverage check
+`outputs/check_numbers.txt` gives these counts:
+- **421 distinct numbers in the paper.** This counts every decimal and every integer above 12. Small integers are left out, because most are counts, dates or equation labels.
+- **412 reproduced.** Each of these is printed by some output file to the precision the paper uses.
+- **9 not computed.** These are published inputs, conditions and identifiers, listed with reasons in `check_numbers.py`.
+- **0 unexplained.**
 
-This package is for "Planckian dissipation per unit critical entropy as a coupling-free probe of the strange-metal bath":
+The check matches by value, so a coincidental match is possible. NUMBERS.md gives the intended source for each result. It also lists the few values that come from hand calculations in the earlier audit and are not recomputed here (other materials, and one Nd-LSCO bound).
 
-Preprint is out: https://arxiv.org/pdf/2610.35939 
+## Fast and full modes
+The fast mode is `bash run_all.sh`. It recomputes everything that takes minutes. It refits the saved large solves:
+- the two-band SYK arrays in `syk_two_band/out`;
+- the Chowdhury split arrays in `chowdhury_split/`;
+- the Yukawa-SYK Green's functions and free energies in `ysyk_direct/out`;
+- the 30 lattice saddles in `uniform_coupling/inputs`.
 
-The script regenerates every computed number and every figure used in the work. Numbers that were read from published papers, rather than computed, are listed under [Literature inputs](#literature-inputs) with their sources.
+`FULL=1 bash run_all.sh` also redoes those solves from scratch, and overwrites the saved arrays:
 
-## Quick start
+| Solve | Time | Memory |
+|---|---|---|
+| Two-band SYK (`syk_two_band/run_syk.sh --full`) | several CPU hours | 1-2 GB |
+| Chowdhury split, U = 0.3 and 0.17 | about an hour per U | |
+| Full Yukawa-SYK, g² = 10 at dt = 0.02 and 0.01, and g² = 20 | about a day of CPU in total | 2-4 GB per process |
+| Uniform-coupling lattice points (`q_point.py`, `q_pk.py` per saddle) | not timed in this package | |
 
-```bash
-pip install numpy scipy matplotlib SciencePlots pymupdf   # pymupdf only for DOWNLOAD=1
-cd repro
-bash run_all.sh                 # about 50 s; uses the curves already extracted into data/
-DOWNLOAD=1 bash run_all.sh      # first fetches the three arXiv files and re-extracts every published curve
-FULL=1 bash run_all.sh          # also re-solves the two-band SYK model (several CPU hours, 1-2 GB RAM)
-```
+The 30 lattice saddles in `uniform_coupling/inputs` come from the correlated-paper lattice code (`tb.py` is its band). They are inputs here and are not regenerated.
 
-Call the scripts through `bash`, not `./`. On some shared or network mounts the execute bit is missing.
-
-Every Python step runs as `python3 -I -B`:
-- `-I` means the user site and `PYTHONPATH` are ignored. Each script adds its own folder to `sys.path`.
-- `-B` means no `__pycache__` is written.
-
-### What a run writes
-
-- `outputs/*.txt`
-- `data/universal_curves.json`
-- `data/drift_summary.json`
-- `data/michon2019_B_fits.json`
-- The figures, as PDF and PNG, in the folder above this one, next to the `.tex` files.
-
-A rerun on 2026-10-21 reproduced `outputs/v6_numbers.txt`, `drift_test.txt`, `band_dos.txt` and `figS_syk_table.txt` identically.
-
-### Tested with
-
-| Package | Version |
-|---|---|
-| Python | 3.13.16 |
-| numpy | 2.5.3 (≥ 2.0 is needed, for `np.trapezoid`) |
-| scipy | 1.18.1 |
-| matplotlib | 3.11.2 |
-| SciencePlots | 2.2.2 |
-| PyMuPDF | 2.0 |
-
-### Figure style
-
-The figures use the SciencePlots style `["science", "no-latex"]`, so they need no TeX installation. If you have LaTeX, set `STYLE = ["science"]` at the top of `scripts/make_figures_v6.py`. The fonts will then match the paper exactly.
-
-All figures are single-column (3.375 in wide) and carry no titles; the captions in the `.tex` files describe them.
+## Requirements
+- Python 3.11 or later (tested with 3.13), numpy 2.0 or later, scipy and matplotlib.
+- SciencePlots (`pip install SciencePlots`), for the figure style only.
+- Optional: the `extract_*.py` scripts re-digitize the published curves. They need PyMuPDF and the arXiv PDFs of the cited papers. Without them, the shipped curves in `data/` are used.
+- Optional: `extra/refcheck.py` checks the references against Crossref and arXiv. It needs network access.
 
 ## Layout
-
-```
-repro/
-  run_all.sh                     the whole pipeline
-  scripts/
-    bath.py                      shared bath functionals: beta = S(0), C_b, arctan table, optical model
-    extract_michon2023_fig2.py   Michon et al. 2023 Figs. 2a (rho) and 2b (optical rate) from the arXiv source fig02.pdf
-    extract_legros2019_fig1.py   Legros et al. 2019 Fig. 1b (LSCO p=0.23, 48 T) and 1c (Nd-LSCO p=0.24, 33 T)
-    extract_michon2019_curves.py Michon et al. 2019 Figs. 2d, 3d (C_el/T of Eu- and Nd-LSCO)
-    fit_michon2019_B.py          logarithmic fits C/T = B ln(T0/T)
-    universal_thermal_mass.py    large-M thermal-mass saddle of the self-damped field (beta, C_b, delta, drift)
-    band_dos.py                  band systematic of gamma_b and (m/m_e)K for LSCO-type bands at n = 0.76
-    drift_test_v6.py             predicted resistivity exponent n vs power-law fits to three published curves
-    v6_numbers.py                every computed number, by section -> outputs/v6_numbers.txt
-    make_figures_v6.py           fig1_map, fig2_field, fig3_data, figS_spectra, figS_exponents, figS_materials, figS_drift
-    make_figS_syk_v6.py          figS_syk and outputs/figS_syk_table.txt
-  syk_two_band/                  large-N two-band SYK solver (Matsubara free energy + real-axis Kubo rate)
-    run_syk.sh                   --quick (default) re-fits the saved out/*.npy arrays; --full re-solves (hours)
-    out/                         saved free energies F_*.npy, Kubo rates real_alpha*.npy, solver logs
-  data/                          extracted curves and computed tables (provenance below)
-  outputs/                       text outputs of the last run
-  v4_checks/                     (zip only) the archived v4 package, for the inherited numbers listed below
-```
-
-## Where each number comes from
-
-### Letter
-
-| Item | Script | Output |
-|---|---|---|
-| C_b ≃ 3.6β (3.48–3.76), R_opt = 2C_b/π | `v6_numbers.py` (uses `bath.py`) | `v6_numbers.txt` § S2–S3 |
-| Q_conf = 4.913, b = 3/2 | `v6_numbers.py` | § S4 |
-| Two-band SYK: Q/Q_conf = 1.0020–1.0024 | `syk_two_band/` + `make_figS_syk_v6.py` | `figS_syk_table.txt` |
-| Field: δ = 0.007–0.074, η = 0.93–0.99; floor β ≥ 2.8 (2.8–3.8); Q ≈ 9–13 (up to 15.5); drift 0.1–0.5 per decade | `universal_thermal_mass.py` | `universal_thermal_mass.txt`, `v6_numbers.txt` § S5 |
-| Field identity B = γ_b λ | algebra, SM Eq. (S8) | `v6_numbers.txt` § S5 (stated) |
-| LSCO slope 0.616–0.635, λ = 0.40 | `extract_michon2023_fig2.py`, `v6_numbers.py` | § S6 |
-| LSCO R_opt 8.0–9.1; C_b, r and β by both routes | `v6_numbers.py` | § S6 |
-| LSCO Q = 8.8–10.1 (7.8–11.7); η = 0.70 / 0.81 | `v6_numbers.py` | § S6 |
-| Band factors 0.87–2.0 | `band_dos.py` | `band_dos.txt`, `v6_numbers.txt` § S6 |
-| Eu-LSCO B = 2.63, power law T^-0.17; Nd-LSCO B = 2.87 above 2 K | `fit_michon2019_B.py` | `fit_michon2019_B.txt`, `v6_numbers.txt` § S7 |
-| Nd-LSCO η, both routes and conformal | `v6_numbers.py` | § S7 |
-| Drift: predicted n and the three fits | `drift_test_v6.py` | `drift_test.txt`, `v6_numbers.txt` § S8 |
-| Figs. 1–3 | `make_figures_v6.py` | `../fig1_map`, `../fig2_field`, `../fig3_data` |
-
-### Supplemental Material
-
-Most SM numbers come from the same scripts and outputs as the Letter. The following come from the archived v4 package, which is unchanged and is included in the zip as `v4_checks/`:
-
-| SM item | Archived script (in `v4_checks/`) |
+| Folder | Contents |
 |---|---|
-| S4: digamma-kernel log slopes 9.873 and 6.579 | `conformal/entropy_dissipation_ratio.py` |
-| S5: reservoir route, β = 3.35 / 3.26 / 3.00 / 2.69 at η = 1 / 0.5 / 0.1 / 0.02 | `toy_models/toy_two_damping.py` |
-| S7: Nd-LSCO Q at B = 3.23 (7.41 ± 1.22 in-plane, 4.07 ± 1.45 ADMR), rescaled by `v6_numbers.py` to B = 2.87 | `conformal/stress_tests.py`, `conformal/entropy_dissipation_ratio.py` |
-| S7: Sr₃Ru₂O₇ Q = 4.7 (3.7–6.1) | `q_survey/sr327_band.py` |
-| S7: Kondo-lattice Q values | `q_survey/q_survey.py` |
-| S11: Lorenz ratios 0.713, 0.76–0.80, 0.731 and 0.82 | `shapes/lorenz_shape.py`, `added_checks/manuscript_numbers.py` |
-| S11: χ''/ω half point 2.33 r | `added_checks/v4_numbers.py`, item (e) |
-| S12: spin fluctuations at r = 2.9 give R_opt ≈ 2.3 | `added_checks/v4_numbers.py`, item (f) |
-| S12: pair-fluctuation share ≤ 30% | `failed_attempts/pair_fluctuations.py` |
+| `scripts/`, `scripts/extra/` | Bath functionals (`bath.py`), field saddle, LSCO analysis, figures, `v12_numbers_extra.py` (closed forms, Lorenz ratios, reservoir, saddle tables, digamma check), `lsco_bounds.py` (combined LSCO bounds) |
+| `syk_two_band/` | Two-band SYK solver and saved arrays (Sec. III.A, App. D). Includes the 30 real-axis self-energies `out/Sc_*.npy` (about 70 MB), which `FULL=1` rewrites. |
+| `chowdhury_split/` | Term-by-term free energy, Tr ln, Tr ΣG and Φ (App. B) |
+| `ysyk_direct/` | Full large-N Yukawa-SYK solution, solver, analysis and saved runs (Sec. III.C, App. E). `RESULTS.md` is the run report. |
+| `uniform_coupling/` | Random plus uniform coupling on the lattice (Sec. III.D). `RESULTS.md` is the run report. |
+| `data/` | Digitized published curves: Michon 2019 C/T, Michon 2023 Fig. 2, Legros 2019 Fig. 1, and the saddle curves `universal_curves.json` (regenerated by the run) |
+| `paper/` | The v12 source that `check_numbers.py` reads, and its bibliography |
+| `outputs/`, `figures/` | Results of the last run |
 
-Run them with `bash v4_checks/run_all.sh`. Its SYK step reports FAIL because `syk_two_band/` lives at the top level of this package; the rest runs.
-
-That archive's `data/michon2023_fig2b_curves.json` is the old extraction. Its zero sits 0.91 too high in ħ/τk_BT (see below). Only slopes were ever taken from it. The corrected file is `data/michon2023_fig2b_curves.json` in this package.
-
-### Not scripted
-
-The CeCoIn₅ estimate b ≈ 17 (13–29), or 2–7 under other input choices (SM S7), is a hand estimate. It uses the terahertz data of Pracht et al. (arXiv:2604.10621), B at 5 T and γ_b = 3.3 mJ K⁻² mol⁻¹. The working is in the project note `bath-realizations/12_two_b_tests.md`.
-
-## Data provenance
-
-| File | Source | Extraction and checks |
-|---|---|---|
-| `data/michon2023_fig2b_curves.json` | Michon et al., *Nat. Commun.* **14**, 3033 (2023), arXiv:2205.04030, Fig. 2b | See [the Michon 2023 extraction](#the-michon-2023-extraction) below |
-| `data/michon2023_fig2a_rho.json` | same paper, Fig. 2a (ρ at 0 and 16 T) | Same calibration as Fig. 2b. Check: the dashed guide line comes out as ρ = 13.5 + 0.629 T µΩ cm, against the quoted slope 0.63 |
-| `data/legros2019_fig1_rho.json` | Legros et al., *Nat. Phys.* **15**, 142 (2019), arXiv:1805.02512v1, page index 10 | See [the Legros 2019 extraction](#the-legros-2019-extraction) below |
-| `data/michon2019_curves.json` | Michon et al., *Nature* **567**, 218 (2019), arXiv:1804.08502, Figs. 2d and 3d (page indices 9 and 11) | Stroke points selected by colour, with axes calibrated at y = 0 and 25 mJ K⁻² mol⁻¹ and x = 1 and 10 K. Check: the reference lines come out at 4.14 and 3.62, against 4.2 and 3.6 in the paper. About 3,700 points per curve |
-| `data/michon2019_B_fits.json` | derived | `fit_michon2019_B.py` |
-| `data/universal_curves.json` | computed | `universal_thermal_mass.py` (no experimental input) |
-| `data/drift_summary.json` | derived | `drift_test_v6.py` |
-| `syk_two_band/out/*` | computed | SYK solvers. The 2²¹-point real-axis self-energies `Sc_*.npy` are not included: they are written by `--full` but not needed to re-fit |
-
-### The Michon 2023 extraction
-
-- The curves are vector paths of the arXiv source file `fig02.pdf`: 8 curves, 50–300 K, identified by legend colour. The 40 K curve leaves the frame.
-- The axes are calibrated on the frame lines and major tick marks: x from 263.97 to 434.04 pt for 0–100, and y from 176.80 to 6.73 pt for 0–70.
-- **An earlier extraction, whose code was lost, put the zero at the centre of the "0" label.** That is 2.2 pt below the axis, which made every rate 0.91 too high. Slopes were unaffected.
-
-### The Legros 2019 extraction
-
-- **Panel c** (Nd-LSCO, p = 0.24, 33 T; Daou et al. 2009) is a vector curve of 3,246 points. It is calibrated on tick marks: x from 131.40 to 272.88 pt for 0–40 K, and y from 387.72 to 329.64 pt for 0–15 µΩ cm.
-- **Panel b** (LSCO, p = 0.23, 48 T; Cooper et al. 2009) is 16 orange dots of width 3.3–3.5 pt. It is calibrated with x from 363.24 to 512.40 pt for 0–30 K, and y from 220.44 to 100.92 pt for 0–30 µΩ cm.
-
-## Literature inputs
-
-These are read from the text or figures of published papers and typed into the scripts. They are in `INPUTS` in `scripts/v6_numbers.py` and at the top of `scripts/make_figures_v6.py`.
-
-| Input | Value | Source |
-|---|---|---|
-| Band Sommerfeld coefficient of LSCO at p = 0.24 | γ_b = 3.89 mJ K⁻² mol⁻¹ (t′/t = −0.17, m_b = 2.76 m_e) | Michon 2023, tight-binding band |
-| Zero-frequency rate, optics | ħ/τ(0)k_BT = 5 | Michon 2023, text |
-| Zero-frequency rate, dc | 5.7 | Michon 2023: A = 0.63 µΩ cm/K with their conversion 5 ↔ 0.55 |
-| Coupling from the optical mass logarithm | λ = 0.46 | 2 × Michon 2023's g = 0.23 |
-| Logarithmic coefficient of LSCO | B = 2.2 ± 0.3 mJ K⁻² mol⁻¹ | Girod et al. 2021 |
-| Release ratio | 1.47–1.66 | α / (C_b,conf × 0.46) with α = 5–5.7; the same as C_b = α/λ at λ = 0.46 |
-| Nd-LSCO in-plane slope | A₁□ = 7.4 ± 0.8 Ω/K | Daou 2009 / Legros 2019 |
-| Nd-LSCO ADMR rate and band | ADMR rate and band as published | Grissonnanche et al. 2021 (via the archived `stress_tests.py`) |
-| Nodal photoemission exponent | β = 3–4 | Reber et al. 2019; Smit et al. 2021 (Bi2212, Bi2201) |
-| Other materials | Sr₃Ru₂O₇ and Kondo-lattice inputs | Sources listed in `v4_checks/README.md` ("Experimental inputs typed directly into scripts") |
-
-## Known limits of this package
-
-- **The SYK solvers were not re-run here.** The quick path re-fits the saved free energies and Kubo rates; `FULL=1` re-solves them.
-- **The extraction scripts depend on the arXiv file versions named above.** They use hard-coded page indices and point coordinates. A different arXiv version may need new calibration numbers, which the scripts print checks for.
-
-## Changes for the combined single-file version (2026-10-22)
-
-- `drift_test_v6.py` also fits the zero-field LSCO curve over the predicted window, 40–85 K, and its sub-windows
-  (n = 1.031, 1.022–1.039), and prints how far the 48 T LSCO fit sits above the predicted range (1.4 and 2.3 s.d.).
-  These are the numbers in the Letter's drift paragraph and in Sec. S8.
-- `make_figures_v6.py` draws the zero-field LSCO box in Fig. 2b over 40–85 K.
-- `make_fig_lattice.py` draws the first-page lattice schematic, `fig_lattice.pdf`.
+## Changes from the v10 package
+- New: `ysyk_direct/`, `uniform_coupling/`, `chowdhury_split/`, `v12_numbers_extra.py`, `lsco_bounds.py`, `make_fig_ysyk_direct.py`, `check_numbers.py` and NUMBERS.md.
+- All paths are relative, so the package runs from any folder.
+- Building it found 9 numbers in the v12 draft that did not match the outputs. They were corrected in `entropy_v12.tex`, and one claim was withdrawn. The list is in `CHANGES_v12.md`.

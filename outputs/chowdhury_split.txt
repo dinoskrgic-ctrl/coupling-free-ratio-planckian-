@@ -1,0 +1,8 @@
+U=0.3: conformal lambda=0.6465, mass-only B=gb*lam=1.3541, paper B=1.5*gb*lam=2.0311
+  Tmax=1e-03: B[Tr ln]=4.0098  B[Tr SigmaG]=-4.0095  B[sum of both]=+0.00026  B[Phi]=2.0287  b=1.4984
+  Tmax=2e-03: B[Tr ln]=4.0372  B[Tr SigmaG]=-4.0371  B[sum of both]=+0.00013  B[Phi]=2.0262  b=1.4965
+  Tmax=4e-03: B[Tr ln]=4.0299  B[Tr SigmaG]=-4.0295  B[sum of both]=+0.00040  B[Phi]=2.0241  b=1.4952
+U=0.17: conformal lambda=0.2076, mass-only B=gb*lam=0.4348, paper B=1.5*gb*lam=0.6522
+  Tmax=1e-03: B[Tr ln]=1.2879  B[Tr SigmaG]=-1.2876  B[sum of both]=+0.00024  B[Phi]=0.6515  b=1.4990
+  Tmax=2e-03: B[Tr ln]=1.2965  B[Tr SigmaG]=-1.2965  B[sum of both]=-0.00001  B[Phi]=0.6507  b=1.4966
+  Tmax=4e-03: B[Tr ln]=1.2943  B[Tr SigmaG]=-1.2943  B[sum of both]=+0.00004  B[Phi]=0.6501  b=1.4954

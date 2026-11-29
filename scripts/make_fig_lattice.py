@@ -4,7 +4,7 @@ A two-dimensional lattice of nearly fixed-amplitude local units (arrows), critic
 conduction-electron sea (grey wavy lines) and coupled to the electron density only through spatially random
 local fields of zero mean (red +, blue -). No text in the figure; everything is explained in the caption.
 
-Run: python3 make_fig_lattice.py   (numpy, matplotlib). Writes fig_lattice.pdf and .png next to the .tex files (../../).
+Run: python3 make_fig_lattice.py   (numpy, matplotlib). Writes fig_lattice.pdf and .png to ../figures/.
 """
 import os
 import numpy as np, matplotlib
@@ -38,8 +38,8 @@ def fig_lattice():
             a.add_patch(Circle((i, j), 0.06, fc="k", ec="none", zorder=5))
     for i in range(6): a.plot([i, i], [0, 4], color="0.6", lw=0.5, zorder=3)
     for j in range(5): a.plot([0, 5], [j, j], color="0.6", lw=0.5, zorder=3)
-    fig.savefig(os.path.join(HERE, "..", "..", "fig_lattice.pdf"))
-    fig.savefig(os.path.join(HERE, "..", "..", "fig_lattice.png"), dpi=300)
+    fig.savefig(os.path.join(HERE, "..", "figures", "fig_lattice.pdf"))  # [v10] writes to repro/figures
+    fig.savefig(os.path.join(HERE, "..", "figures", "fig_lattice.png"), dpi=300)
     plt.close(fig)
 
 

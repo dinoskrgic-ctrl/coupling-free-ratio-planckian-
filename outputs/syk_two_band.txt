@@ -35,7 +35,7 @@ F_U0.5_dt0.02.npy      Tmax=2e-03 T3terms=False  B=6.16154  lam_C=(2/3)B/gb=1.96
 F_U0.5_dt0.02.npy      Tmax=2e-03 T3terms=True   B=5.62777  lam_C=(2/3)B/gb=1.79137  rms=1.5e-11
 F_U0.5_dt0.02.npy      Tmax=4e-03 T3terms=False  B=6.42851  lam_C=(2/3)B/gb=2.04626  rms=3.5e-08
 F_U0.5_dt0.02.npy      Tmax=4e-03 T3terms=True   B=5.62242  lam_C=(2/3)B/gb=1.78967  rms=2.1e-11
-== make_figS_syk_v6.py (figS_syk.{pdf,png} next to the .tex files; ../outputs/figS_syk_table.txt)
+== final.py (table + fig_syk.{pdf,png} in out/)
 case | Uf/D | U | r=Nc/Nf | dtau | lam_tr=alpha/C_b | lam_C=2B/(3 gamma_b) | Q | Q/Q*
 frozen bath | 0.05 | 0.17 | 0 | 0.02 | 0.2076 | 0.2072 | 4.9232 | 1.0020
 frozen bath | 0.05 | 0.3 | 0 | 0.02 | 0.6465 | 0.6451 | 4.9241 | 1.0022

@@ -1,0 +1,13 @@
+/tmp/claude-0/-home-user/f628d13a-9c13-5e93-a4c3-198460b42ea2/scratchpad/v12repro/scripts/extra/r1_vanhove_band.py:33: RuntimeWarning: overflow encountered in cosh
+  y = x/(kB*T); w = y**2/(4*np.cosh(y/2)**2)/(kB*T)        # x^2 (-df/dx), per energy
+/tmp/claude-0/-home-user/f628d13a-9c13-5e93-a4c3-198460b42ea2/scratchpad/v12repro/scripts/extra/r1_vanhove_band.py:33: RuntimeWarning: overflow encountered in square
+  y = x/(kB*T); w = y**2/(4*np.cosh(y/2)**2)/(kB*T)        # x^2 (-df/dx), per energy
+/tmp/claude-0/-home-user/f628d13a-9c13-5e93-a4c3-198460b42ea2/scratchpad/v12repro/scripts/extra/r1_vanhove_band.py:33: RuntimeWarning: overflow encountered in multiply
+  y = x/(kB*T); w = y**2/(4*np.cosh(y/2)**2)/(kB*T)        # x^2 (-df/dx), per energy
+C/T of the bare band (mJ/K^2 mol) and its log slope B_band = -d(C/T)/dlnT; measured LSCO p=0.24: B = 2.2+-0.3 (Girod 2021)
+Zhong x=0.22 (tz=0.03t1)     E_vH-E_F(2D,kz-avg 0)=  -0.9 meV  C/T(1K)=12.25 C/T(10K)= 9.91 C/T(30K)= 8.18  B_band[1-10K]=+1.029  [2-10K]=+1.272  [10-30K]=+1.567
+Zhong x=0.24 (tz=0.03t1)     E_vH-E_F(2D,kz-avg 0)=  +4.2 meV  C/T(1K)= 8.79 C/T(10K)= 9.20 C/T(30K)= 8.51  B_band[1-10K]=-0.170  [2-10K]=-0.259  [10-30K]=+0.633
+Zhong x=0.26 (tz=0.03t1)     E_vH-E_F(2D,kz-avg 0)= +12.3 meV  C/T(1K)= 7.28 C/T(10K)= 7.32 C/T(30K)= 7.74  B_band[1-10K]=-0.010  [2-10K]=-0.013  [10-30K]=-0.384
+Zhong x=0.24, 2D (tz=0)      E_vH-E_F(2D,kz-avg 0)=  +4.2 meV  C/T(1K)= 8.98 C/T(10K)= 9.46 C/T(30K)= 8.51  B_band[1-10K]=-0.189  [2-10K]=-0.275  [10-30K]=+0.868
+Michon x=0.24 (tz=0)         E_vH-E_F(2D,kz-avg 0)= +48.8 meV  C/T(1K)= 3.77 C/T(10K)= 3.88 C/T(30K)= 3.90  B_band[1-10K]=-0.041  [2-10K]=+0.006  [10-30K]=-0.014
+Michon x=0.24, tz=0.03t      E_vH-E_F(2D,kz-avg 0)= +48.8 meV  C/T(1K)= 3.83 C/T(10K)= 3.87 C/T(30K)= 3.88  B_band[1-10K]=-0.003  [2-10K]=+0.029  [10-30K]=-0.013

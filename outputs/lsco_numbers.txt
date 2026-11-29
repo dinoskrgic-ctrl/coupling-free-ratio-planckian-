@@ -1,0 +1,16 @@
+Q(alpha=5.0) = 8.84  [7.78-10.24]
+Q(alpha=5.7) = 10.08  [8.87-11.67]
+eta(lam=0.4) = 0.707  [0.622-0.819];  band factor for eta=0.93-0.99: 1.31-1.40
+eta(lam=0.46) = 0.813  [0.716-0.942];  band factor for eta=0.93-0.99: 1.14-1.22
+Q at that factor: 11.6-14.1
+low-T alpha=5.52 (same crystal 16 T 20-40 K): Q = 9.8 (B=2.2), 10.7 (B=2.0)
+low-T alpha=6.79 (p=0.23 48 T 1.4-30 K (other crystal)): Q = 12.0 (B=2.2), 13.2 (B=2.0)
+decades between windows: 1.60; predicted C_b rise at 3-17%/decade: 5%-29%
+measured same-crystal slope change 50-300 K -> 20-40 K: 0.63 -> 0.61 = -3% (rises 0.626@47 K to 0.637@77 K, i.e. falls on cooling)
+band       gamma_b factor (alpha fixed)   N0*K factor (alpha ~ K co-varies)
+Michon       1.00                           1.00
+-0.12        0.87                           0.89
+-0.20        1.12                           1.10
+-0.25        1.55                           1.51
+Yoshida      1.60                           1.74
+ADMR         1.58                           1.70

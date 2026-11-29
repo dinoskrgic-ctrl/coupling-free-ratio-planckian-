@@ -9,7 +9,7 @@ Single-column (3.375 in) figures in the SciencePlots 'science' style, with no ti
   figS_spectra, figS_exponents, figS_materials, figS_drift   (Supplemental Material)
   figS_syk comes from make_figS_syk_v6.py.
 
-Inputs: ../data/*.json (see ../README.md for provenance). Outputs: PDF and PNG in ../../ (next to the .tex files).
+Inputs: ../data/*.json (see ../README.md for provenance). Outputs: PDF and PNG in ../figures/.
 Needs numpy, scipy, matplotlib and SciencePlots (pip install SciencePlots).
 STYLE uses 'no-latex' so that it runs without a TeX installation; with LaTeX installed, set STYLE = ["science"]."""
 import json, os, sys
@@ -24,7 +24,7 @@ sys.path.insert(0, H)
 from bath import w_conf, w_arc, S0, Cb, optical_model, QS, CB_CONF, arctan_table, beta_of_Cb
 
 D = lambda f: os.path.join(H, "..", "data", f)
-OUT = lambda f: os.path.join(H, "..", "..", f)
+OUT = lambda f: os.path.join(H, "..", "figures", f)  # [v10] figures go to repro/figures, not over the paper figures
 STYLE = ["science", "no-latex"]
 plt.style.use(STYLE)
 plt.rcParams.update({"font.size": 8, "axes.labelsize": 8, "xtick.labelsize": 7, "ytick.labelsize": 7,
@@ -43,7 +43,8 @@ CB_LSCO = (10.8, 14.3)         # release route (low) to slope route with alpha =
 
 
 def save(fig, name):
-    fig.savefig(OUT(name + ".pdf")); fig.savefig(OUT(name + ".png")); plt.close(fig)
+    fig.savefig(OUT(name + ".pdf")); fig.savefig(OUT(name + ".png"))
+    plt.close(fig)
 
 
 def label(ax, s, x=0.03, y=0.95, **kw):
@@ -71,8 +72,8 @@ def fig1():
     fig, a = plt.subplots(figsize=(W1, 2.9))
     xb = np.linspace(1.4, 5.25, 220); cbx = np.interp(xb, be, cb)
     a.axhspan(1.0, 1.3, color="0.88", lw=0, zorder=0)
-    a.text(5.2, 1.2, r"$\eta>1$: no local bath", fontsize=6.3, color="0.35", va="center", ha="right")
-    for Q, lab in ((2, "2"), (QS, "4.9"), (7, "7"), (10, "10"), (13, "13")):
+    a.text(5.2, 1.2, r"$\eta>1$: no monotonic local bath", fontsize=6.3, color="0.35", va="center", ha="right")
+    for Q, lab in ((2, "2"), (QS, "4.91"), (7, "7"), (10, "10"), (13, "13")):
         y = Q/cbx; m = y < 1.27
         a.plot(xb[m], y[m], color="0.6", lw=0.55, ls="--", zorder=1)
         if Q < 5:   # label at the left edge
@@ -87,6 +88,16 @@ def fig1():
     a.plot([3.0, 4.0], [0.282, 0.282], color="0.45", lw=2.2, solid_capstyle="butt", zorder=2)
     a.text(4.08, 0.282, r"photoemission $\beta$ (Bi-based)", fontsize=5.6, color="0.35", ha="left", va="center",
            bbox=dict(fc="white", ec="none", pad=0.4), zorder=6)
+    # v7: fixed baths slower than conformal (own dynamics, b = 1 + 3 I_w/pi^2), the overlap raised by the referee
+    for fam, wf, Iw, lab in (("min", lambda s: (lambda x: min(1.0, x/s)), lambda s: s*s/6, r"$\min(1,x/s)$"),
+                             ("exp", lambda s: (lambda x: -np.expm1(-x/s)), lambda s: s*s, r"$1-e^{-x/s}$")):
+        ss = np.linspace(0.45, 1.6, 14); bb = np.array([S0(wf(s_)) for s_ in ss]); ee = 1/(1+3*np.array([Iw(s_) for s_ in ss])/np.pi**2)
+        m = (bb > 1.4) & (bb < 5.25)
+        a.plot(bb[m], ee[m], color="0.25", lw=0.8, ls=(0, (1, 1.2)), zorder=3)
+        i = int(np.argmin(abs(bb - (4.55 if fam == "min" else 2.55))))
+        a.text(bb[i]+0.03, ee[i]-0.035, lab, fontsize=5.6, color="0.25", ha="left", va="top", zorder=6,
+               bbox=dict(fc="white", ec="none", pad=0.2))
+    a.plot(S0(lambda x: min(1.0, x)), 1/(1+0.5/np.pi**2), "o", ms=3.2, mfc="white", mec="0.25", mew=0.7, zorder=7)
     # self-damped field: (beta, 1/(1+delta)) along the saddle
     d = saddle()
     for k in d:
@@ -194,9 +205,9 @@ def fig3():
 def figS_spectra():
     fig, ax = plt.subplots(1, 2, figsize=(6.8, 2.3))
     a = ax[0]; x = np.linspace(0, 8, 400)
-    a.plot(x, w_conf(x), color=CONF, lw=1.4, label=r"conformal, $\tanh(\Omega/2T)$")
+    a.plot(x, w_conf(x), color=CONF, lw=1.4, label=r"conformal")
     a.fill_between(x, w_arc(0.35)(x), w_arc(0.6)(x), color=BOS, alpha=0.2, lw=0)
-    a.plot(x, w_arc(0.45)(x), color=BOS, lw=1.4, label=r"self-damped, $\frac{2}{\pi}\arctan(\Omega/rT)$, $r=0.45$")
+    a.plot(x, w_arc(0.45)(x), color=BOS, lw=1.4, label=r"self-damped")
     for xh, cc in ((2*np.arctanh(0.5), CONF), (0.45, BOS)):
         a.plot([xh, xh], [0, 0.5], ls=":", color=cc, lw=1); a.plot(xh, 0.5, "o", color=cc, ms=3)
     a.set_xlabel(r"$\hbar\Omega/k_BT$"); a.set_ylabel(r"$w=2\alpha^2F/\lambda$"); a.set_xlim(0, 8); a.set_ylim(0, 1.08)
