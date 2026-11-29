@@ -11,7 +11,7 @@ Claude Opus 5.5 assisted with the code writing and repository formation.
 
 `bash run_all.sh` reruns every computed number and figure of `paper/entropy_v12.tex` in about 5.5 minutes on one core. The slowest step is the van Hove band, at about 3 minutes.
 - Each script writes its printout to `outputs/<name>.txt`. `outputs/RUNTIMES.tsv` has the time and status of each step, and `outputs/ENVIRONMENT.txt` the Python and library versions.
-- Figures go to `figures/`.
+- Figures go to `figures/`, and the ones the paper uses are then copied into `paper/`, next to `entropy_v12.tex`, so the paper compiles with the regenerated figures.
 - The last step, `check_numbers.py`, compares every number in the paper with the outputs.
 - **NUMBERS.md** maps each result of the paper to its script and output file. Start there.
 
@@ -52,7 +52,7 @@ The 30 lattice saddles in `uniform_coupling/inputs` come from the correlated-pap
 | Folder | Contents |
 |---|---|
 | `scripts/`, `scripts/extra/` | Bath functionals (`bath.py`), field saddle, LSCO analysis, figures, `v12_numbers_extra.py` (closed forms, Lorenz ratios, reservoir, saddle tables, digamma check), `lsco_bounds.py` (combined LSCO bounds) |
-| `syk_two_band/` | Two-band SYK solver and saved arrays (Sec. III.A, App. D). The 30 real-axis self-energies `out/Sc_*.npy` (about 70 MB) are left out of git; `FULL=1` rewrites them and the fast path does not need them. |
+| `syk_two_band/` | Two-band SYK solver and saved arrays (Sec. III.A, App. D). Includes the 30 real-axis self-energies `out/Sc_*.npy` (about 70 MB), which `FULL=1` rewrites. |
 | `chowdhury_split/` | Term-by-term free energy, Tr ln, Tr ΣG and Φ (App. B) |
 | `ysyk_direct/` | Full large-N Yukawa-SYK solution, solver, analysis and saved runs (Sec. III.C, App. E). `RESULTS.md` is the run report. |
 | `uniform_coupling/` | Random plus uniform coupling on the lattice (Sec. III.D). `RESULTS.md` is the run report. |

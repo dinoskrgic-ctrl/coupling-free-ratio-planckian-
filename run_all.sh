@@ -31,6 +31,7 @@ if [[ "${FULL:-0}" == "1" ]]; then run syk_two_band bash "$ROOT/syk_two_band/run
 else run syk_two_band bash "$ROOT/syk_two_band/run_syk.sh" --quick; fi
 # --- figures (written to ../figures)
 run fig_main             $PY $S/make_figures_v6.py
+run fig_map_v11          $PY $S/make_fig_map_v11.py      # Fig. 3 (fig1_map_v11.pdf)
 run fig_syk              $PY $S/make_figS_syk_v6.py
 run fig_doping           $PY $X/plot_doping.py
 run fig_ruler            $PY $X/plot_ruler.py
@@ -72,4 +73,8 @@ run lsco_bounds          $PY $S/lsco_bounds.py
 run fig_ysyk_direct      $PY $S/make_fig_ysyk_direct.py
 # Check every number of the paper against the outputs
 run check_numbers        $PY "$ROOT/check_numbers.py"
-echo "done: see outputs/RUNTIMES.tsv and outputs/check_numbers.txt"
+# Copy the regenerated figures that the paper uses into paper/, next to entropy_v12.tex
+for f in fig_lattice figS_spectra fig1_map_v11 figS_syk fig2_field fig_ysyk_direct fig3_data fig_ruler figS_drift fig_doping_alphastar figS_exponents; do
+  if [[ -f "$ROOT/figures/$f.pdf" ]]; then cp "$ROOT/figures/$f.pdf" "$ROOT/paper/$f.pdf"; else echo "missing figures/$f.pdf" | tee -a RUNTIMES.tsv; fi
+done
+echo "done: see outputs/RUNTIMES.tsv and outputs/check_numbers.txt; paper figures updated in paper/"

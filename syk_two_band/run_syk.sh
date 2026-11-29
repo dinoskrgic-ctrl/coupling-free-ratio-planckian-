@@ -4,7 +4,7 @@
 #   bash run_syk.sh --full    re-solve everything (Matsubara free energies + real-axis Kubo rates on 2^21-point grids),
 #                          then analyze.py + final.py. Expect several hours on one core and ~1-2 GB RAM; the original
 #                          real-axis logs show 90-270 s per temperature point, 10 points per run, 3 real-axis runs.
-# The full run OVERWRITES out/*.npy and out/log_*.txt in this folder. The Sc_*.npy self-energies it writes are not in the git repository (about 70 MB); the quick path does not need them.
+# The full run OVERWRITES out/*.npy and out/log_*.txt in this folder.
 set -euo pipefail
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 PY="python3 -I -B"   # -I: isolated (no user site, script dir not on sys.path); -B: no __pycache__
