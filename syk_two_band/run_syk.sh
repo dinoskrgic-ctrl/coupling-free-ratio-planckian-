@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
-# Two-band SYK check (v6 Supplemental Material Sec. S10, Q/Q_conf = 1.0020-1.0024).
-#   bash run_syk.sh --quick   (default) re-fit the saved out/*.npy arrays: analyze.py + ../scripts/make_figS_syk_v6.py (seconds)
+# Two-band SYK check (paper v12 Sec. III.A and App. D, Q/Q_conf = 1.002).
+#   bash run_syk.sh --quick   (default) re-fit the saved out/*.npy arrays: analyze.py + final.py  (seconds)
 #   bash run_syk.sh --full    re-solve everything (Matsubara free energies + real-axis Kubo rates on 2^21-point grids),
-#                          then the same two steps. Expect several hours on one core and ~1-2 GB RAM; the original
+#                          then analyze.py + final.py. Expect several hours on one core and ~1-2 GB RAM; the original
 #                          real-axis logs show 90-270 s per temperature point, 10 points per run, 3 real-axis runs.
-# The full run OVERWRITES out/*.npy and out/log_*.txt in this folder.
+# The full run OVERWRITES out/*.npy and out/log_*.txt in this folder. The Sc_*.npy self-energies it writes are not in the git repository (about 70 MB); the quick path does not need them.
 set -euo pipefail
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 PY="python3 -I -B"   # -I: isolated (no user site, script dir not on sys.path); -B: no __pycache__
@@ -26,5 +26,5 @@ elif [[ "$MODE" != "--quick" ]]; then
 fi
 echo "== analyze.py (B fits of the saved free energies)"
 $PY "$HERE/analyze.py"
-echo "== make_figS_syk_v6.py (figS_syk.{pdf,png} next to the .tex files; ../outputs/figS_syk_table.txt)"
-$PY "$HERE/../scripts/make_figS_syk_v6.py"
+echo "== final.py (table + fig_syk.{pdf,png} in out/)"
+$PY "$HERE/final.py"

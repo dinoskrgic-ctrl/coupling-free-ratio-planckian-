@@ -1,7 +1,7 @@
-"""Supplemental Fig. S_syk: the two-band SYK check of Q = Q_conf (restyled repro/syk_two_band/final.py).
+"""Supplemental Fig. S_syk: the two-band SYK check of Q = Q_conf (restyled ../syk_two_band/final.py).
 Reads ../syk_two_band/out/*.npy, written by ../syk_two_band/run_matsu*.py (Matsubara free energy) and
 run_real.py / run_more.py (real-axis Kubo rate); see ../syk_two_band/run_syk.sh to recompute them.
-Writes figS_syk.pdf/png next to the .tex files and ../outputs/figS_syk_table.txt."""
+Writes figS_syk.pdf/png to ../figures/ and ../outputs/figS_syk_table.txt."""
 import numpy as np, os, sys
 import matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt
 import scienceplots  # noqa: F401
@@ -72,7 +72,8 @@ for i, r in enumerate(rows):
 ax[1].set_xticklabels(labs, fontsize=6)
 ax[1].set_ylabel(r'$Q/Q_{\rm conf}$')
 fig.tight_layout(pad=0.3)
-fig.savefig(os.path.join(HERE, '..', '..', 'figS_syk.pdf')); fig.savefig(os.path.join(HERE, '..', '..', 'figS_syk.png'))
+for _d in (os.path.join(HERE, '..', 'figures'),):
+    fig.savefig(os.path.join(_d, 'figS_syk.pdf')); fig.savefig(os.path.join(_d, 'figS_syk.png'))
 with open(os.path.join(HERE, '..', 'outputs', 'figS_syk_table.txt'), 'w') as fh:
     fh.write('case | Uf/D | U | r=Nc/Nf | dtau | lam_tr=alpha/C_b | lam_C=2B/(3 gamma_b) | Q | Q/Q*\n')
     for r in rows:

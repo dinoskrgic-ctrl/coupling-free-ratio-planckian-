@@ -1,0 +1,5 @@
+__pycache__/
+*.pyc
+.DS_Store
+syk_two_band/out/Sc_*.npy
+downloads/

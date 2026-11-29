@@ -1,0 +1,10 @@
+c fixed 12.70 B0=pi rho_b c/3 = 1.0583333333333333
+  T=4e-04 B_boson_formula=1.0926
+  T=1e-03 B_boson_formula=1.0996
+  T=3e-03 B_boson_formula=1.1088
+  T=6e-03 B_boson_formula=1.1123
+c(T) from saddle B0=pi rho_b c/3 = 1.0583333333333333
+  T=4e-04 B_boson_formula=1.1321
+  T=1e-03 B_boson_formula=1.1777
+  T=3e-03 B_boson_formula=1.2771
+  T=6e-03 B_boson_formula=1.3675

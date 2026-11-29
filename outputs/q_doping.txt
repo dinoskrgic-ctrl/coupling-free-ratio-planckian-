@@ -1,0 +1,19 @@
+p   A1sq   B(used)  n_eff[Michon]  n_eff[Yoshida]  Q_par   Q_TB(Michon)  Q_TB(Yoshida)   mu/t(Michon)
+0.21   15.2  2.10*     1.227         1.560       12.12    18.82         23.93       -0.785
+0.23   11.4  2.10*     1.134         1.753        8.86    13.05         20.17       -0.823
+0.24    9.3  2.20     1.095         1.960        6.81     9.81         17.56       -0.843
+0.26    8.2  2.10*     1.025         2.198        6.12     8.49         18.19       -0.884
+* B not measured at this doping; flat value 2.1 +- 0.3 used. Relative errors (A and B in quadrature): ['0.17', '0.18', '0.17', '0.19']
+
+alpha*(T) = Q_par*B/gamma(T)
+  LSCO p=0.26: T=  0.5 K  gamma=17.5-20.5  alpha*=0.63-0.74
+  LSCO p=0.26: T=  2.0 K  gamma=14.5-17.5  alpha*=0.73-0.88
+  LSCO p=0.26: T= 10.0 K  gamma=11.2-14.2  alpha*=0.91-1.15
+  LSCO p=0.26: T= 30.0 K  gamma=8.9-11.9  alpha*=1.08-1.45
+  LSCO p=0.24: T=  0.5 K  gamma=17.5-20.5  alpha*=0.73-0.85
+  LSCO p=0.24: T=  2.0 K  gamma=14.5-17.5  alpha*=0.86-1.03
+  LSCO p=0.24: T= 10.0 K  gamma=10.9-13.9  alpha*=1.08-1.37
+  LSCO p=0.24: T= 30.0 K  gamma=8.5-11.5  alpha*=1.30-1.76
+  Nd-LSCO p=0.24: T=0.5 K gamma=22 alpha*=0.54   (Q_par=4.15; Legros used gamma=17 -> 0.70, quoted 0.7+-0.4)
+  Nd-LSCO p=0.24: T=10 K gamma=12 alpha*=0.99   (Q_par=4.15; Legros used gamma=17 -> 0.70, quoted 0.7+-0.4)
+  Legros check LSCO p=0.26: gamma=14 -> alpha*=0.92 (quoted 0.9+-0.3)

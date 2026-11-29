@@ -1,0 +1,8 @@
+Q (tight binding, B = 2.2): optics 8.84, resistivity 10.08
+parabolic band, n = 1 - p: Q/Q_TB = 0.694; optics 6.14, resistivity 7.00, low-T slope 6.77
+Nd-LSCO parabolic, A1sq = 7.4 Ohm/K, n = 0.76: B = 2.87 -> 4.15, B = 2.631 -> 4.53
+band term subtracted: B -> 2.37-2.46; Q lowered by 7.2%-10.5%
+least favorable tight binding (alpha = 5.0, B = 2.5 + band term = 2.76, band factor 0.87): Q = 6.13
+same with the parabolic band: Q = 4.89   (conformal 4.913)
+B on the transport crystal that would bring Q to 4.913: 3.44 (band factor 0.87) to 3.96 (Michon band)
+fraction of the slope a static scatterer must supply to bring Q to 4.913: 0.20 (from Q = 6.13) to 0.51 (from Q = 10.08)
