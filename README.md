@@ -6,7 +6,7 @@ Code and data for "Planckian dissipation per unit critical entropy: a coupling-f
 - Current manuscript source: `paper/entropy_v12.tex` with `paper/refs_v12.bib` (REVTeX 4.2). What changed since the preprint version is in `CHANGES_v12.md`.
 - The v6 package that this repository held before is in the git history (commit `8e0ddf5`).
 
-Claude Opus 5.5 assisted with the code writing and repository formation.
+Claude (Anthropic) assisted with building this repository.
 
 
 `bash run_all.sh` reruns every computed number and figure of `paper/entropy_v12.tex` in about 5.5 minutes on one core. The slowest step is the van Hove band, at about 3 minutes.
