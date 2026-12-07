@@ -1,0 +1,7 @@
+resistivity: high-T slope 10.08, 16 T 20-40 K 9.76 (B 2.2+-0.3: 8.59-11.67)
+optics, elastic removed: alpha 4.10-4.65 -> Q 7.25-8.22
+parabolic: 6.77-7.00
+least favorable TB (alpha 5.52, B 2.76, factor 0.87): 6.77; parabolic same: 5.40
+B needed for Q=Qc: 3.80-4.51
+static-scatterer fraction: 0.27-0.51
+geometry check: optical inelastic / dc = 0.72-0.84

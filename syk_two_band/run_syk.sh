@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
-# Two-band SYK check (paper v12 Sec. III.A and App. D, Q/Q_conf = 1.002).
-#   bash run_syk.sh --quick   (default) re-fit the saved out/*.npy arrays: analyze.py + final.py  (seconds)
-#   bash run_syk.sh --full    re-solve everything (Matsubara free energies + real-axis Kubo rates on 2^21-point grids),
+# [repro-added] Two-band SYK check (paper Sec. S8, Q/Q* = 1.002).
+#   ./run_syk.sh --quick   (default) re-fit the saved out/*.npy arrays: analyze.py + final.py  (seconds)
+#   ./run_syk.sh --full    re-solve everything (Matsubara free energies + real-axis Kubo rates on 2^21-point grids),
 #                          then analyze.py + final.py. Expect several hours on one core and ~1-2 GB RAM; the original
 #                          real-axis logs show 90-270 s per temperature point, 10 points per run, 3 real-axis runs.
 # The full run OVERWRITES out/*.npy and out/log_*.txt in this folder.

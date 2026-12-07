@@ -1,5 +1,5 @@
-"""Large-M saddle for the thermal mass of the self-damped, randomly coupled 2D z=2 boson (the model of
-Sec. III.B of the paper), scanned over the bare phi^4 coupling u, the frequency cutoff Ec and T/E_L.
+"""Large-M saddle for the thermal mass of the self-damped, randomly coupled 2D z=2 boson (same model as
+bath-realizations/delta_selfconsistent.py), scanned over the bare phi^4 coupling u, the frequency cutoff Ec and T/E_L.
 Units: damping gamma=1, boson bandwidth E_L=1, mode density rho=1. Writes ../data/universal_curves.json (used by make_figures_v6.py, drift_test_v6.py, v6_numbers.py).
 Key output: r=m/T saturates as u->infinity (the constraint limit), so beta=S(0) has a coupling-independent MINIMUM
 that depends on T/E_L only logarithmically."""

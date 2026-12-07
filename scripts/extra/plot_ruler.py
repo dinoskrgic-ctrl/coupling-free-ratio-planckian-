@@ -1,6 +1,6 @@
 """The ruler figure: Q = alpha gamma_b / B for every system with published inputs, against the marks
-derived in the paper.  Inputs: outputs/q_doping_rows.npy (LSCO doping series, from q_doping.py) and the
-other-materials values typed in below (see NUMBERS.md, "Not recomputed").  Output: figures/fig_ruler.pdf"""
+derived in the paper.  Inputs: ../doping/q_doping_rows.npy (LSCO doping series) and the values of
+Sec. 'Other materials' (v7 figS_materials, aps2027/q_survey).  Output: ../fig_ruler.pdf"""
 import numpy as np, matplotlib
 matplotlib.use("Agg"); import matplotlib.pyplot as plt
 plt.rcParams.update({"font.size":8,"axes.linewidth":0.6,"font.family":"serif","mathtext.fontset":"cm"})

@@ -1,0 +1,7 @@
+Curvature of C_el/T vs l = ln(1/T), fit const + B l + c l^2 (l centred), Michon 2019 digitized curves (v12/repro/data/michon2019_curves.json).
+Power law on a constant: c = |s| B / 2, so s = -2c/B. Errors: 10-block jackknife in l.
+Eu_p24 0.55-10 K: B 2.67, c -0.075 +- 0.043 -> s = +0.056 (+-0.03), rms 0.148
+Eu_p24 1-10 K:    B 2.69, c -0.082 +- 0.111 -> s = +0.061
+Eu_p24 0.55-5 K:  B 2.52, c  0.018 +- 0.087 -> s = -0.014
+Eu_p24 2-10 K:    B 2.74, c -0.204 +- 0.229 -> s = +0.149
+Nd_p24 (Nd excess below 2 K distorts): s from -0.35 to +0.45 by window; not used.

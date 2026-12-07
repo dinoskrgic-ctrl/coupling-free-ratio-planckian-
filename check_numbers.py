@@ -1,4 +1,4 @@
-"""Checks every number printed in paper/entropy_v12.tex against the outputs of run_all.sh.
+"""Checks every number printed in paper/entropy_v15.tex against the outputs of run_all.sh.
 A number counts as reproduced if some number in outputs/*.txt equals it to the precision printed in the paper.
 Numbers that are not computed here (published inputs, experimental conditions, parameters we chose, identifiers)
 are listed in NOT_COMPUTED with the reason. Anything else is reported as UNEXPLAINED (should be none).
@@ -43,8 +43,15 @@ NOT_COMPUTED = {
  "0.1": "parameter", "0.6": "parameter / width", "0.002": "T/U_f range", "0.08": "T/U_f range", "0.02": "time step", "0.01": "time step / temperature",
  "1.5": "parameter / exponent", "1.8": "parameter", "2310363": "NSF grant number", "1.104": "chosen r (beta = 2), reproduced in v12_numbers_extra.txt",
  "8.20": "equation number in Esterlis et al. 2021", "61": "equation number in Maebashi-Varma 2025",
+ # v15 additions (v13/v14 text): published inputs and derived values
+ "5.17": "closed form pi^3/6 = 5.168 (elastic ceiling, App. elastic; table in v13_conformal_ceiling.txt)",
+ "140": "derived: Q is proportional to gamma_b at fixed omega_p, so CeCoIn5 Q = 0.18 -> 4.91 needs gamma_b ~ 140 (hand calculation, CHANGES_v14.md)",
+ "37": "R_opt 5.7-6.4 over 4.69 (v14_n3_band.txt): 21-37 percent", "28": "1 - (0.72-0.84) from v14_route2.txt geometry check: 16-28 percent",
+ "99": "published (Michon 2019, Eu-LSCO C/T at 8 T, percent of normal state)", "582": "published plasma energy (Michon 2023)",
+ "160": "published tight-binding t (Grissonnanche 2021)", "0.151": "published B (CeCoIn5 input)", "1.39": "published B (Ce3Pd20Si6)",
+ "0.578": "published B (CeCu5.9Au0.1)", "59": "published resistivity slope (YbAgGe)", "36": "published B (Sr3Ru2O7, Rost 2011)",
 }
-tex = open(os.path.join(ROOT, "paper", "entropy_v12.tex")).read()
+tex = open(os.path.join(ROOT, "paper", "entropy_v15.tex")).read()
 body = tex[tex.index("\\begin{abstract}"):]
 body = re.sub(r"%.*", "", body); body = re.sub(r"\\(label|ref|cite)\{[^}]*\}", "", body)
 body = re.sub(r"\\begin\{tabular\}\{[^}]*\}", "", body); body = re.sub(r"\\includegraphics\[[^]]*\]\{[^}]*\}", "", body)

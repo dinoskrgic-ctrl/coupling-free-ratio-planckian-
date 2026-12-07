@@ -1,0 +1,4 @@
+flat Lam 1.0: m*(0)/m at T=[np.int64(50), np.int64(75), np.int64(100), np.int64(150), np.int64(200), np.int64(300)]: [3.122 2.939 2.823 2.66  2.542 2.38 ]  -> lambda_mass = -dm/dlnT = 0.412 (input 0.40)
+flat Lam 4.0: m*(0)/m at T=[np.int64(50), np.int64(75), np.int64(100), np.int64(150), np.int64(200), np.int64(300)]: [3.664 3.479 3.364 3.203 3.086 2.926]  -> lambda_mass = -dm/dlnT = 0.409 (input 0.40)
+LSCO TB Lam 1.0: m*(0)/m at T=[np.int64(50), np.int64(75), np.int64(100), np.int64(150), np.int64(200), np.int64(300)]: [3.099 2.931 2.812 2.646 2.531 2.379]  -> lambda_mass = -dm/dlnT = 0.404 (input 0.40)
+LSCO TB Lam 4.0: m*(0)/m at T=[np.int64(50), np.int64(75), np.int64(100), np.int64(150), np.int64(200), np.int64(300)]: [3.635 3.467 3.348 3.185 3.074 2.934]  -> lambda_mass = -dm/dlnT = 0.394 (input 0.40)

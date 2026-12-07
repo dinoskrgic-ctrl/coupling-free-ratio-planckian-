@@ -1,6 +1,6 @@
-distinct numbers in the paper (integers above 12 and all decimals): 421
-  reproduced by run_all.sh outputs: 412
-  not computed (published inputs, conditions, parameters, identifiers): 9
+distinct numbers in the paper (integers above 12 and all decimals): 428
+  reproduced by run_all.sh outputs: 407
+  not computed (published inputs, conditions, parameters, identifiers): 21
   UNEXPLAINED: 0
 
 per-number sources:
@@ -28,89 +28,104 @@ per-number sources:
         0.01  drift_test.txt, figS_syk_table.txt, fig_syk.txt, floor_extend.txt, syk_two_band.txt, uniform_frozen.txt, uniform_summary.txt, uniform_table.txt, unive
         0.02  drift_test.txt, figS_syk_table.txt, fig_syk.txt, floor_extend.txt, syk_two_band.txt, uniform_frozen.txt, uniform_table.txt, universal_thermal_mass.txt
        0.028  uniform_frozen.txt, universal_thermal_mass.txt, v6_numbers.txt
-        0.03  drift_test.txt, floor_extend.txt, nonflat_transport.txt, uniform_frozen.txt, universal_thermal_mass.txt, v6_numbers.txt, vanhove_band.txt
+        0.03  drift_test.txt, floor_extend.txt, nonflat_transport.txt, uniform_frozen.txt, universal_thermal_mass.txt, v14_cT_curvature.txt, v14_n3_band.txt, v6_num
        0.033  universal_thermal_mass.txt
+        0.04  universal_thermal_mass.txt, v14_cT_curvature.txt, v6_numbers.txt, vanhove_band.txt
        0.040  universal_thermal_mass.txt
-        0.04  universal_thermal_mass.txt, v6_numbers.txt, vanhove_band.txt
        0.049  universal_thermal_mass.txt, v6_numbers.txt
-        0.05  band_dos.txt, figS_syk_table.txt, fig_syk.txt, floor_extend.txt, syk_two_band.txt, universal_thermal_mass.txt, v6_numbers.txt
-       0.056  universal_thermal_mass.txt, v6_numbers.txt
-       0.074  universal_thermal_mass.txt, v6_numbers.txt
-        0.08  band_dos.txt, v6_numbers.txt
+        0.05  band_dos.txt, figS_syk_table.txt, fig_syk.txt, floor_extend.txt, syk_two_band.txt, universal_thermal_mass.txt, v14_n3_band.txt, v6_numbers.txt
+       0.056  universal_thermal_mass.txt, v14_cT_curvature.txt, v6_numbers.txt
+        0.06  universal_thermal_mass.txt, v14_cT_curvature.txt, v6_numbers.txt
+        0.07  band_dos.txt, shape_discriminator.txt, universal_thermal_mass.txt, v13_conformal_ceiling.txt, v14_cT_curvature.txt, v14_n3_band.txt, v6_numbers.txt
+       0.074  universal_thermal_mass.txt, v14_n3_band.txt, v6_numbers.txt
+        0.08  band_dos.txt, v14_cT_curvature.txt, v6_numbers.txt
          0.1  band_dos.txt, drift_test.txt, figS_syk_table.txt, fig_syk.txt, fixed_slow_baths.txt, floor_extend.txt, lsco_numbers.txt, shape_discriminator.txt, syk_
-        0.12  band_dos.txt, lsco_numbers.txt, universal_thermal_mass.txt, v12_numbers_extra.txt, v6_numbers.txt
+        0.10  figS_syk_table.txt, fig_syk.txt, shape_discriminator.txt, syk_two_band.txt, v12_numbers_extra.txt, v6_numbers.txt
+        0.12  band_dos.txt, lsco_numbers.txt, universal_thermal_mass.txt, v12_numbers_extra.txt, v14_n3_band.txt, v6_numbers.txt
     0.120251  v12_numbers_extra.txt
         0.13  universal_thermal_mass.txt, v6_numbers.txt
-        0.15  band_dos.txt, drift_test.txt, universal_thermal_mass.txt, v6_numbers.txt
+        0.14  band_dos.txt, universal_thermal_mass.txt, v6_numbers.txt
+        0.15  band_dos.txt, drift_test.txt, universal_thermal_mass.txt, v14_cT_curvature.txt, v6_numbers.txt
+       0.151  not computed: published B (CeCoIn5 input)
         0.17  band_dos.txt, chowdhury_split.txt, figS_syk_table.txt, fig_main.txt, fig_syk.txt, fixed_slow_baths.txt, q_doping.txt, shape_table_checks.txt, syk_two_
-        0.20  band_dos.txt, lsco_bounds.txt, lsco_numbers.txt, shape_discriminator.txt, universal_thermal_mass.txt, v6_numbers.txt, ysyk_compare_g.txt, ysyk_summary
+        0.18  q_doping.txt, universal_thermal_mass.txt, v13_conformal_ceiling.txt, v6_numbers.txt
+        0.19  drift_test.txt, q_doping.txt, universal_thermal_mass.txt, v14_n3_band.txt, v6_numbers.txt, vanhove_band.txt
          0.2  band_dos.txt, chowdhury_split.txt, drift_test.txt, figS_syk_table.txt, fig_main.txt, fig_syk.txt, fixed_slow_baths.txt, lsco_bounds.txt, lsco_numbers.
+        0.20  band_dos.txt, lsco_bounds.txt, lsco_numbers.txt, shape_discriminator.txt, universal_thermal_mass.txt, v14_cT_curvature.txt, v6_numbers.txt, ysyk_compa
       0.2072  figS_syk_table.txt, fig_syk.txt, syk_two_band.txt
       0.2076  chowdhury_split.txt, figS_syk_table.txt, fig_syk.txt, syk_two_band.txt, v12_numbers_extra.txt
         0.21  chowdhury_split.txt, figS_syk_table.txt, fig_syk.txt, q_doping.txt, syk_two_band.txt, universal_thermal_mass.txt, v12_numbers_extra.txt, v6_numbers.tx
         0.22  nonflat_transport.txt, syk_two_band.txt, universal_thermal_mass.txt, v6_numbers.txt, vanhove_band.txt
-        0.23  drift_test.txt, lsco_numbers.txt, q_doping.txt, syk_two_band.txt, universal_thermal_mass.txt, v12_numbers_extra.txt, v6_numbers.txt
+        0.23  drift_test.txt, lsco_numbers.txt, q_doping.txt, syk_two_band.txt, universal_thermal_mass.txt, v12_numbers_extra.txt, v14_cT_curvature.txt, v6_numbers.
        0.230  drift_test.txt, lsco_numbers.txt, q_doping.txt, syk_two_band.txt, universal_thermal_mass.txt, v12_numbers_extra.txt, v6_numbers.txt
-        0.24  drift_test.txt, nonflat_transport.txt, q_doping.txt, syk_two_band.txt, universal_thermal_mass.txt, v6_numbers.txt, vanhove_band.txt
-       0.248  v12_numbers_extra.txt, v6_numbers.txt
+        0.24  drift_test.txt, nonflat_transport.txt, q_doping.txt, syk_two_band.txt, universal_thermal_mass.txt, v13_ndlsco_admr_band.txt, v14_n3_band.txt, v6_numbe
+       0.240  drift_test.txt, nonflat_transport.txt, q_doping.txt, universal_thermal_mass.txt, v13_ndlsco_admr_band.txt, v6_numbers.txt, vanhove_band.txt
+       0.248  v12_numbers_extra.txt, v13_ndlsco_admr_band.txt, v6_numbers.txt
         0.25  band_dos.txt, lsco_numbers.txt, shape_discriminator.txt, uniform_frozen.txt, uniform_summary.txt, uniform_table.txt, universal_thermal_mass.txt, v12_n
-        0.26  nonflat_transport.txt, q_doping.txt, universal_thermal_mass.txt, vanhove_band.txt
+        0.26  nonflat_transport.txt, q_doping.txt, universal_thermal_mass.txt, v13_ndlsco_admr_band.txt, v14_n3_band.txt, vanhove_band.txt
        0.268  v12_numbers_extra.txt
-        0.28  shape_discriminator.txt, universal_thermal_mass.txt, vanhove_band.txt
+        0.28  shape_discriminator.txt, universal_thermal_mass.txt, v14_n3_band.txt, vanhove_band.txt
         0.29  beta_errors.txt, drift_test.txt, shape_discriminator.txt, universal_thermal_mass.txt, v12_numbers_extra.txt, v6_numbers.txt
        0.293  v12_numbers_extra.txt
        0.299  v12_numbers_extra.txt
          0.3  band_dos.txt, beta_errors.txt, chowdhury_split.txt, drift_test.txt, figS_syk_table.txt, fig_syk.txt, fixed_slow_baths.txt, floor_extend.txt, lsco_numb
         0.30  band_dos.txt, chowdhury_split.txt, drift_test.txt, figS_syk_table.txt, fig_syk.txt, fixed_slow_baths.txt, floor_extend.txt, q_doping.txt, syk_two_band
-        0.32  beta_errors.txt, figS_syk_table.txt, fig_syk.txt, syk_two_band.txt, universal_thermal_mass.txt, v12_numbers_extra.txt, v6_numbers.txt
+        0.32  beta_errors.txt, figS_syk_table.txt, fig_syk.txt, syk_two_band.txt, universal_thermal_mass.txt, v12_numbers_extra.txt, v14_n3_band.txt, v6_numbers.txt
       0.3229  figS_syk_table.txt, fig_syk.txt, syk_two_band.txt
       0.3233  figS_syk_table.txt, fig_syk.txt, syk_two_band.txt, v12_numbers_extra.txt
-       0.330  v12_numbers_extra.txt
-       0.333  syk_two_band.txt, v12_numbers_extra.txt
+       0.330  v12_numbers_extra.txt, v13_ndlsco_admr_band.txt
+        0.33  syk_two_band.txt, universal_thermal_mass.txt, v12_numbers_extra.txt, v13_ndlsco_admr_band.txt, v14_n3_band.txt
+       0.333  syk_two_band.txt, v12_numbers_extra.txt, v14_n3_band.txt
        0.342  v12_numbers_extra.txt
        0.348  syk_two_band.txt, universal_thermal_mass.txt, v12_numbers_extra.txt
-        0.35  beta_errors.txt, fixed_slow_baths.txt, syk_two_band.txt, universal_thermal_mass.txt, v12_numbers_extra.txt
-        0.36  universal_thermal_mass.txt, v12_numbers_extra.txt
+        0.35  beta_errors.txt, fixed_slow_baths.txt, syk_two_band.txt, universal_thermal_mass.txt, v12_numbers_extra.txt, v13_conformal_ceiling.txt, v14_cT_curvatur
+        0.36  universal_thermal_mass.txt, v12_numbers_extra.txt, v13_ndlsco_admr_band.txt
+        0.37  universal_thermal_mass.txt, v12_numbers_extra.txt, v14_n3_band.txt
        0.374  v12_numbers_extra.txt
        0.379  beta_errors.txt, v12_numbers_extra.txt
+        0.38  beta_errors.txt, universal_thermal_mass.txt, v12_numbers_extra.txt, v14_n3_band.txt, vanhove_band.txt
        0.390  shape_discriminator.txt, uniform_table.txt, universal_thermal_mass.txt, v6_numbers.txt
        0.392  v12_numbers_extra.txt
        0.393  ysyk_analyze_g10.txt, ysyk_analyze_g10_dt.txt, ysyk_analyze_g20.txt, ysyk_summary.txt
-        0.40  beta_errors.txt, fig_main.txt, lsco_numbers.txt, q_doping.txt, universal_thermal_mass.txt, v12_numbers_extra.txt, v6_numbers.txt, ysyk_analyze_g10.txt
-       0.400  beta_errors.txt, lsco_numbers.txt, q_doping.txt, v12_numbers_extra.txt, v6_numbers.txt
+        0.40  beta_errors.txt, fig_main.txt, lsco_numbers.txt, q_doping.txt, universal_thermal_mass.txt, v12_numbers_extra.txt, v13_ndlsco_admr_band.txt, v14_n3_ban
          0.4  beta_errors.txt, chowdhury_split.txt, drift_test.txt, fig_main.txt, fixed_slow_baths.txt, floor_extend.txt, lsco_numbers.txt, nonflat_transport.txt, q
-       0.404  ysyk_analyze_g10.txt, ysyk_analyze_g10_dt.txt, ysyk_compare_g.txt, ysyk_summary.txt
-        0.41  beta_errors.txt, fixed_slow_baths.txt, floor_extend.txt, shape_table_checks.txt, universal_thermal_mass.txt, ysyk_analyze_g10.txt, ysyk_analyze_g10_dt
+       0.400  beta_errors.txt, lsco_numbers.txt, q_doping.txt, v12_numbers_extra.txt, v13_ndlsco_admr_band.txt, v14_n3_band.txt, v14_n3_mass.txt, v6_numbers.txt
+       0.404  v14_n3_mass.txt, ysyk_analyze_g10.txt, ysyk_analyze_g10_dt.txt, ysyk_compare_g.txt, ysyk_summary.txt
+        0.41  beta_errors.txt, fixed_slow_baths.txt, floor_extend.txt, shape_table_checks.txt, universal_thermal_mass.txt, v14_n3_mass.txt, ysyk_analyze_g10.txt, ys
        0.416  ysyk_analyze_g10.txt, ysyk_analyze_g10_dt.txt, ysyk_analyze_g20.txt, ysyk_compare_g.txt, ysyk_summary.txt
-        0.42  universal_thermal_mass.txt, v12_numbers_extra.txt, v6_numbers.txt, ysyk_analyze_g10.txt, ysyk_analyze_g10_dt.txt, ysyk_analyze_g20.txt, ysyk_compare_g
+        0.42  universal_thermal_mass.txt, v12_numbers_extra.txt, v14_n3_band.txt, v6_numbers.txt, ysyk_analyze_g10.txt, ysyk_analyze_g10_dt.txt, ysyk_analyze_g20.tx
        0.422  v12_numbers_extra.txt, ysyk_analyze_g20.txt, ysyk_compare_g.txt, ysyk_summary.txt
        0.423  universal_thermal_mass.txt, ysyk_analyze_g10.txt, ysyk_analyze_g10_dt.txt, ysyk_summary.txt
        0.425  ysyk_analyze_g10.txt, ysyk_analyze_g10_dt.txt, ysyk_summary.txt
+        0.43  beta_errors.txt, chowdhury_split.txt, drift_test.txt, universal_thermal_mass.txt, v14_n3_band.txt, ysyk_analyze_g10.txt, ysyk_analyze_g10_dt.txt, ysyk
        0.437  v12_numbers_extra.txt
        0.438  ysyk_analyze_g10.txt, ysyk_analyze_g10_dt.txt, ysyk_summary.txt
        0.442  floor_extend.txt, uniform_frozen.txt, v12_numbers_extra.txt, ysyk_analyze_g20.txt, ysyk_summary.txt
-        0.45  nonflat_transport.txt, shape_discriminator.txt, universal_thermal_mass.txt, v12_numbers_extra.txt, v6_numbers.txt, ysyk_analyze_g10.txt, ysyk_analyze_
+        0.45  nonflat_transport.txt, shape_discriminator.txt, universal_thermal_mass.txt, v12_numbers_extra.txt, v14_cT_curvature.txt, v14_n3_band.txt, v6_numbers.t
        0.457  ysyk_analyze_g20.txt, ysyk_summary.txt
-        0.46  beta_errors.txt, drift_test.txt, floor_extend.txt, lsco_numbers.txt, uniform_table.txt, universal_thermal_mass.txt, v12_numbers_extra.txt, v6_numbers.
+        0.46  beta_errors.txt, drift_test.txt, floor_extend.txt, lsco_numbers.txt, uniform_table.txt, universal_thermal_mass.txt, v12_numbers_extra.txt, v14_n3_band
        0.462  universal_thermal_mass.txt
        0.463  v12_numbers_extra.txt
        0.465  drift_test.txt, ysyk_analyze_g10.txt, ysyk_analyze_g10_dt.txt, ysyk_summary.txt
        0.476  v12_numbers_extra.txt
+        0.48  floor_extend.txt, shape_discriminator.txt, uniform_frozen.txt, uniform_table.txt, v12_numbers_extra.txt, v14_n3_band.txt, ysyk_analyze_g10.txt, ysyk_a
        0.485  ysyk_analyze_g20.txt, ysyk_summary.txt
        0.489  ysyk_analyze_g10.txt, ysyk_analyze_g10_dt.txt, ysyk_analyze_g20.txt, ysyk_summary.txt
        0.500  drift_test.txt, figS_syk_table.txt, fig_main.txt, fig_syk.txt, q_doping.txt, syk_two_band.txt, uniform_frozen.txt, uniform_summary.txt, uniform_table.
          0.5  band_dos.txt, beta_errors.txt, drift_test.txt, figS_syk_table.txt, fig_main.txt, fig_syk.txt, fit_michon2019_B.txt, fixed_slow_baths.txt, floor_extend
        0.503  ysyk_analyze_g10.txt, ysyk_analyze_g10_dt.txt, ysyk_summary.txt
        0.507  v12_numbers_extra.txt, ysyk_analyze_g10.txt, ysyk_analyze_g10_dt.txt, ysyk_summary.txt
-        0.51  floor_extend.txt, lsco_bounds.txt, uniform_frozen.txt, uniform_table.txt, universal_thermal_mass.txt, v12_numbers_extra.txt, ysyk_analyze_g10.txt, ysy
+        0.51  floor_extend.txt, lsco_bounds.txt, uniform_frozen.txt, uniform_table.txt, universal_thermal_mass.txt, v12_numbers_extra.txt, v14_route2.txt, ysyk_anal
        0.513  universal_thermal_mass.txt
+        0.52  beta_errors.txt, nonflat_transport.txt, uniform_frozen.txt, uniform_table.txt, v13_conformal_ceiling.txt, v13_ndlsco_admr_band.txt, v14_n3_band.txt, y
        0.534  v12_numbers_extra.txt
-        0.54  beta_errors.txt, q_doping.txt, uniform_frozen.txt, uniform_table.txt, v6_numbers.txt
        0.549  ysyk_analyze_g10.txt, ysyk_analyze_g10_dt.txt, ysyk_summary.txt
-       0.550  fit_michon2019_B.txt, shape_discriminator.txt, v6_numbers.txt, ysyk_analyze_g20.txt, ysyk_summary.txt
-        0.55  fit_michon2019_B.txt, shape_discriminator.txt, universal_thermal_mass.txt, v6_numbers.txt, ysyk_analyze_g10.txt, ysyk_analyze_g10_dt.txt, ysyk_analyze
-        0.56  drift_test.txt, shape_discriminator.txt, universal_thermal_mass.txt
+       0.550  fit_michon2019_B.txt, shape_discriminator.txt, v14_cT_curvature.txt, v6_numbers.txt, ysyk_analyze_g20.txt, ysyk_summary.txt
+        0.55  fit_michon2019_B.txt, shape_discriminator.txt, universal_thermal_mass.txt, v14_cT_curvature.txt, v14_n3_band.txt, v6_numbers.txt, ysyk_analyze_g10.txt
+        0.56  drift_test.txt, shape_discriminator.txt, universal_thermal_mass.txt, v14_n3_band.txt
+       0.578  not computed: published B (CeCu5.9Au0.1)
        0.580  shape_discriminator.txt, uniform_table.txt, universal_thermal_mass.txt, v12_numbers_extra.txt, v6_numbers.txt
+        0.60  fixed_slow_baths.txt, floor_extend.txt, uniform_frozen.txt, uniform_table.txt, v12_numbers_extra.txt, v14_n3_band.txt, ysyk_analyze_g20.txt, ysyk_summ
          0.6  band_dos.txt, beta_errors.txt, chowdhury_split.txt, drift_test.txt, figS_syk_table.txt, fig_main.txt, fig_syk.txt, fit_michon2019_B.txt, fixed_slow_ba
        0.603  floor_extend.txt, v12_numbers_extra.txt
         0.61  beta_errors.txt, drift_test.txt, lsco_numbers.txt, uniform_frozen.txt, uniform_table.txt
@@ -125,32 +140,31 @@ per-number sources:
       0.6464  figS_syk_table.txt, fig_syk.txt, syk_two_band.txt
       0.6465  chowdhury_split.txt, figS_syk_table.txt, fig_syk.txt, syk_two_band.txt, v12_numbers_extra.txt
         0.65  chowdhury_split.txt, drift_test.txt, figS_syk_table.txt, fig_syk.txt, fixed_slow_baths.txt, floor_extend.txt, nonflat_transport.txt, syk_two_band.txt,
-         0.7  band_dos.txt, beta_errors.txt, chowdhury_split.txt, drift_test.txt, fixed_slow_baths.txt, floor_extend.txt, lsco_bounds.txt, lsco_numbers.txt, nonflat
         0.70  drift_test.txt, fixed_slow_baths.txt, floor_extend.txt, q_doping.txt, shape_discriminator.txt, syk_two_band.txt, uniform_frozen.txt, uniform_table.txt
+         0.7  band_dos.txt, beta_errors.txt, chowdhury_split.txt, drift_test.txt, fixed_slow_baths.txt, floor_extend.txt, lsco_bounds.txt, lsco_numbers.txt, nonflat
        0.713  v12_numbers_extra.txt
-        0.72  lsco_numbers.txt, nonflat_transport.txt, syk_two_band.txt, uniform_table.txt, v6_numbers.txt
+        0.72  lsco_numbers.txt, nonflat_transport.txt, syk_two_band.txt, uniform_table.txt, v14_route2.txt, v6_numbers.txt
         0.75  drift_test.txt, floor_extend.txt, nonflat_transport.txt, syk_two_band.txt, uniform_frozen.txt, uniform_summary.txt, uniform_table.txt, v6_numbers.txt
-        0.76  band_dos.txt, lsco_bounds.txt, syk_two_band.txt, uniform_frozen.txt, uniform_table.txt, v12_numbers_extra.txt
+        0.76  band_dos.txt, lsco_bounds.txt, syk_two_band.txt, uniform_frozen.txt, uniform_table.txt, v12_numbers_extra.txt, v13_ndlsco_admr_band.txt
         0.78  fixed_slow_baths.txt, nonflat_transport.txt, q_doping.txt, uniform_table.txt, v12_numbers_extra.txt
-        0.80  fixed_slow_baths.txt, floor_extend.txt, uniform_frozen.txt, v12_numbers_extra.txt, v6_numbers.txt
          0.8  band_dos.txt, drift_test.txt, fixed_slow_baths.txt, floor_extend.txt, lsco_bounds.txt, lsco_numbers.txt, nonflat_transport.txt, q_doping.txt, shape_di
+        0.80  fixed_slow_baths.txt, floor_extend.txt, uniform_frozen.txt, v12_numbers_extra.txt, v13_conformal_ceiling.txt, v13_ndlsco_admr_band.txt, v6_numbers.txt
         0.81  fixed_slow_baths.txt, floor_extend.txt, lsco_numbers.txt, v12_numbers_extra.txt, v6_numbers.txt
         0.82  band_dos.txt, lsco_numbers.txt, q_doping.txt, uniform_frozen.txt, uniform_table.txt, v12_numbers_extra.txt, v6_numbers.txt
-        0.84  q_doping.txt, uniform_frozen.txt, uniform_table.txt, v6_numbers.txt
+        0.84  q_doping.txt, uniform_frozen.txt, uniform_table.txt, v14_route2.txt, v6_numbers.txt
         0.85  fixed_slow_baths.txt, q_doping.txt, shape_table_checks.txt, uniform_table.txt
-        0.87  fixed_slow_baths.txt, lsco_bounds.txt, lsco_numbers.txt, nonflat_transport.txt, v6_numbers.txt, vanhove_band.txt
+        0.87  fixed_slow_baths.txt, lsco_bounds.txt, lsco_numbers.txt, nonflat_transport.txt, v14_route2.txt, v6_numbers.txt, vanhove_band.txt
         0.89  fixed_slow_baths.txt, floor_extend.txt, lsco_numbers.txt, nonflat_transport.txt, uniform_frozen.txt
         0.90  band_dos.txt, nonflat_transport.txt, q_doping.txt, uniform_table.txt, v6_numbers.txt, vanhove_band.txt, ysyk_analyze_g10_dt.txt, ysyk_summary.txt
          0.9  band_dos.txt, drift_test.txt, fig_main.txt, fixed_slow_baths.txt, floor_extend.txt, lsco_bounds.txt, lsco_numbers.txt, nonflat_transport.txt, q_doping
         0.93  drift_test.txt, fixed_slow_baths.txt, lsco_numbers.txt, nonflat_transport.txt, uniform_table.txt, v6_numbers.txt, ysyk_analyze_g10.txt, ysyk_analyze_g
        0.934  drift_test.txt, v6_numbers.txt
         0.94  drift_test.txt, fig_main.txt, lsco_numbers.txt, nonflat_transport.txt, uniform_frozen.txt, v6_numbers.txt, ysyk_analyze_g10.txt, ysyk_analyze_g10_dt.t
-        0.95  drift_test.txt, fixed_slow_baths.txt, uniform_table.txt, v6_numbers.txt, ysyk_analyze_g10.txt, ysyk_analyze_g10_dt.txt, ysyk_analyze_g20.txt, ysyk_sum
-       0.955  drift_test.txt, v6_numbers.txt
+        0.95  drift_test.txt, fixed_slow_baths.txt, uniform_table.txt, v13_conformal_ceiling.txt, v6_numbers.txt, ysyk_analyze_g10.txt, ysyk_analyze_g10_dt.txt, ysy
        0.956  drift_test.txt, v6_numbers.txt, ysyk_analyze_g10_dt.txt
        0.965  drift_test.txt, ysyk_analyze_g10.txt, ysyk_analyze_g10_dt.txt, ysyk_summary.txt
        0.968  drift_test.txt, ysyk_analyze_g10.txt, ysyk_analyze_g10_dt.txt, ysyk_analyze_g20.txt, ysyk_summary.txt
-        0.97  drift_test.txt, fixed_slow_baths.txt, uniform_table.txt, v6_numbers.txt, ysyk_analyze_g10.txt, ysyk_analyze_g10_dt.txt, ysyk_analyze_g20.txt, ysyk_sum
+        0.97  drift_test.txt, fixed_slow_baths.txt, uniform_table.txt, v13_ndlsco_admr_band.txt, v6_numbers.txt, ysyk_analyze_g10.txt, ysyk_analyze_g10_dt.txt, ysyk
         0.98  drift_test.txt, nonflat_transport.txt, uniform_table.txt, v6_numbers.txt, ysyk_analyze_g10.txt, ysyk_analyze_g10_dt.txt, ysyk_analyze_g20.txt, ysyk_su
        0.984  drift_test.txt, ysyk_analyze_g10.txt, ysyk_analyze_g10_dt.txt, ysyk_analyze_g20.txt, ysyk_summary.txt
        0.986  drift_test.txt, v6_numbers.txt
@@ -161,8 +175,7 @@ per-number sources:
        0.995  ysyk_analyze_g10.txt, ysyk_analyze_g10_dt.txt, ysyk_analyze_g20.txt, ysyk_summary.txt
        0.998  ysyk_analyze_g10.txt, ysyk_analyze_g10_dt.txt, ysyk_analyze_g20.txt, ysyk_summary.txt
          1.0  band_dos.txt, drift_test.txt, figS_syk_table.txt, fig_main.txt, fig_syk.txt, fixed_slow_baths.txt, floor_extend.txt, lsco_bounds.txt, lsco_numbers.txt
-        1.00  band_dos.txt, drift_test.txt, figS_syk_table.txt, fig_main.txt, fig_syk.txt, fixed_slow_baths.txt, floor_extend.txt, lsco_bounds.txt, lsco_numbers.txt
-      1.0010  figS_syk_table.txt, fig_syk.txt, nonflat_transport.txt, syk_two_band.txt
+      1.0010  figS_syk_table.txt, fig_syk.txt, nonflat_transport.txt, syk_two_band.txt, v13_conformal_ceiling.txt
       1.0017  figS_syk_table.txt, fig_syk.txt, syk_two_band.txt
       1.0019  figS_syk_table.txt, fig_syk.txt, syk_two_band.txt
       1.0020  figS_syk_table.txt, fig_syk.txt, nonflat_transport.txt, syk_two_band.txt
@@ -170,207 +183,193 @@ per-number sources:
       1.0024  figS_syk_table.txt, fig_syk.txt, syk_two_band.txt
         1.01  drift_test.txt, nonflat_transport.txt, syk_two_band.txt, uniform_frozen.txt, uniform_table.txt, v12_numbers_extra.txt, v6_numbers.txt, ysyk_analyze_g2
        1.013  v12_numbers_extra.txt, ysyk_analyze_g20.txt, ysyk_summary.txt
-       1.031  drift_test.txt
-       1.032  fixed_slow_baths.txt
         1.04  drift_test.txt, nonflat_transport.txt, shape_discriminator.txt, uniform_frozen.txt
        1.046  ysyk_compare_g.txt, ysyk_summary.txt
-        1.05  fixed_slow_baths.txt, nonflat_transport.txt, syk_two_band.txt, v12_numbers_extra.txt, ysyk_compare_g.txt, ysyk_summary.txt
-       1.051  fixed_slow_baths.txt
+        1.05  fixed_slow_baths.txt, nonflat_transport.txt, syk_two_band.txt, v12_numbers_extra.txt, v13_conformal_ceiling.txt, ysyk_compare_g.txt, ysyk_summary.txt
        1.055  ysyk_compare_g.txt, ysyk_summary.txt
        1.058  ysyk_bos_formula.txt, ysyk_summary.txt
        1.061  ysyk_compare_g.txt, ysyk_summary.txt
        1.062  ysyk_summary.txt
        1.064  ysyk_compare_g.txt, ysyk_summary.txt
        1.078  ysyk_summary.txt
-        1.09  q_doping.txt, syk_two_band.txt, ysyk_analyze_g10.txt, ysyk_analyze_g10_dt.txt, ysyk_bos_formula.txt, ysyk_compare_g.txt, ysyk_summary.txt
        1.091  ysyk_compare_g.txt, ysyk_summary.txt
+        1.10  beta_errors.txt, lsco_numbers.txt, q_doping.txt, v12_numbers_extra.txt, v13_conformal_ceiling.txt, v6_numbers.txt, ysyk_analyze_g10.txt, ysyk_analyze_
          1.1  band_dos.txt, beta_errors.txt, drift_test.txt, fixed_slow_baths.txt, lsco_numbers.txt, q_doping.txt, shape_discriminator.txt, syk_two_band.txt, unifor
-        1.10  beta_errors.txt, lsco_numbers.txt, q_doping.txt, v12_numbers_extra.txt, v6_numbers.txt, ysyk_analyze_g10.txt, ysyk_analyze_g10_dt.txt, ysyk_bos_formul
-       1.104  beta_errors.txt, v12_numbers_extra.txt, v6_numbers.txt, ysyk_analyze_g10_dt.txt
         1.12  fixed_slow_baths.txt, lsco_numbers.txt, v6_numbers.txt, ysyk_analyze_g10.txt, ysyk_analyze_g10_dt.txt
-       1.125  fixed_slow_baths.txt, ysyk_analyze_g10.txt
         1.14  lsco_numbers.txt, uniform_frozen.txt, ysyk_analyze_g10.txt, ysyk_analyze_g10_dt.txt
-       1.149  band_dos.txt, fixed_slow_baths.txt
          1.2  band_dos.txt, fit_michon2019_B.txt, fixed_slow_baths.txt, lsco_numbers.txt, q_doping.txt, uniform_frozen.txt, uniform_table.txt, v12_numbers_extra.txt
         1.22  lsco_numbers.txt, uniform_table.txt, ysyk_analyze_g10.txt, ysyk_analyze_g10_dt.txt
         1.24  fit_michon2019_B.txt, fixed_slow_baths.txt, uniform_frozen.txt, v12_numbers_extra.txt
         1.29  band_dos.txt, chowdhury_split.txt, shape_discriminator.txt
          1.3  band_dos.txt, chowdhury_split.txt, fixed_slow_baths.txt, lsco_numbers.txt, q_doping.txt, shape_discriminator.txt, shape_table_checks.txt, uniform_froz
-       1.304  fixed_slow_baths.txt
         1.31  lsco_numbers.txt, v6_numbers.txt
+        1.33  uniform_table.txt
        1.354  chowdhury_split.txt, v12_numbers_extra.txt
-        1.40  drift_test.txt, lsco_numbers.txt, ysyk_summary.txt
+        1.39  not computed: published B (Ce3Pd20Si6)
          1.4  band_dos.txt, chowdhury_split.txt, drift_test.txt, lsco_numbers.txt, q_doping.txt, shape_table_checks.txt, uniform_frozen.txt, uniform_table.txt, v12_
+        1.40  drift_test.txt, lsco_numbers.txt, ysyk_summary.txt
         1.47  v12_numbers_extra.txt
        1.497  chowdhury_split.txt
-       1.500  chowdhury_split.txt, drift_test.txt, fixed_slow_baths.txt, v12_numbers_extra.txt, v6_numbers.txt, ysyk_compare_g.txt
          1.5  chowdhury_split.txt, drift_test.txt, fixed_slow_baths.txt, lsco_numbers.txt, q_doping.txt, shape_discriminator.txt, uniform_frozen.txt, v12_numbers_ex
         1.51  lsco_numbers.txt, v6_numbers.txt
       1.5300  uniform_frozen.txt, v12_numbers_extra.txt
-        1.54  fixed_slow_baths.txt, shape_discriminator.txt, uniform_frozen.txt
-        1.55  lsco_numbers.txt, v6_numbers.txt
-        1.57  fit_michon2019_B.txt, fixed_slow_baths.txt, shape_discriminator.txt, shape_table_checks.txt, vanhove_band.txt
+        1.54  fixed_slow_baths.txt, shape_discriminator.txt, uniform_frozen.txt, v13_conformal_ceiling.txt
+        1.55  lsco_numbers.txt, v13_conformal_ceiling.txt, v6_numbers.txt
         1.58  lsco_numbers.txt, v6_numbers.txt
-        1.60  beta_errors.txt, lsco_numbers.txt, v6_numbers.txt, ysyk_summary.txt
          1.6  beta_errors.txt, fit_michon2019_B.txt, fixed_slow_baths.txt, lsco_numbers.txt, q_doping.txt, shape_discriminator.txt, shape_table_checks.txt, uniform_
+        1.60  beta_errors.txt, lsco_numbers.txt, v13_ndlsco_admr_band.txt, v6_numbers.txt, ysyk_summary.txt
         1.66  not computed: ratio quoted in Michon 2023
-        1.70  drift_test.txt, fit_michon2019_B.txt, lsco_numbers.txt, v6_numbers.txt
          1.7  band_dos.txt, drift_test.txt, fit_michon2019_B.txt, lsco_numbers.txt, shape_discriminator.txt, v6_numbers.txt
+        1.70  drift_test.txt, fit_michon2019_B.txt, lsco_numbers.txt, v6_numbers.txt
         1.74  fit_michon2019_B.txt, lsco_numbers.txt, v6_numbers.txt
-        1.79  figS_syk_table.txt, fig_syk.txt, fixed_slow_baths.txt, shape_discriminator.txt, syk_two_band.txt
       1.7915  figS_syk_table.txt, fig_syk.txt, syk_two_band.txt
       1.7959  figS_syk_table.txt, fig_syk.txt, syk_two_band.txt, v12_numbers_extra.txt
          1.8  band_dos.txt, beta_errors.txt, figS_syk_table.txt, fig_syk.txt, fit_michon2019_B.txt, fixed_slow_baths.txt, q_doping.txt, shape_discriminator.txt, sha
         1.80  figS_syk_table.txt, fig_syk.txt, fit_michon2019_B.txt, syk_two_band.txt, v12_numbers_extra.txt
          1.9  shape_discriminator.txt, syk_two_band.txt, uniform_frozen.txt, v6_numbers.txt, ysyk_summary.txt
-        1.97  fixed_slow_baths.txt, shape_discriminator.txt, shape_table_checks.txt
          2.0  band_dos.txt, beta_errors.txt, chowdhury_split.txt, drift_test.txt, figS_syk_table.txt, fig_main.txt, fig_syk.txt, fit_michon2019_B.txt, fixed_slow_ba
-        2.00  band_dos.txt, drift_test.txt, figS_syk_table.txt, fig_main.txt, fig_syk.txt, fit_michon2019_B.txt, fixed_slow_baths.txt, lsco_numbers.txt, q_doping.tx
       2.0245  syk_two_band.txt
        2.026  chowdhury_split.txt, syk_two_band.txt
       2.0264  syk_two_band.txt
       2.0289  syk_two_band.txt
        2.031  chowdhury_split.txt, v12_numbers_extra.txt
-         2.1  beta_errors.txt, q_doping.txt, shape_discriminator.txt, shape_table_checks.txt, uniform_frozen.txt, v12_numbers_extra.txt, v6_numbers.txt, ysyk_analyz
+         2.1  beta_errors.txt, q_doping.txt, shape_discriminator.txt, shape_table_checks.txt, uniform_frozen.txt, v12_numbers_extra.txt, v14_n3_band.txt, v6_numbers
         2.12  v12_numbers_extra.txt
-         2.2  fig_doping.txt, lsco_bounds.txt, lsco_numbers.txt, q_doping.txt, shape_discriminator.txt, syk_two_band.txt, uniform_frozen.txt, uniform_table.txt, v6_
+         2.2  fig_doping.txt, lsco_bounds.txt, lsco_numbers.txt, q_doping.txt, shape_discriminator.txt, syk_two_band.txt, uniform_frozen.txt, uniform_table.txt, v14
+        2.27  uniform_frozen.txt, ysyk_analyze_g20.txt
          2.3  drift_test.txt, fixed_slow_baths.txt, floor_extend.txt, shape_discriminator.txt, syk_two_band.txt, uniform_frozen.txt, v12_numbers_extra.txt, ysyk_ana
-        2.33  uniform_frozen.txt, v12_numbers_extra.txt, ysyk_analyze_g20.txt
-         2.4  beta_errors.txt, drift_test.txt, fixed_slow_baths.txt, floor_extend.txt, lsco_bounds.txt, syk_two_band.txt, uniform_frozen.txt, ysyk_analyze_g20.txt, 
-        2.43  fixed_slow_baths.txt, ysyk_analyze_g20.txt
+         2.4  beta_errors.txt, drift_test.txt, fixed_slow_baths.txt, floor_extend.txt, lsco_bounds.txt, syk_two_band.txt, uniform_frozen.txt, v13_ndlsco_admr_band.t
+         2.5  beta_errors.txt, floor_extend.txt, lsco_bounds.txt, uniform_frozen.txt, universal_thermal_mass.txt, v13_ndlsco_admr_band.txt, v14_cT_curvature.txt, v1
         2.56  fit_michon2019_B.txt
-        2.60  fixed_slow_baths.txt, shape_table_checks.txt, v12_numbers_extra.txt
         2.63  fig_main.txt, fit_michon2019_B.txt, lsco_bounds.txt, v6_numbers.txt
-        2.69  v12_numbers_extra.txt
-         2.7  beta_errors.txt, fit_michon2019_B.txt, floor_extend.txt, shape_table_checks.txt, universal_thermal_mass.txt, v12_numbers_extra.txt, ysyk_summary.txt
+        2.69  v12_numbers_extra.txt, v14_cT_curvature.txt
         2.70  fit_michon2019_B.txt, ysyk_summary.txt
-        2.77  fixed_slow_baths.txt, v12_numbers_extra.txt, v6_numbers.txt
          2.8  beta_errors.txt, fit_michon2019_B.txt, fixed_slow_baths.txt, floor_extend.txt, lsco_bounds.txt, uniform_frozen.txt, uniform_table.txt, universal_therm
-        2.87  beta_errors.txt, fit_michon2019_B.txt, fixed_slow_baths.txt, lsco_bounds.txt
+        2.87  beta_errors.txt, fit_michon2019_B.txt, fixed_slow_baths.txt, lsco_bounds.txt, v13_ndlsco_admr_band.txt
         2.88  floor_extend.txt
-         2.9  beta_errors.txt, fit_michon2019_B.txt, fixed_slow_baths.txt, floor_extend.txt, lsco_bounds.txt, uniform_table.txt, universal_thermal_mass.txt, v6_numb
-        2.94  universal_thermal_mass.txt, v6_numbers.txt
+         2.9  beta_errors.txt, fit_michon2019_B.txt, fixed_slow_baths.txt, floor_extend.txt, lsco_bounds.txt, uniform_table.txt, universal_thermal_mass.txt, v13_ndl
+        2.94  universal_thermal_mass.txt, v14_n3_mass.txt, v6_numbers.txt
         3.00  drift_test.txt, figS_syk_table.txt, fig_main.txt, fig_syk.txt, floor_extend.txt, lsco_numbers.txt, syk_two_band.txt, universal_thermal_mass.txt, v12_n
-        3.02  fit_michon2019_B.txt
+        3.02  fit_michon2019_B.txt, v13_ndlsco_admr_band.txt
          3.1  beta_errors.txt, fig_main.txt, fixed_slow_baths.txt, floor_extend.txt, shape_discriminator.txt, shape_table_checks.txt, universal_thermal_mass.txt, v1
         3.13  universal_thermal_mass.txt
-        3.14  fixed_slow_baths.txt, shape_discriminator.txt, shape_table_checks.txt, v12_numbers_extra.txt, v6_numbers.txt
         3.16  beta_errors.txt, floor_extend.txt
+         3.2  beta_errors.txt, drift_test.txt, fixed_slow_baths.txt, floor_extend.txt, universal_thermal_mass.txt, v14_n3_mass.txt, v6_numbers.txt
         3.26  v12_numbers_extra.txt
         3.31  universal_thermal_mass.txt
-        3.35  shape_discriminator.txt, v12_numbers_extra.txt, v6_numbers.txt
-        3.38  beta_errors.txt, fixed_slow_baths.txt, floor_extend.txt, shape_discriminator.txt, v12_numbers_extra.txt
+        3.35  shape_discriminator.txt, v12_numbers_extra.txt, v14_n3_mass.txt, v6_numbers.txt
          3.4  beta_errors.txt, drift_test.txt, fixed_slow_baths.txt, floor_extend.txt, lsco_bounds.txt, shape_discriminator.txt, shape_table_checks.txt, uniform_tab
         3.40  drift_test.txt
         3.44  beta_errors.txt, fixed_slow_baths.txt, lsco_bounds.txt, shape_discriminator.txt, shape_table_checks.txt, v12_numbers_extra.txt, v6_numbers.txt
         3.45  uniform_table.txt, universal_thermal_mass.txt
-        3.48  v6_numbers.txt
+        3.48  v14_n3_mass.txt, v6_numbers.txt
         3.49  v6_numbers.txt
-         3.5  beta_errors.txt, drift_test.txt, floor_extend.txt, shape_table_checks.txt, uniform_table.txt, universal_thermal_mass.txt, v6_numbers.txt
+         3.5  beta_errors.txt, drift_test.txt, floor_extend.txt, shape_table_checks.txt, uniform_table.txt, universal_thermal_mass.txt, v14_n3_mass.txt, v6_numbers.
         3.59  universal_thermal_mass.txt
-         3.6  beta_errors.txt, uniform_summary.txt, uniform_table.txt, universal_thermal_mass.txt, v6_numbers.txt, ysyk_summary.txt
+         3.6  beta_errors.txt, uniform_summary.txt, uniform_table.txt, universal_thermal_mass.txt, v14_n3_mass.txt, v6_numbers.txt, ysyk_summary.txt
         3.62  not computed: digitization check (extract_michon2019_curves.py, needs the arXiv PDF)
-         3.7  beta_errors.txt, fit_michon2019_B.txt, universal_thermal_mass.txt, v6_numbers.txt
+         3.7  beta_errors.txt, fit_michon2019_B.txt, universal_thermal_mass.txt, v13_ndlsco_admr_band.txt, v14_n3_mass.txt, v6_numbers.txt
         3.71  universal_thermal_mass.txt, v6_numbers.txt
         3.72  fit_michon2019_B.txt
         3.76  beta_errors.txt, v6_numbers.txt
-         3.8  beta_errors.txt, nonflat_transport.txt, universal_thermal_mass.txt, v6_numbers.txt, vanhove_band.txt, ysyk_analyze_g20.txt, ysyk_summary.txt
-        3.87  fixed_slow_baths.txt, v12_numbers_extra.txt, vanhove_band.txt
+         3.8  beta_errors.txt, nonflat_transport.txt, universal_thermal_mass.txt, v14_route2.txt, v6_numbers.txt, vanhove_band.txt, ysyk_analyze_g20.txt, ysyk_summa
         3.89  uniform_summary.txt, universal_thermal_mass.txt
          3.9  beta_errors.txt, fixed_slow_baths.txt, uniform_summary.txt, universal_thermal_mass.txt, v12_numbers_extra.txt, vanhove_band.txt, ysyk_analyze_g10.txt,
         4.03  chowdhury_split.txt, uniform_table.txt
-        4.04  chowdhury_split.txt, universal_thermal_mass.txt, v12_numbers_extra.txt, v6_numbers.txt
-         4.1  beta_errors.txt, fig_main.txt, fixed_slow_baths.txt, lsco_bounds.txt, q_doping.txt, uniform_summary.txt, universal_thermal_mass.txt, v6_numbers.txt
+         4.1  beta_errors.txt, fig_main.txt, fixed_slow_baths.txt, lsco_bounds.txt, q_doping.txt, uniform_summary.txt, universal_thermal_mass.txt, v14_route2.txt, v
         4.14  not computed: digitization check (extract_michon2019_curves.py, needs the arXiv PDF)
          4.2  beta_errors.txt, drift_test.txt, fig_doping.txt, lsco_bounds.txt, nonflat_transport.txt, q_doping.txt, uniform_summary.txt, uniform_table.txt, univers
+         4.3  uniform_table.txt, universal_thermal_mass.txt, v13_ndlsco_admr_band.txt
          4.4  beta_errors.txt, drift_test.txt, fixed_slow_baths.txt, universal_thermal_mass.txt
-         4.5  lsco_bounds.txt, uniform_table.txt, universal_thermal_mass.txt, v6_numbers.txt
+         4.5  lsco_bounds.txt, uniform_table.txt, universal_thermal_mass.txt, v13_ndlsco_admr_band.txt, v14_route2.txt, v6_numbers.txt
        4.558  v12_numbers_extra.txt
-         4.6  universal_thermal_mass.txt, v12_numbers_extra.txt, v6_numbers.txt
-        4.64  v12_numbers_extra.txt, v6_numbers.txt
-        4.69  beta_errors.txt, v12_numbers_extra.txt, v6_numbers.txt
-         4.7  beta_errors.txt, v12_numbers_extra.txt, v6_numbers.txt
+         4.6  universal_thermal_mass.txt, v12_numbers_extra.txt, v14_route2.txt, v6_numbers.txt
+        4.69  beta_errors.txt, v12_numbers_extra.txt, v13_conformal_ceiling.txt, v14_n3_band.txt, v6_numbers.txt
+         4.7  beta_errors.txt, v12_numbers_extra.txt, v13_conformal_ceiling.txt, v14_n3_band.txt, v14_route2.txt, v6_numbers.txt
        4.756  v12_numbers_extra.txt
       4.7647  v12_numbers_extra.txt
-        4.91  fixed_slow_baths.txt, lsco_bounds.txt, uniform_table.txt, v12_numbers_extra.txt, v6_numbers.txt
-       4.913  fixed_slow_baths.txt, lsco_bounds.txt, v12_numbers_extra.txt, v6_numbers.txt
-         5.5  beta_errors.txt, fixed_slow_baths.txt, lsco_numbers.txt, uniform_table.txt, ysyk_analyze_g10.txt, ysyk_analyze_g10_dt.txt
-        5.57  v12_numbers_extra.txt, v6_numbers.txt
-         5.7  beta_errors.txt, lsco_numbers.txt, uniform_table.txt, ysyk_analyze_g10.txt, ysyk_analyze_g10_dt.txt
+         4.8  drift_test.txt, nonflat_transport.txt, v12_numbers_extra.txt, v13_conformal_ceiling.txt, ysyk_summary.txt
+        4.91  fixed_slow_baths.txt, lsco_bounds.txt, uniform_table.txt, v12_numbers_extra.txt, v13_conformal_ceiling.txt, v13_ndlsco_admr_band.txt, v6_numbers.txt
+       4.913  fixed_slow_baths.txt, lsco_bounds.txt, v12_numbers_extra.txt, v13_conformal_ceiling.txt, v6_numbers.txt
+       4.914  v13_conformal_ceiling.txt
+       4.918  figS_syk_table.txt, fig_syk.txt, syk_two_band.txt, v13_conformal_ceiling.txt
+       4.926  v13_conformal_ceiling.txt
+        4.93  figS_syk_table.txt, fig_syk.txt, syk_two_band.txt, v13_conformal_ceiling.txt
+       4.958  v13_conformal_ceiling.txt
+         5.0  beta_errors.txt, drift_test.txt, lsco_bounds.txt, lsco_numbers.txt, shape_discriminator.txt, uniform_table.txt, v12_numbers_extra.txt, v13_conformal_c
+       5.045  v13_conformal_ceiling.txt
+       5.129  v13_conformal_ceiling.txt
+        5.17  not computed: closed form pi^3/6 = 5.168 (elastic ceiling, App. elastic; table in v13_conformal_ceiling.txt)
+         5.2  v14_n3_band.txt
+         5.5  beta_errors.txt, fixed_slow_baths.txt, lsco_numbers.txt, uniform_table.txt, v14_route2.txt, ysyk_analyze_g10.txt, ysyk_analyze_g10_dt.txt
+        5.57  v12_numbers_extra.txt, v14_n3_band.txt, v6_numbers.txt
+         5.7  beta_errors.txt, lsco_numbers.txt, uniform_table.txt, v14_n3_band.txt, ysyk_analyze_g10.txt, ysyk_analyze_g10_dt.txt
          5.8  drift_test.txt, nonflat_transport.txt, uniform_summary.txt, uniform_table.txt, ysyk_analyze_g10.txt, ysyk_analyze_g10_dt.txt
          5.9  beta_errors.txt, drift_test.txt, v6_numbers.txt, ysyk_analyze_g10.txt, ysyk_analyze_g10_dt.txt
-        6.03  v12_numbers_extra.txt
          6.1  beta_errors.txt, lsco_bounds.txt, q_doping.txt, ysyk_analyze_g10.txt, ysyk_analyze_g10_dt.txt, ysyk_summary.txt
-        6.35  v12_numbers_extra.txt, v6_numbers.txt
+         6.4  drift_test.txt, syk_two_band.txt, v12_numbers_extra.txt, v6_numbers.txt
+         6.5  beta_errors.txt, v14_n3_band.txt
        6.580  v12_numbers_extra.txt
-         6.6  nonflat_transport.txt, v12_numbers_extra.txt
-         6.8  lsco_bounds.txt, lsco_numbers.txt, nonflat_transport.txt, q_doping.txt, uniform_table.txt
-         7.0  beta_errors.txt, drift_test.txt, fixed_slow_baths.txt, lsco_bounds.txt, v12_numbers_extra.txt, v6_numbers.txt
-        7.17  v12_numbers_extra.txt, v6_numbers.txt
-        7.28  v12_numbers_extra.txt, v6_numbers.txt, vanhove_band.txt
-        7.37  fixed_slow_baths.txt, nonflat_transport.txt, shape_table_checks.txt, v12_numbers_extra.txt, v6_numbers.txt
-       7.370  fixed_slow_baths.txt, nonflat_transport.txt, shape_table_checks.txt, v12_numbers_extra.txt, v6_numbers.txt
-         7.4  beta_errors.txt, fixed_slow_baths.txt, lsco_bounds.txt, nonflat_transport.txt, shape_table_checks.txt, uniform_table.txt, v12_numbers_extra.txt, v6_nu
-        7.54  v12_numbers_extra.txt, v6_numbers.txt
-         7.6  beta_errors.txt, uniform_summary.txt, uniform_table.txt
-        7.65  fixed_slow_baths.txt
-        7.66  nonflat_transport.txt, uniform_table.txt, v12_numbers_extra.txt
-         7.8  lsco_numbers.txt, nonflat_transport.txt, uniform_table.txt, v12_numbers_extra.txt, v6_numbers.txt
-        7.82  v12_numbers_extra.txt, v6_numbers.txt
+         6.6  nonflat_transport.txt, v12_numbers_extra.txt, v13_ndlsco_admr_band.txt
+         6.8  lsco_bounds.txt, lsco_numbers.txt, nonflat_transport.txt, q_doping.txt, uniform_table.txt, v14_route2.txt
+         7.0  beta_errors.txt, drift_test.txt, fixed_slow_baths.txt, lsco_bounds.txt, v12_numbers_extra.txt, v14_route2.txt, v6_numbers.txt
+       7.370  fixed_slow_baths.txt, nonflat_transport.txt, shape_table_checks.txt, v12_numbers_extra.txt, v13_conformal_ceiling.txt, v6_numbers.txt
+        7.37  fixed_slow_baths.txt, nonflat_transport.txt, shape_table_checks.txt, v12_numbers_extra.txt, v13_conformal_ceiling.txt, v6_numbers.txt
+       7.371  v13_conformal_ceiling.txt
+       7.376  v13_conformal_ceiling.txt
+       7.389  v13_conformal_ceiling.txt
+         7.4  beta_errors.txt, fixed_slow_baths.txt, lsco_bounds.txt, nonflat_transport.txt, shape_table_checks.txt, uniform_table.txt, v12_numbers_extra.txt, v13_c
+       7.437  v13_conformal_ceiling.txt
+       7.567  v13_conformal_ceiling.txt
+         7.6  beta_errors.txt, uniform_summary.txt, uniform_table.txt, v13_conformal_ceiling.txt
+       7.694  v13_conformal_ceiling.txt
+       7.752  v13_conformal_ceiling.txt
          7.9  beta_errors.txt, nonflat_transport.txt
-         8.0  beta_errors.txt, v6_numbers.txt, ysyk_summary.txt
         8.20  q_doping.txt
-         8.3  floor_extend.txt, v6_numbers.txt
-         8.5  q_doping.txt, vanhove_band.txt
-         8.6  nonflat_transport.txt, ysyk_analyze_g10.txt, ysyk_analyze_g10_dt.txt, ysyk_analyze_g20.txt
-        8.71  v12_numbers_extra.txt
+         8.4  beta_errors.txt, uniform_table.txt, universal_thermal_mass.txt
+         8.5  q_doping.txt, v13_ndlsco_admr_band.txt, vanhove_band.txt
+         8.6  nonflat_transport.txt, v14_route2.txt, ysyk_analyze_g10.txt, ysyk_analyze_g10_dt.txt, ysyk_analyze_g20.txt
+        8.75  beta_errors.txt
          8.8  beta_errors.txt, floor_extend.txt, lsco_bounds.txt, lsco_numbers.txt, nonflat_transport.txt, v6_numbers.txt, vanhove_band.txt
-         8.9  fixed_slow_baths.txt, lsco_numbers.txt, q_doping.txt, uniform_table.txt, ysyk_analyze_g10.txt, ysyk_analyze_g10_dt.txt, ysyk_analyze_g20.txt
-        9.00  fig_main.txt, v12_numbers_extra.txt, v6_numbers.txt, vanhove_band.txt
-         9.1  beta_errors.txt, floor_extend.txt, v6_numbers.txt, ysyk_analyze_g10.txt, ysyk_analyze_g10_dt.txt, ysyk_summary.txt
+         8.9  fixed_slow_baths.txt, lsco_numbers.txt, q_doping.txt, uniform_table.txt, v13_ndlsco_admr_band.txt, ysyk_analyze_g10.txt, ysyk_analyze_g10_dt.txt, ysyk
+         9.0  fig_main.txt, universal_thermal_mass.txt, v12_numbers_extra.txt, v13_ndlsco_admr_band.txt, v6_numbers.txt, vanhove_band.txt, ysyk_analyze_g10.txt, ysy
          9.2  universal_thermal_mass.txt, v6_numbers.txt, vanhove_band.txt, ysyk_analyze_g10.txt, ysyk_analyze_g10_dt.txt, ysyk_analyze_g20.txt
-        9.47  fixed_slow_baths.txt, v12_numbers_extra.txt
+         9.4  beta_errors.txt, nonflat_transport.txt, v14_n3_band.txt, ysyk_analyze_g10.txt, ysyk_analyze_g10_dt.txt
          9.5  fixed_slow_baths.txt, floor_extend.txt, v12_numbers_extra.txt, vanhove_band.txt, ysyk_analyze_g10.txt, ysyk_analyze_g10_dt.txt, ysyk_analyze_g20.txt, 
         9.52  ysyk_analyze_g10.txt, ysyk_summary.txt
          9.6  beta_errors.txt, uniform_summary.txt, uniform_table.txt, ysyk_analyze_g10_dt.txt, ysyk_compare_g.txt
         9.78  ysyk_analyze_g20.txt, ysyk_summary.txt
-         9.8  floor_extend.txt, lsco_numbers.txt, q_doping.txt, ysyk_analyze_g10.txt, ysyk_analyze_g10_dt.txt, ysyk_analyze_g20.txt, ysyk_summary.txt
+         9.8  floor_extend.txt, lsco_numbers.txt, q_doping.txt, v14_route2.txt, ysyk_analyze_g10.txt, ysyk_analyze_g10_dt.txt, ysyk_analyze_g20.txt, ysyk_summary.tx
        9.870  v12_numbers_extra.txt
          9.9  universal_thermal_mass.txt, v12_numbers_extra.txt, v6_numbers.txt, vanhove_band.txt, ysyk_analyze_g10.txt, ysyk_analyze_g10_dt.txt, ysyk_summary.txt
-        9.98  fixed_slow_baths.txt, v12_numbers_extra.txt, v6_numbers.txt
-        10.0  drift_test.txt, fit_michon2019_B.txt, fixed_slow_baths.txt, nonflat_transport.txt, q_doping.txt, shape_discriminator.txt, universal_thermal_mass.txt, 
-        10.1  floor_extend.txt, lsco_bounds.txt, lsco_numbers.txt, universal_thermal_mass.txt, v6_numbers.txt, ysyk_analyze_g10.txt, ysyk_analyze_g10_dt.txt, ysyk_a
+        10.1  floor_extend.txt, lsco_bounds.txt, lsco_numbers.txt, universal_thermal_mass.txt, v14_route2.txt, v6_numbers.txt, ysyk_analyze_g10.txt, ysyk_analyze_g1
+        10.2  beta_errors.txt, lsco_numbers.txt, uniform_table.txt, universal_thermal_mass.txt, v6_numbers.txt, ysyk_analyze_g10.txt, ysyk_analyze_g10_dt.txt, ysyk_
        10.27  ysyk_analyze_g20.txt, ysyk_summary.txt
        10.28  ysyk_analyze_g10.txt, ysyk_analyze_g10_dt.txt, ysyk_summary.txt
        10.39  ysyk_analyze_g10.txt, ysyk_analyze_g10_dt.txt, ysyk_summary.txt
         10.5  fixed_slow_baths.txt, floor_extend.txt, lsco_bounds.txt, universal_thermal_mass.txt, ysyk_analyze_g10.txt, ysyk_analyze_g10_dt.txt, ysyk_analyze_g20.t
         10.6  universal_thermal_mass.txt, ysyk_analyze_g10.txt, ysyk_analyze_g10_dt.txt, ysyk_analyze_g20.txt, ysyk_compare_g.txt, ysyk_summary.txt
        10.63  ysyk_analyze_g10.txt, ysyk_analyze_g10_dt.txt, ysyk_analyze_g20.txt, ysyk_summary.txt
-        10.9  beta_errors.txt, nonflat_transport.txt, q_doping.txt, universal_thermal_mass.txt, ysyk_analyze_g10.txt, ysyk_analyze_g10_dt.txt, ysyk_analyze_g20.txt,
+        10.7  lsco_numbers.txt, nonflat_transport.txt, universal_thermal_mass.txt, v13_ndlsco_admr_band.txt, v14_n3_band.txt, ysyk_analyze_g10.txt, ysyk_analyze_g10
        10.94  ysyk_analyze_g10.txt, ysyk_analyze_g10_dt.txt, ysyk_analyze_g20.txt, ysyk_summary.txt
        11.00  beta_errors.txt, ysyk_analyze_g20.txt, ysyk_summary.txt
-        11.0  beta_errors.txt, floor_extend.txt, ysyk_analyze_g10.txt, ysyk_analyze_g10_dt.txt, ysyk_analyze_g20.txt, ysyk_compare_g.txt, ysyk_summary.txt
         11.1  nonflat_transport.txt, universal_thermal_mass.txt, ysyk_analyze_g10.txt, ysyk_analyze_g10_dt.txt, ysyk_analyze_g20.txt, ysyk_compare_g.txt, ysyk_summa
         11.2  floor_extend.txt, q_doping.txt, universal_thermal_mass.txt, ysyk_analyze_g10.txt, ysyk_analyze_g10_dt.txt, ysyk_analyze_g20.txt, ysyk_summary.txt
        11.23  ysyk_analyze_g10.txt, ysyk_analyze_g10_dt.txt, ysyk_analyze_g20.txt, ysyk_summary.txt
-       11.26  fixed_slow_baths.txt, shape_table_checks.txt, v12_numbers_extra.txt, v6_numbers.txt
         11.3  fit_michon2019_B.txt, fixed_slow_baths.txt, floor_extend.txt, shape_table_checks.txt, universal_thermal_mass.txt, v12_numbers_extra.txt, v6_numbers.tx
         11.5  floor_extend.txt, q_doping.txt, uniform_summary.txt, uniform_table.txt, universal_thermal_mass.txt, ysyk_analyze_g10.txt, ysyk_analyze_g10_dt.txt, ysy
        11.56  ysyk_analyze_g10_dt.txt, ysyk_analyze_g20.txt, ysyk_summary.txt
-        11.6  beta_errors.txt, lsco_numbers.txt, uniform_table.txt, universal_thermal_mass.txt, ysyk_analyze_g10.txt, ysyk_analyze_g10_dt.txt, ysyk_analyze_g20.txt,
        11.60  lsco_numbers.txt, universal_thermal_mass.txt, ysyk_analyze_g10.txt, ysyk_analyze_g10_dt.txt, ysyk_summary.txt
+        11.6  beta_errors.txt, lsco_numbers.txt, uniform_table.txt, universal_thermal_mass.txt, ysyk_analyze_g10.txt, ysyk_analyze_g10_dt.txt, ysyk_analyze_g20.txt,
        11.61  universal_thermal_mass.txt, ysyk_analyze_g10_dt.txt, ysyk_analyze_g20.txt, ysyk_compare_g.txt, ysyk_summary.txt
-        11.7  fixed_slow_baths.txt, floor_extend.txt, lsco_numbers.txt, nonflat_transport.txt, universal_thermal_mass.txt, v6_numbers.txt, ysyk_analyze_g10.txt, ysy
+        11.7  fixed_slow_baths.txt, floor_extend.txt, lsco_numbers.txt, nonflat_transport.txt, universal_thermal_mass.txt, v14_n3_band.txt, v14_route2.txt, v6_numbe
         11.8  nonflat_transport.txt, universal_thermal_mass.txt, v12_numbers_extra.txt, v6_numbers.txt, ysyk_analyze_g10.txt, ysyk_analyze_g10_dt.txt, ysyk_analyze_
-       11.84  nonflat_transport.txt, v12_numbers_extra.txt, v6_numbers.txt
        11.87  universal_thermal_mass.txt, ysyk_analyze_g10.txt, ysyk_analyze_g10_dt.txt, ysyk_compare_g.txt, ysyk_summary.txt
         11.9  floor_extend.txt, nonflat_transport.txt, q_doping.txt, universal_thermal_mass.txt, ysyk_analyze_g10.txt, ysyk_analyze_g10_dt.txt, ysyk_analyze_g20.txt
        11.94  floor_extend.txt, ysyk_analyze_g20.txt, ysyk_compare_g.txt, ysyk_summary.txt
-       12.03  fixed_slow_baths.txt, v12_numbers_extra.txt
        12.10  ysyk_analyze_g10.txt, ysyk_analyze_g10_dt.txt, ysyk_compare_g.txt, ysyk_summary.txt
         12.2  drift_test.txt, fit_michon2019_B.txt, nonflat_transport.txt, universal_thermal_mass.txt, v6_numbers.txt, vanhove_band.txt, ysyk_analyze_g10.txt, ysyk_
        12.21  ysyk_analyze_g20.txt, ysyk_summary.txt
-       12.28  fixed_slow_baths.txt, shape_table_checks.txt, v12_numbers_extra.txt, v6_numbers.txt, ysyk_analyze_g10.txt, ysyk_analyze_g10_dt.txt, ysyk_analyze_g20.t
         12.3  fixed_slow_baths.txt, nonflat_transport.txt, shape_table_checks.txt, universal_thermal_mass.txt, v12_numbers_extra.txt, v6_numbers.txt, vanhove_band.t
         12.4  beta_errors.txt, fit_michon2019_B.txt, floor_extend.txt, uniform_summary.txt, universal_thermal_mass.txt, ysyk_analyze_g10.txt, ysyk_analyze_g10_dt.tx
        12.51  universal_thermal_mass.txt, v12_numbers_extra.txt, ysyk_summary.txt
@@ -381,47 +380,55 @@ per-number sources:
           13  beta_errors.txt, fig_main.txt, fit_michon2019_B.txt, fixed_slow_baths.txt, lsco_numbers.txt, q_doping.txt, uniform_summary.txt, universal_thermal_mass
         13.2  fit_michon2019_B.txt, fixed_slow_baths.txt, lsco_numbers.txt, universal_thermal_mass.txt, v12_numbers_extra.txt
       13.235  v12_numbers_extra.txt
-        13.3  beta_errors.txt, fit_michon2019_B.txt, uniform_summary.txt, universal_thermal_mass.txt
         13.5  universal_thermal_mass.txt
-       13.68  fixed_slow_baths.txt, v12_numbers_extra.txt
         13.8  beta_errors.txt, universal_thermal_mass.txt
           14  beta_errors.txt, fig_doping.txt, fixed_slow_baths.txt, lsco_numbers.txt, q_doping.txt, uniform_summary.txt, universal_thermal_mass.txt, v12_numbers_ex
-       14.13  v12_numbers_extra.txt, v6_numbers.txt
         14.3  beta_errors.txt, universal_thermal_mass.txt, v6_numbers.txt
-          15  beta_errors.txt, drift_test.txt, fixed_slow_baths.txt, q_doping.txt, universal_thermal_mass.txt, v6_numbers.txt
+          15  beta_errors.txt, drift_test.txt, fixed_slow_baths.txt, q_doping.txt, universal_thermal_mass.txt, v14_n3_band.txt, v6_numbers.txt
         15.5  universal_thermal_mass.txt, v6_numbers.txt
-          16  drift_test.txt, fit_michon2019_B.txt, lsco_numbers.txt, universal_thermal_mass.txt, v6_numbers.txt, ysyk_summary.txt
+          16  drift_test.txt, fit_michon2019_B.txt, lsco_numbers.txt, universal_thermal_mass.txt, v13_conformal_ceiling.txt, v14_route2.txt, v6_numbers.txt, ysyk_su
           17  drift_test.txt, fig_doping.txt, fit_michon2019_B.txt, lsco_numbers.txt, q_doping.txt
+        17.6  q_doping.txt
           18  fixed_slow_baths.txt, q_doping.txt
           19  fixed_slow_baths.txt, q_doping.txt
-          20  drift_test.txt, fit_michon2019_B.txt, lsco_numbers.txt, q_doping.txt, shape_discriminator.txt, shape_table_checks.txt, v12_numbers_extra.txt, v6_numbe
+          20  drift_test.txt, fit_michon2019_B.txt, lsco_numbers.txt, q_doping.txt, shape_discriminator.txt, shape_table_checks.txt, v12_numbers_extra.txt, v13_conf
           21  fit_michon2019_B.txt, q_doping.txt, v12_numbers_extra.txt, v6_numbers.txt
           23  drift_test.txt
-          24  drift_test.txt, fit_michon2019_B.txt, q_doping.txt, v6_numbers.txt, ysyk_analyze_g20.txt, ysyk_summary.txt
+          24  drift_test.txt, fit_michon2019_B.txt, q_doping.txt, v14_cT_curvature.txt, v6_numbers.txt, ysyk_analyze_g20.txt, ysyk_summary.txt
        24.49  ysyk_summary.txt
           25  fixed_slow_baths.txt, v12_numbers_extra.txt, ysyk_summary.txt
        25.09  ysyk_summary.txt
        25.33  ysyk_summary.txt
        25.41  ysyk_summary.txt
           27  drift_test.txt, v6_numbers.txt
+          28  not computed: 1 - (0.72-0.84) from v14_route2.txt geometry check: 16-28 percent
           30  drift_test.txt, lsco_numbers.txt, q_doping.txt, v6_numbers.txt, vanhove_band.txt
           32  not computed: T_c (K)
           33  drift_test.txt, v6_numbers.txt, vanhove_band.txt
-          40  drift_test.txt, lsco_numbers.txt, v6_numbers.txt
-          41  ysyk_analyze_g10.txt, ysyk_analyze_g10_dt.txt, ysyk_analyze_g20.txt
+          35  drift_test.txt
+          36  not computed: published B (Sr3Ru2O7, Rost 2011)
+          37  not computed: R_opt 5.7-6.4 over 4.69 (v14_n3_band.txt): 21-37 percent
+          40  drift_test.txt, lsco_numbers.txt, v13_conformal_ceiling.txt, v14_n3_band.txt, v14_route2.txt, v6_numbers.txt
+          41  v14_n3_band.txt, ysyk_analyze_g10.txt, ysyk_analyze_g10_dt.txt, ysyk_analyze_g20.txt
           48  drift_test.txt, lsco_numbers.txt, v6_numbers.txt
-          50  drift_test.txt, lsco_numbers.txt, nonflat_transport.txt, v6_numbers.txt
+          50  drift_test.txt, lsco_numbers.txt, nonflat_transport.txt, v13_conformal_ceiling.txt, v14_n3_band.txt, v14_n3_mass.txt, v6_numbers.txt
+          59  not computed: published resistivity slope (YbAgGe)
           60  drift_test.txt
-          61  fixed_slow_baths.txt
           70  not computed: energy (meV)
-          75  drift_test.txt
-          80  drift_test.txt, v6_numbers.txt
+          75  drift_test.txt, v14_n3_mass.txt
+          80  drift_test.txt, v14_n3_band.txt, v6_numbers.txt
           85  drift_test.txt, v6_numbers.txt
-         100  drift_test.txt, nonflat_transport.txt, shape_table_checks.txt, v6_numbers.txt
+          99  not computed: published (Michon 2019, Eu-LSCO C/T at 8 T, percent of normal state)
+         100  drift_test.txt, nonflat_transport.txt, shape_table_checks.txt, v13_conformal_ceiling.txt, v14_n3_band.txt, v14_n3_mass.txt, v6_numbers.txt
+         115  v13_ndlsco_admr_band.txt
          127  not computed: published gamma (Sr3Ru2O7)
-         150  drift_test.txt
+         140  not computed: derived: Q is proportional to gamma_b at fixed omega_p, so CeCoIn5 Q = 0.18 -> 4.91 needs gamma_b ~ 140 (hand calculation, CHANGES_v14.md)
+         150  drift_test.txt, v14_n3_mass.txt
+         160  not computed: published tight-binding t (Grissonnanche 2021)
          195  not computed: energy (meV)
-         200  drift_test.txt, nonflat_transport.txt
+         200  drift_test.txt, nonflat_transport.txt, v14_n3_band.txt, v14_n3_mass.txt
          205  not computed: temperature (K, Smit 2021)
-         300  drift_test.txt, lsco_numbers.txt, nonflat_transport.txt
+         300  drift_test.txt, lsco_numbers.txt, nonflat_transport.txt, v13_conformal_ceiling.txt, v14_n3_band.txt, v14_n3_mass.txt
+         582  not computed: published plasma energy (Michon 2023)
+         583  band_dos.txt
          700  not computed: 3,700 digitized points (extraction step)

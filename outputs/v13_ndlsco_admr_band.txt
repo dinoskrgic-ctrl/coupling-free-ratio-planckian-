@@ -1,0 +1,13 @@
+filling n = 0.7605  (p = 0.2395; Grissonnanche fit p = 0.248)
+N(EF) = 4.538 /eV/Cu (both spins)  ->  gamma_b = 10.69 mJ/K^2/mol
+K = 115.3 meV
+alpha = 1.2: predicted A_sq = 3.69 Ohm/K per plane
+alpha = 0.8: predicted A_sq = 2.46 Ohm/K per plane
+alpha = 1.6: predicted A_sq = 4.91 Ohm/K per plane
+measured A_sq = 7.4 -> alpha from resistivity on this band = 2.41 +- 0.26
+B = 2.87: Q(ADMR, alpha=1.2+-0.4) = 4.47 +- 1.49;  Q(resistivity, same band) = 8.98 +- 0.97
+B = 3.02: Q(ADMR, alpha=1.2+-0.4) = 4.25 +- 1.42;  Q(resistivity, same band) = 8.53 +- 0.92
+ratio of the two alphas: 2.01
+Nd-LSCO: A1 = 0.487 uOhm cm/K -> A_sq = 7.38 Ohm/K, alpha = 2.40, Q (ADMR band) = 8.95 (+-12%: 1.07)
+Eu-LSCO: A1 = 0.33 uOhm cm/K -> A_sq = 5.00 Ohm/K, alpha = 1.63, Q (ADMR band) = 6.62 (+-12%: 0.79)
+N*K: ADMR band (with kz) = 0.523, Michon LSCO band = 0.357; ratio Michon/ADMR = 0.682

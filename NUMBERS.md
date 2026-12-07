@@ -1,8 +1,27 @@
-# Where every number of paper v12 comes from
+# Where every number of paper v15 comes from
 
 All outputs are in `outputs/<name>.txt`, written by `bash run_all.sh`. Scripts are in `scripts/` unless a folder is named.
-`outputs/check_numbers.txt` lists every decimal and every integer above 12 in `paper/entropy_v12.tex`, with the output files that print it to the paper's precision.
+`outputs/check_numbers.txt` lists every decimal and every integer above 12 in `paper/entropy_v15.tex`, with the output files that print it to the paper's precision.
 That check matches by value, so a number can match by coincidence. This file gives the intended source for each result.
+Current count (v15): 463 distinct numbers, 442 reproduced by the outputs, 21 published inputs or derived values (listed in `check_numbers.py`), 0 unexplained.
+
+Section numbers below follow v15: I intro, II model, III two solvable baths, IV Q across strange metals, V LSCO, VI scope and assumptions, VII discussion.
+The v12 version of this file is in `history/NUMBERS_v12.md`; the tables below keep its rows and add or replace the rows that changed in v13-v15.
+
+## Added or changed in v13-v15
+| Result | Source |
+|---|---|
+| Elastic ceiling with rho0/rho: C_b,eff 7.371-7.694, ceiling 4.914-5.129, at most pi^3/6 = 5.17 | `v13_conformal_ceiling.txt` (`scripts/v13_checks/conformal_ceiling.py`) |
+| Nd-LSCO on the ADMR band (Sec. V.D): 9.0 +- 1.0, ADMR 4.5 +- 1.5 | `v13_ndlsco_admr_band.txt`, `data/kw_points_v14.json` |
+| Route 1 (Sec. V.A): lambda = 0.46 from the optical mass; inelastic alpha 4.1-4.7; R_opt 5.7-6.4, 21-37% above 4.69 (4.6-4.8 on the TB band); beta 2.5-2.8 | `v14_n3_band.txt`, `v14_n3_mass.txt` (`calcs_v14/n3_band_optics.py`, `n3_mass.py`) |
+| Route 2 (Sec. V.A): Q = 10.1 (8.9-11.7), 9.8 in 16 T; optical alpha Q 7.3-8.2; parabolic 6.8-7.0; least favorable TB 6.8, parabolic 5.4; B threshold 3.8-4.5; quasi-elastic share 0.27-0.51 of the slope; optical/dc 0.72-0.84 | `v14_route2.txt` |
+| Fig. data (b): model slopes 0.62-0.63 with lambda = 0.46 on the TB band | `figures/fig3b_model_numbers.json` (`scripts/v14_v15/fig3_data_v14.py`), `calcs_v14/fig3b_model_numbers.json` |
+| Q across materials (Sec. IV, Fig. kw): every plotted point and range | `data/kw_points_v14.json` (`scripts/v14_v15/fig_kw_v14.py`; inputs in the script, sources in App. data details) |
+| Map figure (beta, eta), YbRh2Si2 point | `scripts/v14_v15/fig_map_v14.py`, `bath.py` |
+| Fig. 1 (phase diagram sketch + lattice): illustrative, no numbers | `scripts/v14_v15/make_fig1_v15.py` |
+| beta 2.5-4 -> bath relaxes at 0.3-0.8 kBT/hbar, up to 4x slower than conformal | derived in Sec. V.B from beta through the spectrum shapes of Table I (`v6_numbers.txt`, `fixed_slow_baths.txt`); optical beta from `v14_n3_band.txt`, photoemission beta is a published input |
+
+Rows below that disagree with the table above are superseded by it (the LSCO values were revised in v14d).
 
 ## Abstract and Sec. I
 | Result | Source |
