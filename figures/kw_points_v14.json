@@ -1,0 +1,145 @@
+[
+ {
+  "material": "LSCO $p=0.24$",
+  "family": "cu",
+  "B_mJ_per_mol_ln": 2.2,
+  "V_A3": 94.3,
+  "B_per_cm3": 0.03874030407229448,
+  "alpha_gamma_b_per_cm3": 0.39127707113017424,
+  "Q": 10.1,
+  "Q_lo": 9.8,
+  "Q_hi": 10.1
+ },
+ {
+  "material": "LSCO $p=0.25$",
+  "family": "cu",
+  "B_mJ_per_mol_ln": 2.1,
+  "V_A3": 94.3,
+  "B_per_cm3": 0.03697938115991746,
+  "alpha_gamma_b_per_cm3": 0.34575721384522823,
+  "Q": 9.35,
+  "Q_lo": 8.44,
+  "Q_hi": 10.2
+ },
+ {
+  "material": "Nd-LSCO",
+  "family": "cu",
+  "B_mJ_per_mol_ln": 2.87,
+  "V_A3": 93.3,
+  "B_per_cm3": 0.05108016483693779,
+  "alpha_gamma_b_per_cm3": 0.4597214835324401,
+  "Q": 9.0,
+  "Q_lo": 6.7,
+  "Q_hi": 11.3
+ },
+ {
+  "material": "Nd-LSCO (ADMR)",
+  "family": "cu_open",
+  "B_mJ_per_mol_ln": 2.87,
+  "V_A3": 93.3,
+  "B_per_cm3": 0.05108016483693779,
+  "alpha_gamma_b_per_cm3": 0.22986074176622004,
+  "Q": 4.5,
+  "Q_lo": 3.0,
+  "Q_hi": 6.0
+ },
+ {
+  "material": "Eu-LSCO",
+  "family": "cu",
+  "B_mJ_per_mol_ln": 2.63,
+  "V_A3": 93.3,
+  "B_per_cm3": 0.04680865279482452,
+  "alpha_gamma_b_per_cm3": 0.3089371084458418,
+  "Q": 6.6,
+  "Q_lo": 4.9,
+  "Q_hi": 8.3
+ },
+ {
+  "material": "Sr$_3$Ru$_2$O$_7$",
+  "family": "ru",
+  "B_mJ_per_mol_ln": 36,
+  "V_A3": 78.3,
+  "B_per_cm3": 0.7634714052282904,
+  "alpha_gamma_b_per_cm3": 3.5883156045729647,
+  "Q": 4.7,
+  "Q_lo": 3.7,
+  "Q_hi": 6.1
+ },
+ {
+  "material": "CeCu$_{5.9}$Au$_{0.1}$",
+  "family": "ko",
+  "B_mJ_per_mol_ln": 578,
+  "V_A3": 105,
+  "B_per_cm3": 9.140934067454717,
+  "alpha_gamma_b_per_cm3": 16.45368132141849,
+  "Q": 1.8,
+  "Q_lo": 0.4,
+  "Q_hi": 3.6
+ },
+ {
+  "material": "YbRh$_2$Si$_2$",
+  "family": "ko",
+  "B_mJ_per_mol_ln": 151,
+  "V_A3": 79.1,
+  "B_per_cm3": 3.1699506480670196,
+  "alpha_gamma_b_per_cm3": 1.9019703888402117,
+  "Q": 0.6,
+  "Q_lo": 0.17,
+  "Q_hi": 3.4
+ },
+ {
+  "material": "CeCoIn$_5$",
+  "family": "ko",
+  "B_mJ_per_mol_ln": 400,
+  "V_A3": 160.7,
+  "B_per_cm3": 4.133292610756769,
+  "alpha_gamma_b_per_cm3": 0.7439926699362184,
+  "Q": 0.18,
+  "Q_lo": 0.1,
+  "Q_hi": 0.4
+ },
+ {
+  "material": "YbAgGe",
+  "family": "ko",
+  "B_mJ_per_mol_ln": 318,
+  "V_A3": 59.4,
+  "B_per_cm3": 8.889814771483957,
+  "alpha_gamma_b_per_cm3": 2.5780462837303473,
+  "Q": 0.29,
+  "Q_lo": 0.073,
+  "Q_hi": 1.13
+ },
+ {
+  "material": "Ce$_3$Pd$_{20}$Si$_6$",
+  "family": "ko",
+  "B_mJ_per_mol_ln": 1329,
+  "V_A3": 463,
+  "B_per_cm3": 4.766460814617203,
+  "alpha_gamma_b_per_cm3": 1.286944419946645,
+  "Q": 0.27,
+  "Q_lo": 0.22,
+  "Q_hi": 0.32
+ },
+ {
+  "material": "Ce$_2$PdIn$_8$",
+  "family": "ko",
+  "B_mJ_per_mol_ln": 195,
+  "V_A3": 268,
+  "B_per_cm3": 1.2082362303822711,
+  "alpha_gamma_b_per_cm3": 0.459129767545263,
+  "Q": 0.38,
+  "Q_lo": 0.096,
+  "Q_hi": 1.78
+ },
+ {
+  "material": "CeRh$_6$Ge$_4$",
+  "family": "fm",
+  "B_mJ_per_mol_ln": 290,
+  "V_A3": 170.4,
+  "B_per_cm3": 2.826053925162818,
+  "alpha_gamma_b_per_cm3": 0.12152031878200116,
+  "Q": 0.043,
+  "Q_lo": 0.01,
+  "Q_hi": 0.115
+ }
+]

@@ -1,0 +1,7 @@
+T = 0.01 t: Q (log counted once) vs uniform share 1 - ell of the coupling variance
+  uniform share 0.00: Q = 11.48   random-channel ratio a/B = 11.48   uniform-channel ratio = nan
+  uniform share 0.25: Q = 9.57   random-channel ratio a/B = 12.40   uniform-channel ratio = 3.56
+  uniform share 0.50: Q = 7.61   random-channel ratio a/B = 13.35   uniform-channel ratio = 3.89
+  uniform share 0.75: Q = 5.81   random-channel ratio a/B = 14.06   uniform-channel ratio = 4.10
+  uniform share 1.00: Q = 4.19   random-channel ratio a/B = nan   uniform-channel ratio = 4.19
+random channel alone: 11.5-14.1;  uniform channel alone: 3.6-4.2

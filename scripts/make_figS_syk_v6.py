@@ -5,7 +5,7 @@ Writes figS_syk.pdf/png next to the .tex files and ../outputs/figS_syk_table.txt
 import numpy as np, os, sys
 import matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt
 import scienceplots  # noqa: F401
-plt.style.use(["science", "no-latex"]); plt.rcParams.update({"font.size": 8, "mathtext.fontset": "cm", "savefig.dpi": 300})
+plt.style.use(["science", "no-latex"]); plt.rcParams.update({"font.size": 8, "axes.labelsize": 10.5, "xtick.labelsize": 9, "ytick.labelsize": 9, "mathtext.fontset": "cm", "savefig.dpi": 300})
 HERE = os.path.dirname(os.path.abspath(__file__))
 SYK = os.path.join(HERE, '..', 'syk_two_band')
 sys.path.insert(0, SYK)
@@ -62,17 +62,18 @@ for lab, fF, fa, Uf, r, dt in extra:
     rows.append((lab, Uf, 0.3, r, dt, a0 / Cb, 2 * B / (3 * gb), Q, Q / Qs))
     ax[1].bar(len(rows) - 1, Q / Qs, color='0.6', width=0.6)
 ax[0].set_xscale('log'); ax[0].set_xlabel('$T/D$  (stars, bars: $T\\to0$)'); ax[0].set_ylabel('$\\lambda$')
-ax[0].text(1.1e-4, 1.45, 'lines: $\\frac{2}{3\\gamma_b}\\,|d(C/T)/d\\ln T|$\ndots: $\\hbar/(\\tau_{\\rm tr}k_BT\\,C_b)$', fontsize=6.5)
-ax[0].legend(fontsize=6.5, frameon=False, loc='center right')
+ax[0].text(1.1e-4, 1.45, 'lines: $\\frac{2}{3\\gamma_b}\\,|d(C/T)/d\\ln T|$\ndots: $\\hbar/(\\tau_{\\rm tr}k_BT\\,C_b)$', fontsize=7.8)
+ax[0].legend(fontsize=7.8, frameon=False, loc='center right')
 ax[1].axhline(1, color='k', lw=0.8); ax[1].set_ylim(0.99, 1.01); ax[1].set_yticks([0.99, 0.995, 1.0, 1.005, 1.01])
 ax[1].set_xticks(range(len(rows))); labs = []
 for i, r in enumerate(rows):
     tag = '' if i < 3 else {0.1: '$U_f=0.1$', }.get(r[1], '') or ('$d\\tau/2$' if r[4] == 0.01 else '$N_c=N_f$')
     labs.append((tag + '\n' if tag else '') + f'$\\lambda={r[5]:.2f}$')
-ax[1].set_xticklabels(labs, fontsize=6)
+ax[1].set_xticklabels(labs, fontsize=7.2)
 ax[1].set_ylabel(r'$Q/Q_{\rm conf}$')
 fig.tight_layout(pad=0.3)
-fig.savefig(os.path.join(HERE, '..', '..', 'figS_syk.pdf')); fig.savefig(os.path.join(HERE, '..', '..', 'figS_syk.png'))
+for _d in (os.path.join(HERE, '..', 'figures'),):  # [v15] repro/figures only
+    fig.savefig(os.path.join(_d, 'figS_syk.pdf')); fig.savefig(os.path.join(_d, 'figS_syk.png'))
 with open(os.path.join(HERE, '..', 'outputs', 'figS_syk_table.txt'), 'w') as fh:
     fh.write('case | Uf/D | U | r=Nc/Nf | dtau | lam_tr=alpha/C_b | lam_C=2B/(3 gamma_b) | Q | Q/Q*\n')
     for r in rows:

@@ -1,0 +1,24 @@
+Ec=1.0 u*rho=1000
+   gamma T/E_L=3e-03: r=0.527 beta=3.09 C_b=10.98
+   gamma T/E_L=1e-02: r=0.603 beta=2.88 C_b=10.26
+   gamma T/E_L=2e-02: r=0.659 beta=2.74 C_b=9.80
+   gamma T/E_L=3e-02: r=0.697 beta=2.65 C_b=9.51
+   gamma T/E_L=5e-02: r=0.752 beta=2.54 C_b=9.12
+Ec=0.3 u*rho=1000
+   gamma T/E_L=3e-03: r=0.574 beta=2.95 C_b=10.52
+   gamma T/E_L=1e-02: r=0.672 beta=2.71 C_b=9.70
+   gamma T/E_L=2e-02: r=0.750 beta=2.54 C_b=9.14
+   gamma T/E_L=3e-02: r=0.805 beta=2.44 C_b=8.78
+   gamma T/E_L=5e-02: r=0.889 beta=2.30 C_b=8.30
+Ec=3.0 u*rho=1000
+   gamma T/E_L=3e-03: r=0.506 beta=3.16 C_b=11.19
+   gamma T/E_L=1e-02: r=0.573 beta=2.96 C_b=10.53
+   gamma T/E_L=2e-02: r=0.622 beta=2.83 C_b=10.10
+   gamma T/E_L=3e-02: r=0.654 beta=2.75 C_b=9.84
+   gamma T/E_L=5e-02: r=0.699 beta=2.65 C_b=9.50
+Ec=1.0 u*rho=1
+   gamma T/E_L=3e-03: r=0.406 beta=3.52 C_b=12.41
+   gamma T/E_L=1e-02: r=0.442 beta=3.38 C_b=11.94
+   gamma T/E_L=2e-02: r=0.464 beta=3.30 C_b=11.67
+   gamma T/E_L=3e-02: r=0.478 beta=3.25 C_b=11.51
+   gamma T/E_L=5e-02: r=0.495 beta=3.19 C_b=11.32

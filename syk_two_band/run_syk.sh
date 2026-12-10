@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
-# Two-band SYK check (v6 Supplemental Material Sec. S10, Q/Q_conf = 1.0020-1.0024).
-#   bash run_syk.sh --quick   (default) re-fit the saved out/*.npy arrays: analyze.py + ../scripts/make_figS_syk_v6.py (seconds)
-#   bash run_syk.sh --full    re-solve everything (Matsubara free energies + real-axis Kubo rates on 2^21-point grids),
-#                          then the same two steps. Expect several hours on one core and ~1-2 GB RAM; the original
+# [repro-added] Two-band SYK check (paper Sec. S8, Q/Q* = 1.002).
+#   ./run_syk.sh --quick   (default) re-fit the saved out/*.npy arrays: analyze.py + final.py  (seconds)
+#   ./run_syk.sh --full    re-solve everything (Matsubara free energies + real-axis Kubo rates on 2^21-point grids),
+#                          then analyze.py + final.py. Expect several hours on one core and ~1-2 GB RAM; the original
 #                          real-axis logs show 90-270 s per temperature point, 10 points per run, 3 real-axis runs.
 # The full run OVERWRITES out/*.npy and out/log_*.txt in this folder.
 set -euo pipefail
@@ -26,5 +26,5 @@ elif [[ "$MODE" != "--quick" ]]; then
 fi
 echo "== analyze.py (B fits of the saved free energies)"
 $PY "$HERE/analyze.py"
-echo "== make_figS_syk_v6.py (figS_syk.{pdf,png} next to the .tex files; ../outputs/figS_syk_table.txt)"
-$PY "$HERE/../scripts/make_figS_syk_v6.py"
+echo "== final.py (table + fig_syk.{pdf,png} in out/)"
+$PY "$HERE/final.py"

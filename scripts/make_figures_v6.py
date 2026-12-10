@@ -24,11 +24,11 @@ sys.path.insert(0, H)
 from bath import w_conf, w_arc, S0, Cb, optical_model, QS, CB_CONF, arctan_table, beta_of_Cb
 
 D = lambda f: os.path.join(H, "..", "data", f)
-OUT = lambda f: os.path.join(H, "..", "..", f)
+OUT = lambda f: os.path.join(H, "..", "figures", f)  # [v10] figures go to repro/figures, not over the paper figures
 STYLE = ["science", "no-latex"]
 plt.style.use(STYLE)
-plt.rcParams.update({"font.size": 8, "axes.labelsize": 8, "xtick.labelsize": 7, "ytick.labelsize": 7,
-                     "legend.fontsize": 6.5, "mathtext.fontset": "cm", "savefig.dpi": 300})
+plt.rcParams.update({"font.size": 8, "axes.labelsize": 10.5, "xtick.labelsize": 9, "ytick.labelsize": 9,
+                     "legend.fontsize": 7.5, "mathtext.fontset": "cm", "savefig.dpi": 300})
 CONF, BOS, KON, DATA, ND = "#009E73", "#0072B2", "#D55E00", "0.2", "#CC79A7"
 W1 = 3.375
 KB = 8.617e-5
@@ -42,12 +42,17 @@ Q_ND = {"in-plane": 8.34, "ADMR": 4.58}   # Nd-LSCO p = 0.24 with B = 2.87 (SM S
 CB_LSCO = (10.8, 14.3)         # release route (low) to slope route with alpha = 5.7 (high)
 
 
+TEX = lambda f: os.path.join(H, "..", "..", f)  # the tex folder
+
+
 def save(fig, name):
-    fig.savefig(OUT(name + ".pdf")); fig.savefig(OUT(name + ".png")); plt.close(fig)
+    for out in (OUT,):  # [v15] repro/figures only; the paper's copies are updated by hand
+        fig.savefig(out(name + ".pdf")); fig.savefig(out(name + ".png"))
+    plt.close(fig)
 
 
 def label(ax, s, x=0.03, y=0.95, **kw):
-    ax.text(x, y, s, transform=ax.transAxes, fontsize=8, va="top", ha="left", **kw)
+    ax.text(x, y, s, transform=ax.transAxes, fontsize=9.6, va="top", ha="left", **kw)
 
 
 def saddle():
@@ -71,45 +76,55 @@ def fig1():
     fig, a = plt.subplots(figsize=(W1, 2.9))
     xb = np.linspace(1.4, 5.25, 220); cbx = np.interp(xb, be, cb)
     a.axhspan(1.0, 1.3, color="0.88", lw=0, zorder=0)
-    a.text(5.2, 1.2, r"$\eta>1$: no local bath", fontsize=6.3, color="0.35", va="center", ha="right")
-    for Q, lab in ((2, "2"), (QS, "4.9"), (7, "7"), (10, "10"), (13, "13")):
+    a.text(5.2, 1.2, r"$\eta>1$: no monotonic local bath", fontsize=7.6, color="0.35", va="center", ha="right")
+    for Q, lab in ((2, "2"), (QS, "4.91"), (7, "7"), (10, "10"), (13, "13")):
         y = Q/cbx; m = y < 1.27
         a.plot(xb[m], y[m], color="0.6", lw=0.55, ls="--", zorder=1)
         if Q < 5:   # label at the left edge
-            xl = 1.47; a.text(xl, Q/np.interp(xl, xb, cbx)+0.012, rf"$Q={lab}$", fontsize=5.6, color="0.4", ha="left", va="bottom")
+            xl = 1.47; a.text(xl, Q/np.interp(xl, xb, cbx)+0.012, rf"$Q={lab}$", fontsize=6.7, color="0.4", ha="left", va="bottom")
         else:       # label where the contour leaves the top of the frame
             xl = float(np.interp(1.22, (Q/cbx)[::-1], xb[::-1]))
-            a.text(xl+0.04, 1.22, rf"$Q={lab}$", fontsize=5.6, color="0.4", ha="left", va="center")
+            a.text(xl+0.04, 1.22, rf"$Q={lab}$", fontsize=6.7, color="0.4", ha="left", va="center")
     # Kondo lattices: eta only (beta unmeasured)
     a.axhspan(0.02, 0.25, color=KON, alpha=0.10, lw=0, zorder=0)
-    a.text(1.47, 0.135, r"Kondo lattices ($\beta$ unmeasured)", fontsize=6.2, color=KON, va="center")
+    a.text(1.47, 0.135, r"Kondo lattices ($\beta$ unmeasured)", fontsize=7.4, color=KON, va="center")
     # photoemission range of beta in Bi-based cuprates
     a.plot([3.0, 4.0], [0.282, 0.282], color="0.45", lw=2.2, solid_capstyle="butt", zorder=2)
-    a.text(4.08, 0.282, r"photoemission $\beta$ (Bi-based)", fontsize=5.6, color="0.35", ha="left", va="center",
+    a.text(4.08, 0.282, r"photoemission $\beta$ (Bi-based)", fontsize=6.7, color="0.35", ha="left", va="center",
            bbox=dict(fc="white", ec="none", pad=0.4), zorder=6)
+    # v7: fixed baths slower than conformal (own dynamics, b = 1 + 3 I_w/pi^2)
+    for fam, wf, Iw, lab in (("min", lambda s: (lambda x: min(1.0, x/s)), lambda s: s*s/6, r"$\min(1,x/s)$"),
+                             ("exp", lambda s: (lambda x: -np.expm1(-x/s)), lambda s: s*s, r"$1-e^{-x/s}$")):
+        ss = np.linspace(0.45, 1.6, 14); bb = np.array([S0(wf(s_)) for s_ in ss]); ee = 1/(1+3*np.array([Iw(s_) for s_ in ss])/np.pi**2)
+        m = (bb > 1.4) & (bb < 5.25)
+        a.plot(bb[m], ee[m], color="0.25", lw=0.8, ls=(0, (1, 1.2)), zorder=3)
+        i = int(np.argmin(abs(bb - (4.55 if fam == "min" else 2.55))))
+        a.text(bb[i]+0.03, ee[i]-0.035, lab, fontsize=6.7, color="0.25", ha="left", va="top", zorder=6,
+               bbox=dict(fc="white", ec="none", pad=0.2))
+    a.plot(S0(lambda x: min(1.0, x)), 1/(1+0.5/np.pi**2), "o", ms=3.2, mfc="white", mec="0.25", mew=0.7, zorder=7)
     # self-damped field: (beta, 1/(1+delta)) along the saddle
     d = saddle()
     for k in d:
         T = np.array(d[k]["T"])[2:-2]; m = (T >= 1e-5) & (T <= 1e-2)
         b_ = np.array(d[k]["beta"])[2:-2][m]; e_ = 1/(1+np.array(d[k]["delta"])[2:-2][m])
         a.plot(b_, e_, color=BOS, lw=2.0 if k == "Ec1.0_u1000" else 0.9, alpha=0.9, solid_capstyle="round", zorder=4)
-    a.text(2.38, 1.045, "self-damped 2D field", color=BOS, fontsize=6.3, ha="left", va="bottom")
+    a.text(2.38, 1.045, "self-damped 2D field", color=BOS, fontsize=7.6, ha="left", va="bottom")
     # LSCO p = 0.24
     s = lsco_samples()
     from scipy.spatial import ConvexHull
     hull = ConvexHull(s[:, :2]); a.fill(*s[hull.vertices, :2].T, fc=DATA, ec="none", alpha=0.13, zorder=2)
     c = s[np.isclose(s[:, 2], 2.2)]; hc = ConvexHull(c[:, :2])
     a.fill(*c[hc.vertices, :2].T, fc="none", ec=DATA, lw=1.0, zorder=5)
-    a.text(4.17, 0.84, "LSCO\n$p=0.24$", color=DATA, fontsize=6.2, ha="left", va="center",
+    a.text(4.17, 0.84, "LSCO\n$p=0.24$", color=DATA, fontsize=7.4, ha="left", va="center",
            bbox=dict(fc="white", ec="none", pad=0.4), zorder=6)
     # Nd-LSCO p = 0.24, two transport routes, beta assumed equal to LSCO's
     for key, q in Q_ND.items():
         lo, hi = q/CB_LSCO[1], q/CB_LSCO[0]
         a.add_patch(plt.Rectangle((3.0, lo), 1.1, hi-lo, fc="none", ec=ND, lw=0.8, ls=(0, (2.5, 1.5)), zorder=5))
-        a.text(4.17, (lo+hi)/2, f"Nd-LSCO, {key}", color=ND, fontsize=5.8, ha="left", va="center",
+        a.text(4.17, (lo+hi)/2, f"Nd-LSCO, {key}", color=ND, fontsize=7, ha="left", va="center",
                bbox=dict(fc="white", ec="none", pad=0.4), zorder=6)
     a.plot(2.0, 2/3, "*", color=CONF, ms=10, mec="k", mew=0.4, zorder=7)
-    a.text(1.47, 0.70, "conformal bath\n" r"$\beta=2$, $\eta=2/3$, $Q=4.91$", color=CONF, fontsize=6.2, ha="left", va="bottom")
+    a.text(1.47, 0.70, "conformal bath\n" r"$\beta=2$, $\eta=2/3$, $Q=4.91$", color=CONF, fontsize=7.4, ha="left", va="bottom")
     a.set_xlim(1.4, 5.25); a.set_ylim(0, 1.27)
     a.set_xlabel(r"exponent $\beta$ (photoemission, or optics via $R_{\rm opt}=2C_b/\pi$)")
     a.set_ylabel(r"entropy share $\eta=\gamma_b\lambda/B$")
@@ -129,7 +144,7 @@ def fig2():
         T = np.array(d[key]["T"])[2:-2]; b.plot(T, np.array(d[key]["beta"])[2:-2], color=BOS, lw=0.5, alpha=0.6)
     b.axhspan(3.0, 4.0, color="0.5", alpha=0.15, lw=0)
     b.axhline(2.0, color=CONF, lw=1.4)
-    b.text(1.5e-2, 2.07, "conformal", color=CONF, fontsize=6.3, va="bottom", ha="right")
+    b.text(1.5e-2, 2.07, "conformal", color=CONF, fontsize=7.6, va="bottom", ha="right")
     b.set_xscale("log"); b.set_ylim(1.6, 5); b.set_xlabel(r"$\gamma k_BT/E_L$"); b.set_ylabel(r"$\beta$")
     b.legend(frameon=False, loc="lower left", bbox_to_anchor=(0.0, 0.1)); label(b, "(a)", x=0.03, y=0.95)
     e = ax[1]
@@ -186,7 +201,7 @@ def fig3():
     b.plot([0, 0], [5.0, 5.7], color=DATA, lw=4, solid_capstyle="butt", clip_on=False, zorder=5)
     b.set_xlim(0, 90); b.set_ylim(0, 62); b.set_xlabel(r"$\hbar\omega/k_BT$"); b.set_ylabel(r"$\hbar/\tau(\omega)k_BT$")
     b.legend(frameon=False, loc="upper left", bbox_to_anchor=(0.06, 1.0)); label(b, "(b)", x=0.88, y=0.12)
-    fig.tight_layout(pad=0.3, h_pad=0.6); save(fig, "fig3_data")
+    fig.tight_layout(pad=0.3, h_pad=0.6); save(fig, "fig3_data_v6_unused")  # [v15] the paper uses fig3_data_v14.py
     return B, pp[0], s, lam
 
 
@@ -206,7 +221,7 @@ def figS_spectra():
     c.plot(x, w_arc(0.45)(x)/x, color=BOS, lw=1.4, label=r"self-damped, $r=0.45$")
     c.fill_between(x, w_arc(0.35)(x)/x, w_arc(0.6)(x)/x, color=BOS, alpha=0.2, lw=0)
     c.set_ylim(0, 1.8); c.set_xlim(0, 6); c.set_xlabel(r"$\hbar\Omega/k_BT$"); c.set_ylabel(r"$T\chi''_{\rm loc}(\Omega)/\Omega$ (normalized)")
-    c.legend(frameon=False, loc="upper right"); label(c, "(b)", x=0.85, y=0.12)
+    c.legend(frameon=False, loc="upper right"); label(c, "(b)", x=0.45, y=0.95)
     fig.tight_layout(pad=0.3); save(fig, "figS_spectra")
 
 
@@ -225,7 +240,7 @@ def figS_materials():
     ys = []
     for i, (lab, q, lo, hi, cc) in enumerate(rows):
         y = len(rows)-1-i; ys.append(y); a.errorbar(q, y, xerr=[[q-lo], [hi-q]], fmt="o", color=cc, ms=3, capsize=1.5, lw=0.9)
-    a.set_yticks(ys); a.set_yticklabels([r[0] for r in rows], fontsize=6); a.tick_params(axis="y", which="both", length=0)
+    a.set_yticks(ys); a.set_yticklabels([r[0] for r in rows], fontsize=7.2); a.tick_params(axis="y", which="both", length=0)
     a.set_xscale("log"); a.set_xlim(0.1, 33); a.set_ylim(-0.7, len(rows)-0.3); a.set_xlabel(r"$Q=\alpha\gamma_b/B$")
     a.xaxis.set_major_formatter(matplotlib.ticker.FuncFormatter(lambda v, _: f"{v:g}"))
     fig.tight_layout(pad=0.3); save(fig, "figS_materials")
@@ -238,7 +253,7 @@ def figS_exponents():
     pts = [("fractal, $d_s=4/3$", -1/3), ("$d=1.8$", -0.1), ("$d=2.2$", 0.1), ("membrane", 0.26),
            (r"long-range, $\sigma=1.5$", 0.33), ("3D, $z=2$", 0.5), ("2D, $z=2$", 0.0)]
     for lab, v in pts:
-        a.plot(1+v, v, "o", color=KON if v != 0 else BOS, ms=3); a.text(1+v+0.025, v-0.05, lab, fontsize=5.8)
+        a.plot(1+v, v, "o", color=KON if v != 0 else BOS, ms=3); a.text(1+v+0.025, v-0.05, lab, fontsize=7)
     a.set_xlabel(r"resistivity exponent $1+s$"); a.set_ylabel(r"$s$ in $C/T\propto T^{s}$"); a.set_xlim(0.55, 1.8)
     label(a, "(a)")
     b = ax[1]

@@ -1,0 +1,8 @@
+scripts/make_figures_v6.py:261: RuntimeWarning: overflow encountered in expm1
+  g = lambda W: 0.5*(2/np.expm1(W/T)+2/(np.exp(W/T)+1))
+scripts/make_figures_v6.py:261: RuntimeWarning: overflow encountered in exp
+  g = lambda W: 0.5*(2/np.expm1(W/T)+2/(np.exp(W/T)+1))
+fig1: LSCO beta 3.06-4.08, eta 0.62-0.94
+fig2 written
+fig3: Eu-LSCO B=2.631, power-law exponent -0.173; optics slope 0.625, lambda 0.398
+all v6 figures written

@@ -1,0 +1,779 @@
+\documentclass[aps,prb,twocolumn,amsmath,amssymb,nofootinbib,superscriptaddress]{revtex4-2}
+
+\usepackage{graphicx}
+\usepackage{bm}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!55!black,citecolor=blue!55!black,urlcolor=blue!55!black]{hyperref}
+
+\newcommand{\kB}{k_{B}}
+\newcommand{\ttr}{\tau_{\rm tr}}
+\newcommand{\aF}{\alpha^{2}F}
+\renewcommand{\Im}{\operatorname{Im}}
+\renewcommand{\Re}{\operatorname{Re}}
+\newcommand{\Asq}{A_{1}^{\square}}
+
+\begin{document}
+
+\title{Planckian dissipation per unit critical entropy: a coupling-free probe of strange metals}
+
+\author{Dino \v{S}krgi\'c}
+\email{dinoskrg@buffalo.edu}
+\affiliation{Department of Physics, University at Buffalo, SUNY, Buffalo, NY 14260, USA}
+
+\author{Dejan Stojkovic}
+%\email{ds77@buffalo.edu}
+\affiliation{Department of Physics, University at Buffalo, SUNY, Buffalo, NY 14260, USA}
+
+\date{\today}
+
+\begin{abstract}
+Strange metals combine a resistivity linear in temperature %, with a nearly Planckian scattering rate, 
+and an electronic specific heat that grows as $\ln(1/T)$. Every theory of these two laws contains a coupling between the electrons and a critical bath, and that coupling is fixed by fitting the data, so the size of either law cannot tell the theories apart. We show that for a local bath, % as in lattices of Sachdev-Ye-Kitaev (SYK) islands and in the Yukawa-SYK theory with spatially random coupling, Eliashberg theory is exact and 
+the coupling cancels in $Q\equiv\alpha\gamma_{b}/B$. Here $\alpha$ is the transport rate in units of $\kB T/\hbar$, $\gamma_{b}$ the Sommerfeld coefficient of the bare band and $B$ the coefficient of the logarithm in $C/T$. $Q$ depends only on how slowly the bath relaxes and on the fraction of the logarithm that comes from the mass enhancement of the electrons. A bath with conformal symmetry in time gives $Q=4\pi^{3}/21\zeta(3)=4.913$, exactly and to all orders in the coupling, and less when other degrees of freedom carry entropy. The critical boson of the Yukawa-SYK theory gives $Q\approx9$-$12$. We confirm both values with exact large-$N$ solutions in which $Q$ is never assumed, the two-band SYK model reproduces $4.913$ to $0.2\%$, and the full Yukawa-SYK model gives $Q=9.5$-$11.9$, within $2$-$7\%$ of our formula and unchanged to $2\%$ when the coupling is doubled. For La$_{2-x}$Sr$_{x}$CuO$_{4}$ at $x=0.24$, published resistivity and specific heat give $Q=8.8$-$10.1$, and at least $6.1$ for every tight-binding band, which excludes a conformal local bath. %the optical conductivity independently shows a bath slower than conformal. 
+Because $Q$ needs only the resistivity, the specific heat and the band of one crystal, it can serve as a coupling-free standard against which strange metals and their theories are compared.
+\end{abstract}
+
+\maketitle
+
+%=====================================================================
+\section{Introduction}
+\label{sec:intro}
+
+\begin{figure}[t]
+\includegraphics[width=\columnwidth]{fig_lattice.pdf}
+\caption{A local critical bath. Local units (arrows) on a two-dimensional lattice, critical at $p^{*}$, sit in the sea of conduction electrons (grey lines). They couple to the local electron density through couplings that vary randomly in space with zero mean (red $+$, blue $-$). Each electron therefore scatters locally, and the transport rate is the same all around the Fermi surface. One coupling $\lambda$ sets both the transport rate, $\alpha=C_{b}\lambda$, and the logarithm in $C/T$, $B=b\,\gamma_{b}\lambda$, so it cancels in $Q=\alpha\gamma_{b}/B=C_{b}/b$. What remains is a number $C_{b}$ set by how slowly the bath relaxes, and the fraction $\eta=1/b$ of the logarithm in $C/T$ that comes from the mass enhancement of the electrons. The units may be SYK islands, an AdS$_{2}$ sector, or a critical boson damped by the electrons themselves.}
+\label{fig:schematic}
+\end{figure}
+
+Near a quantum critical point, strange metals show a resistivity $\rho=\rho_{0}+A_{1}T$ with a transport rate close to the Planckian value $\hbar/\ttr\sim\kB T$~\cite{Bruin2013,Legros2019,HartnollMackenzie2022}. At the same time, their electronic specific heat grows logarithmically on cooling, $C_{\rm el}/T=B\ln(T_{0}/T)$. This pair of laws is best documented in hole-doped cuprates near the critical doping $p^{*}$ at which the pseudogap phase ends, where both persist down to the lowest temperatures once superconductivity is suppressed by a magnetic field~\cite{Daou2009,Cooper2009,Legros2019,Michon2019,Girod2021}. In Nd-LSCO, angle-dependent magnetoresistance (ADMR) finds that the $T$-linear part of the scattering rate is the same all around the Fermi surface~\cite{Grissonnanche2021}. Heavy-fermion compounds near their critical points show the same two laws~\cite{Lohneysen2007,Custers2003,Bianchi2003,TaupinPaschen2022}.
+
+The marginal Fermi liquid phenomenology~\cite{Varma1989} and several solvable models reproduce both laws~\cite{SachdevYe1993,Kitaev2015,SongJianBalents2017,Chowdhury2018,ChowdhuryRMP2022,FaulknerLiuMcGreevyVegh2011,Esterlis2021,PatelGuoEsterlisSachdev2023,SachdevReview2025}, but they disagree about the microscopic identity of the bath. In lattices of Sachdev-Ye-Kitaev (SYK) islands and in semi-local holographic metals, the bath has an emergent conformal symmetry in time. In the two-dimensional Yukawa-SYK theory, the bath is a critical boson whose coupling to the electrons varies randomly in space, and the same electrons damp it. Each model contains a coupling constant, and the coupling is fitted to the data. The size of the Planckian coefficient alone therefore does not discriminate between the models. The specific heat and the transport rate have been compared at a common coupling~\cite{Varma2020,Esterlis2021,PatelGuoEsterlisSachdev2023,Michon2023}, and the Yukawa-SYK theory reproduces key features of the optical conductivity of La$_{2-x}$Sr$_{x}$CuO$_{4}$ (LSCO)~\cite{Li2024}, but in each comparison the coupling remains a fit parameter.
+
+Fermi liquids met the same problem long ago, and it was solved by ratios in which the unknown interaction cancels. The Wilson ratio of the spin susceptibility to the Sommerfeld coefficient is $2$ for the Kondo impurity, whatever its Kondo temperature~\cite{Wilson1975}. The Kadowaki-Woods ratio of the $T^{2}$ coefficient of the resistivity to the square of the Sommerfeld coefficient is nearly the same across heavy-fermion compounds~\cite{KadowakiWoods1986}, and becomes material independent once the band is accounted for~\cite{Jacko2009}. Such ratios turn the measured numbers into a statement about the kind of interaction, without fitting its strength. Strange metals have no such ratio. The Planckian coefficient comes closest, but, as we show below, it contains the coupling and depends on the temperature at which the mass is read.
+
+We here formulate the ratio. When the bath is local, the coupling cancels from
+\begin{equation}
+Q\equiv\frac{\alpha\,\gamma_{b}}{B},
+\label{eq:Qdef}
+\end{equation}
+where $\alpha$ is the transport rate in units of $\kB T/\hbar$, defined with the band mass ($\hbar/\ttr=\alpha\kB T$), and $\gamma_{b}$ is the Sommerfeld coefficient of the bare band. We show that
+\begin{equation}
+Q=C_{b}\,\eta .
+\label{eq:Qfact}
+\end{equation}
+Here $C_{b}$ is a number set by how slowly the bath relaxes, which photoemission and optics measure through an exponent $\beta$, and $\eta$ is the fraction of the logarithm in $C/T$ that comes from the mass enhancement of the electrons. Because the coupling cancels, $Q$ can be read from three routine measurements, namely the low-temperature slope of the resistivity, the logarithm in $C/T$ and the band structure, and compared across materials without a fit.
+
+The cancellation rests on one fact: for a local bath with random couplings, Eliashberg theory is exact. The transport rate, the mass enhancement and the bath's share of the entropy then all follow from a single function, the Eliashberg function of the bath, whose height is the coupling and whose shape is the physics. For a bath with conformal symmetry in time and dynamics of its own we find $Q=4\pi^{3}/21\zeta(3)=4.913$ exactly, to all orders in the coupling. Since $B$ counts the heat stored by all critical degrees of freedom while $\alpha$ counts only those that scatter electrons, additional degrees of freedom can only lower this value. For the critical boson of the Yukawa-SYK theory, which the electrons themselves damp, almost all of the logarithm comes from the electron mass and $Q\approx9$-$12$. We test both values against exact large-$N$ solutions of the two-band SYK model and of the full Yukawa-SYK model, in which $Q$ is computed from the free energy and the Kubo formula without any reference to our formula.
+
+We then evaluate $Q$ from published data on LSCO at $x=0.24$, the one strange metal for which the resistivity, the specific heat and the band have all been measured near $p^{*}$. We obtain $Q=8.8$-$10.1$, about twice the conformal value, and at least $6.1$ for every published tight-binding band. Independently of the band, the optical conductivity of LSCO and photoemission on Bi-based cuprates show that the bath relaxes more slowly than a conformal one. Together, these results exclude a conformal local bath in LSCO and agree with the Yukawa-SYK boson, though present data cannot separate it from other slow baths. Heavy-fermion compounds lie at $Q\approx0.2$-$1.8$, far below $4.91$.
+
+Section~\ref{sec:model} sets up the electrons and the bath, explains why Eliashberg theory is exact for a local random coupling and derives $Q$. Section~\ref{sec:baths} computes $Q$ for the conformal bath and the Yukawa-SYK boson, checks both against exact solutions, and lists what can move $Q$. Section~\ref{sec:data} confronts these values with the data, and Sec.~\ref{sec:discussion} summarizes what is exact, what is numerical, and which measurements would decide.
+
+%=====================================================================
+\section{Electrons and a local critical bath}
+\label{sec:model}
+
+\subsection{Why the bath is local}
+
+A bosonic mode that scatters electrons by small momenta produces a strong self-energy but not a $T$-linear resistivity in two dimensions, because small-angle scattering relaxes little current~\cite{DellAnnaMetzner2007,MaslovYudsonChubukov2011}. A mode at a finite wave vector relaxes current efficiently, but only at the hot spots that the wave vector connects~\cite{Hertz1976,Millis1993,HlubinaRice1995}, and ADMR on Nd-LSCO at $p=0.24$ finds an isotropic $T$-linear rate with no hot spots~\cite{Grissonnanche2021}. A local bath avoids both problems: it scatters by all momenta with equal weight, so it relaxes current everywhere on the Fermi surface. Lattices of SYK islands~\cite{SongJianBalents2017,Chowdhury2018,PatelMcGreevyArovasSachdev2018}, semi-local holographic metals~\cite{FaulknerLiuMcGreevyVegh2011,IqbalLiuMezei2012} and critical bosons with spatially random couplings~\cite{Esterlis2021,PatelGuoEsterlisSachdev2023,Li2024} all realize such a bath. We take locality as our starting assumption, and return to its tests in Sec.~\ref{sec:discussion}. Baths that are not critical in the required way are discussed in Appendix~\ref{app:outside}: a $T$-linear rate together with a logarithmic $C/T$ requires a bath spectrum that is flat above $\kB T$, two-dimensional critical fluctuations for a $z=2$ mode, and a relaxation rate proportional to $T$.
+
+\subsection{Eliashberg theory is exact for a local random coupling}
+\label{sec:eliashberg}
+
+In ordinary metals the electron self-energy is computed with Migdal-Eliashberg theory. It keeps the diagrams in which a single bath line dresses the electron, with the full electron and bath propagators, and it drops the corrections to the electron-bath vertex. For phonons this is justified by the small ratio of the sound velocity to the Fermi velocity. A critical bath has no such small number, and in general its vertex corrections are not small.
+
+A local bath with random couplings restores control in a different way. Let electrons of $N$ flavors couple to the bath through couplings that vary randomly between flavors and between sites, with zero mean. Averaging over the couplings pairs the vertices, and at large $N$ only the diagrams in which each averaged pair spans a single electron line survive. The self-energies of the electrons and of the bath are then exactly
+\begin{equation}
+\Sigma(\tau)=g^{2}G(\tau)D(\tau),\qquad \Pi(\tau)=-g^{2}G(\tau)G(-\tau),
+\label{eq:eliashberg}
+\end{equation}
+with the full local propagators $G$ and $D$ and with $g^{2}$ the variance of the coupling. These are the Eliashberg equations, and here they hold at any coupling strength, not only at weak coupling~\cite{EsterlisSchmalian2019,Esterlis2021,Chowdhury2018,ChowdhuryRMP2022}. For SYK islands the bath propagator $D$ is the islands' own density correlator; for the Yukawa-SYK boson it is the boson propagator, damped by $\Pi$.
+
+Three consequences follow, and they are all that we use. First, because the coupling is uncorrelated between sites, the self-energy does not depend on momentum. Second, the corrections to the current vertex vanish. A momentum-independent self-energy and vertex give a vertex correction proportional to the sum of the electron velocity over the Fermi surface, which is zero because the velocity is odd in momentum. The transport rate is then the thermal average of the single-particle rate, and the real part of the self-energy drops out of the dc conductivity~\cite{PatelMcGreevyArovasSachdev2018,PrangeKadanoff1964}. Third, everything the electrons know about the bath is contained in one function, the Eliashberg function, which is the bath spectrum weighted by the coupling,
+\begin{equation}
+\aF(\Omega,T)=-\frac{g^{2}N_{0}}{\pi}\,\Im D^{R}_{\rm loc}(\Omega,T),
+\label{eq:a2F}
+\end{equation}
+with $N_{0}$ the electron density of states per spin and site. The decay rate of the electrons, their mass enhancement, the optical conductivity and the electrons' share of the specific heat all follow from it.
+
+A critical bath has no energy scale of its own, so at low energy $\aF$ depends on $\Omega/\kB T$ alone. We call the bath marginal when its spectrum is flat above $\kB T$,
+\begin{equation}
+\aF(\Omega,T)=\frac{\lambda}{2}\,w\!\left(\frac{\Omega}{\kB T}\right),\qquad w(x\gg1)\to1 .
+\label{eq:w}
+\end{equation}
+The height of the plateau defines the coupling $\lambda$. The function $w$, which we call the bath spectrum, describes how the bath behaves below $\kB T$. A bath that relaxes at a rate $\Gamma=r\kB T$ reaches half of its plateau near $\hbar\Omega\approx r\kB T$ (Fig.~\ref{fig:spectra}), so a slower bath (smaller $r$) reaches its plateau at a lower frequency. In derivations we set $\hbar=\kB=1$ and restore them for numbers.
+
+\begin{figure}[t]
+\includegraphics[width=\columnwidth]{figS_spectra.pdf}
+\caption{(a)~The bath spectrum $w=2\aF/\lambda$ of the conformal bath, $\tanh(\Omega/2T)$ (green), and of the overdamped two-dimensional boson, $(2/\pi)\arctan(\Omega/r\kB T)$ with $r=0.45$ (blue; shading $r=0.35$-$0.6$). Dots mark the frequencies at which each reaches half of its plateau, $1.10$ and $0.45\,\kB T$. (b)~Low-frequency weight of the local charge response, $T\chi''_{\rm loc}(\Omega)/\Omega$, normalized to the plateau, for the same spectra.}
+\label{fig:spectra}
+\end{figure}
+
+\subsection{The transport rate}
+\label{sec:shape}
+
+For a local bath, half the decay rate of an electron at energy $\varepsilon$ is
+\begin{equation}
+-\Im\Sigma(\varepsilon,T)=\pi\int_{0}^{\infty}d\Omega\,\aF\,[2n_{B}(\Omega)+f(\Omega+\varepsilon)+f(\Omega-\varepsilon)] ,
+\label{eq:ImSigma}
+\end{equation}
+with $n_{B}$ and $f$ the Bose and Fermi functions. Far from the Fermi level, $|\varepsilon|\gg T$, the bracket counts the bath modes below $|\varepsilon|$, so $-\Im\Sigma\to\frac{\pi}{2}\lambda|\varepsilon|$ whatever the spectrum. At the Fermi level the bracket weights the thermally occupied modes, $2/\sinh(\Omega/T)$, and
+\begin{equation}
+-\Im\Sigma(0,T)=\frac{\pi}{2}\lambda\beta T,\qquad\beta=2\int_{0}^{\infty}\frac{w(x)}{\sinh x}\,dx .
+\label{eq:beta}
+\end{equation}
+A slower bath keeps more weight below $T$, where its modes are thermally occupied, and so has a larger $\beta$. The conformal spectrum, $w=\tanh(x/2)$, gives $\beta=2$ and the rate $\frac{\pi}{2}\lambda\varepsilon\coth(\varepsilon/2T)$. An overdamped boson gives $w=(2/\pi)\arctan(x/r)$. Table~\ref{tab:shapes} lists representative spectra.
+
+Nodal photoemission studies fit the width of the momentum distribution with the form $\Im\Sigma\propto[\varepsilon^{2}+(\beta T)^{2}]^{a}$~\cite{Reber2019,Smit2021}. For $a\simeq\frac12$ this form matches both limits of Eq.~(\ref{eq:ImSigma}), and the fitted $\beta$ is the $\beta$ of Eq.~(\ref{eq:beta}); for larger $a$ (up to $0.84$ in overdoped Bi$_{2}$Sr$_{2}$CuO$_{6+\delta}$~\cite{Smit2021}) the identification fails. Ref.~\cite{Reber2019} reports $\beta=3.5\pm0.5$ and compares it with the value $\pi$ of a Fermi liquid. Here the same number measures how slowly the bath relaxes.
+
+Since vertex corrections vanish, the conductivity is $\sigma=e^{2}\langle Nv_{x}^{2}\rangle\langle\tau\rangle$, with the lifetime averaged over the thermal window,
+\begin{equation}
+\langle\tau\rangle=\int d\varepsilon\,\left(-\frac{\partial f}{\partial\varepsilon}\right)\frac{1}{2|\Im\Sigma(\varepsilon,T)|}.
+\end{equation}
+The number $C_{b}$ converts $\lambda T$ into the transport rate $\hbar/\ttr=1/\langle\tau\rangle=\alpha\kB T$:
+\begin{equation}
+C_{b}[w]\equiv\frac{\alpha}{\lambda}=\frac{1}{\lambda T\langle\tau\rangle} .
+\label{eq:Cb}
+\end{equation}
+For the conformal spectrum the integral is elementary (Appendix~\ref{app:shape}) and gives $C_{b}=2\pi^{3}/7\zeta(3)=7.370$, found numerically in Ref.~\cite{PatelMcGreevyArovasSachdev2018} and in closed form in Ref.~\cite{MaebashiVarma2025}. Note that $\alpha$ is the rate per band mass. The Planckian coefficient of Ref.~\cite{Legros2019} is the mass-renormalized version, $\alpha^{*}=\alpha\,m_{b}/m^{*}$.
+
+Both $\beta$ and $C_{b}$ are weighted integrals of the same function $w$, and for smooth spectra they track each other. Over six families of spectra [$\tanh(x/2s)$, $1-e^{-x/s}$, $\min(1,x/s)$, $x^{2}/(s^{2}+x^{2})$, $\tanh^{2}(x/2s)$ and ${\rm erf}(x/s)$, each at six widths $s=0.5$-$3$], the $24$ spectra with $\beta\ge1.5$ have $C_{b}/\beta=3.48$-$3.76$, and the arctan family over $r=0.3$-$2$ has $3.49$-$3.71$. We therefore use
+\begin{equation}
+C_{b}\simeq3.6\,\beta\quad(\pm5\%).
+\label{eq:Cbbeta}
+\end{equation}
+This is a regularity of smooth spectra, not a theorem; a spectrum with sharp structure near $x\approx1$ could violate it.
+
+\begin{table}[t]
+\caption{$\beta$ and $C_{b}$ for bath spectra $w(x)$, with the optical ratio $R_{\rm opt}=2C_{b}/\pi$ and, for baths with dynamics of their own, $b=1+3I_{w}/\pi^{2}$ [Eq.~(\ref{eq:bIw})], $Q=C_{b}/b$ and the high-energy temperature slope $c'$ of Sec.~\ref{sec:separate}. For spectra with $1-w\propto x^{-1}$ or $x^{-2}$ at large $x$, $I_{w}$ diverges and Eq.~(\ref{eq:bIw}) does not define $b$; for the arctan spectrum of the Yukawa-SYK boson, $b$ is computed in Sec.~\ref{sec:field}.}
+\label{tab:shapes}
+\begin{ruledtabular}
+\begin{tabular}{lcccccc}
+$w(x)$ & $\beta$ & $C_{b}$ & $R_{\rm opt}$ & $b$ & $Q$ & $c'$ \\ \hline
+$\tanh(x/2)$ (conformal) & $2.00$ & $7.37$ & $4.69$ & $1.500$ & $4.91$ & $0$ \\
+$x^{2}/(0.6^{2}+x^{2})$ & $2.60$ & $9.47$ & $6.03$ & - & - & $0.85$ \\
+$1-e^{-x}$ & $2.77$ & $9.98$ & $6.35$ & $1.304$ & $7.65$ & $1.00$ \\
+$\tanh x$ & $3.14$ & $11.26$ & $7.17$ & $1.125$ & $10.0$ & $1.57$ \\
+$1-e^{-x/0.7}$ & $3.38$ & $12.03$ & $7.66$ & $1.149$ & $10.5$ & $1.79$ \\
+$\min(1,x)$~\cite{Varma1989} & $3.44$ & $12.28$ & $7.82$ & $1.051$ & $11.7$ & $1.97$ \\
+$\min(1,x/0.8)$ & $3.87$ & $13.68$ & $8.71$ & $1.032$ & $13.3$ & $2.43$ \\
+$\frac{2}{\pi}\arctan(x/1.104)$ & $2.00$ & $7.28$ & $4.64$ & - & - & - \\
+$\frac{2}{\pi}\arctan(x/0.45)$ & $3.35$ & $11.84$ & $7.54$ & - & - & - \\
+$\frac{2}{\pi}\arctan(x/0.30)$ & $4.04$ & $14.13$ & $9.00$ & - & - & - \\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+The optical conductivity gives $C_{b}$ without $\lambda$ and without the spectral weight. In the extended-Drude form $\sigma=iK/(\omega+M)$ with $M=\omega(m^{*}/m-1)+i\hbar/\tau$, a local self-energy gives $\hbar/\tau(\omega\to0)=C_{b}\lambda T$ and $\hbar/\tau\to\frac{\pi}{2}\lambda\omega$ for $\omega\gg T$. The ratio of the zero-frequency value to the high-frequency slope, both in units of $\kB T$,
+\begin{equation}
+R_{\rm opt}=\frac{2C_{b}}{\pi}\simeq2.3\,\beta ,
+\label{eq:Ropt}
+\end{equation}
+does not depend on $K$ or on $\lambda$, because rescaling either multiplies both by the same factor. We checked both limits with the full optical conductivity, including the real part of the self-energy (Appendix~\ref{app:shape}). Away from zero frequency, the conformal and arctan spectra give nearly the same $\omega$ dependence at fixed $\lambda$ (Fig.~\ref{fig:data}b), so the zero-frequency value carries most of the information about the spectrum. Equation~(\ref{eq:Ropt}) is also a test of locality: for a local self-energy, the optical ratio must agree with the $C_{b}$ of the spectrum that photoemission measures.
+
+\subsection{The logarithm in the specific heat}
+\label{sec:entropy}
+
+The real part of the same self-energy enhances the electron mass, $1-\partial_{\varepsilon}\Re\Sigma=1+\lambda\ln(\omega_{c}/|\varepsilon|)$ for a marginal spectrum with upper cutoff $\omega_{c}$, and this adds $\gamma_{b}\lambda\ln(\omega_{c}/T)$ to $C/T$, with $\gamma_{b}=\frac{2\pi^{2}}{3}\kB^{2}N_{0}$ the Sommerfeld coefficient of the band. This is the electrons' share of the logarithm. If the bath has dynamics of its own, its spectrum changes with temperature and it stores heat of its own, which adds to $B$. We write
+\begin{equation}
+B=b\,\gamma_{b}\lambda ,\qquad \eta\equiv\frac{1}{b}=\frac{\gamma_{b}\lambda}{B} ,
+\label{eq:eta}
+\end{equation}
+so that $\eta$ is the fraction of $B$ that comes from the mass enhancement of the electrons, which is set by the same coupling as the transport rate. Any additional entropy, for example from a separate critical sector that barely scatters the electrons, increases $B$ at fixed $\lambda$ and lowers $\eta$.
+
+To order $g^{2}$ the free energy of electrons coupled to a bath with dynamics of its own is the bubble that joins the local density correlator of the electrons to the bath. For a constant density of states the local density correlator is exactly $\Im\Pi_{\rm loc}=2\pi N_{0}^{2}\Omega$, and (Appendix~\ref{app:entropy})
+\begin{equation}
+F_{2}(T)=-\frac{3\gamma_{b}}{2\pi^{2}}\int_{0}^{\infty}d\Omega\,\Omega\coth\frac{\Omega}{2T}\,\Lambda(\Omega,T),
+\label{eq:F2}
+\end{equation}
+with $\Lambda(\Omega,T)=2\,{\rm P}\!\int_{0}^{\infty}d\omega\,\omega\,\aF(\omega,T)/(\omega^{2}-\Omega^{2})$ the Kramers-Kronig partner of $\aF$. A flat spectrum, $w\equiv1$, gives $\delta(C/T)=\gamma_{b}\lambda\ln(\omega_{c}/T)$, which is $b=1$: a bath with no structure at $\kB T$ stores no logarithmic heat of its own. A bath that removes spectral weight below $T$ shifts $\Lambda$ at $\Omega\gg T$ by $\lambda T^{2}I_{w}/\Omega^{2}$, with
+\begin{equation}
+I_{w}=\int_{0}^{\infty}dx\,x\,[1-w(x)] ,
+\label{eq:Iw}
+\end{equation}
+the weight it is missing. Because this shift depends on temperature, it adds to the logarithm, and for a convergent $I_{w}$
+\begin{equation}
+b=1+\frac{3I_{w}}{\pi^{2}}.
+\label{eq:bIw}
+\end{equation}
+For every spectrum with $w\le1$, $I_{w}\ge0$ and $b\ge1$. Only a spectrum that overshoots its plateau can have $b<1$; for example $1-e^{-x}+0.3\,xe^{1-x}$ has $\eta=1.24$. Equation~(\ref{eq:bIw}) does not apply to a bath whose dynamics are generated by the electrons, because the coupling then enters the bath propagator itself. We treat that case in Sec.~\ref{sec:field}.
+
+\subsection{Why the coupling cancels}
+\label{sec:Q}
+
+The transport rate and the logarithm are both proportional to the same plateau height $\lambda$ of the same function, Eqs.~(\ref{eq:Cb}) and (\ref{eq:eta}). In the ratio of Eq.~(\ref{eq:Qdef}) the coupling therefore cancels:
+\begin{equation}
+Q=\frac{\alpha\gamma_{b}}{B}=\frac{C_{b}\lambda\,\gamma_{b}}{b\,\gamma_{b}\lambda}=C_{b}[w]\,\eta\simeq3.6\,\beta\,\eta .
+\label{eq:Q}
+\end{equation}
+$Q$ depends only on the shape of the bath spectrum and on how the logarithm is shared, not on how strongly the bath couples.
+
+The ratio needs no spectroscopy. With $\rho=\rho_{0}+A_{1}T$ and the band plasma frequency $\omega_{p}$, the Drude relation $\rho=1/(\varepsilon_{0}\omega_{p}^{2}\ttr)$ gives $\alpha=\hbar\varepsilon_{0}\omega_{p}^{2}A_{1}/\kB$, so
+\begin{equation}
+Q=\frac{\hbar\varepsilon_{0}\,\omega_{p}^{2}\gamma_{b}\,A_{1}}{\kB\,B} .
+\label{eq:Qmeas}
+\end{equation}
+The band enters only through the product $\omega_{p}^{2}\gamma_{b}$, which does not depend on the overall hopping amplitude and is unchanged by a momentum-independent mass renormalization. For a parabolic band it is proportional to the carrier density. $Q$ therefore depends on the shape of the band (for cuprates, $t'/t$, $t''/t$ and the filling), not on its overall scale. Section~\ref{sec:Qdata} quantifies this dependence.
+
+The ratio also explains why the Planckian coefficient is not a constant. For a band whose renormalization is independent of momentum, $Q$ can be written through the Planckian coefficient of Ref.~\cite{Legros2019}, $\alpha^{*}=\alpha\,m_{b}/m^{*}$, with the thermodynamic mass $m^{*}=m_{b}\gamma(T)/\gamma_{b}$ taken from the measured $\gamma(T)=C_{\rm el}/T$. Since $\alpha\gamma_{b}=\alpha^{*}\gamma(T)$,
+\begin{equation}
+Q=\frac{\alpha^{*}\,\gamma(T)}{B},\qquad\text{so}\qquad \alpha^{*}=\frac{Q\,B}{\gamma(T)}\simeq\frac{Q}{\ln(T_{0}/T)}
+\label{eq:alphastar}
+\end{equation}
+when the logarithm dominates $C/T$. At fixed $Q$, the Planckian coefficient falls as $1/\ln(T_{0}/T)$ with the temperature at which the mass is read, and $\alpha^{*}\approx1$ means $Q\approx\ln(T_{0}/T)$, about $5$-$7$ in cuprates at accessible temperatures. $Q$ is the temperature-independent number behind the Planckian coefficient. It changes with temperature only through a slow change of the bath spectrum, which is itself a test of the bath (Sec.~\ref{sec:separate}).
+
+Finally, the ratio can be moved away from the value of its bath in only two ways, and they act in opposite directions. Additional entropy, which does not scatter the electrons, can only lower $Q$. An additional source of scattering that carries no logarithmic entropy would raise it, by increasing $\alpha$ at fixed $B$. Elastic scattering is removed by using the slope $A_{1}$, and phonons by evaluating it at low temperature. A channel that stays $T$-linear with $\omega/T$ scaling down to $1$~K has, by Kramers-Kronig, a logarithmic mass enhancement and therefore carries logarithmic entropy, so it is part of $B$. The one loophole is a scatterer that is effectively static down to the lowest temperatures. Such scatterers carry entropy of their own, which would appear as a Curie- or Schottky-like term in $C/T$ at low temperature. Section~\ref{sec:moves} collects the mechanisms that move $Q$ for the baths we study.
+
+\begin{figure}[t]
+\includegraphics[width=\columnwidth]{fig1_map_v11.pdf}
+\caption{Where different baths sit. Horizontal: the exponent $\beta$, which grows as the bath relaxes more slowly, measured by nodal photoemission or by the optical ratio $R_{\rm opt}=2C_{b}/\pi$. Vertical: $\eta=\gamma_{b}\lambda/B$, the fraction of the logarithm in $C/T$ that comes from the mass enhancement of the electrons. Dashed lines: constant $Q=C_{b}(\beta)\,\eta$; green, the conformal value $4.91$. Star: the conformal bath. Blue: the Yukawa-SYK boson over a range of model parameters (Sec.~\ref{sec:field}). Dotted: slow baths with dynamics of their own, $w=\min(1,x/s)$; open circle, the marginal Fermi liquid ($s=1$). Grey region: LSCO at $p=0.24$ from published optics, resistivity and specific heat (Sec.~\ref{sec:data}). Vertical band: the range of $\beta$ from photoemission on Bi-based cuprates. No bath with $w\le1$ reaches the grey area above $\eta=1$.}
+\label{fig:map}
+\end{figure}
+
+%=====================================================================
+\section{Two solvable baths}
+\label{sec:baths}
+
+\subsection{The conformal bath}
+\label{sec:conformal}
+
+SYK islands, AdS$_{2}$ holographic sectors and other local baths with an emergent symmetry under reparametrizations of time have a two-point function fixed by that symmetry and by thermal equilibrium (the Kubo-Martin-Schwinger condition). For a marginal operator this gives $w=\tanh(x/2)$~\cite{SachdevQPT,ParcolletGeorges1999,PatelMcGreevyArovasSachdev2018}, so $\beta=2$ and $C_{b}=2\pi^{3}/7\zeta(3)=7.370$. The spectrum misses the weight $I_{w}=\pi^{2}/6$ below $T$, so Eq.~(\ref{eq:bIw}) gives $b=\frac32$, $\eta=\frac23$ and
+\begin{equation}
+Q_{\rm conf}=\frac{2\pi^{3}}{7\zeta(3)}\cdot\frac{2}{3}=\frac{4\pi^{3}}{21\zeta(3)}=4.913 .
+\label{eq:Qconf}
+\end{equation}
+The value $\eta=\frac23$ means that a third of the logarithm in $C/T$ is heat stored in the bath itself, although the logarithm is usually attributed to the mass enhancement alone~\cite{CrisanMoca1996}.
+
+Equation~(\ref{eq:Qconf}) is exact to all orders in the coupling. For a flat density of states, the local electron propagator does not depend on the self-energy, and in the Luttinger-Ward form of the free energy the two terms that contain the self-energy cancel exactly (Appendix~\ref{app:entropy}). What remains is the interaction term, which for a bath whose dynamics do not depend on the electrons is a single bath line joining two local electron propagators. It is exactly linear in $\lambda$, so $b=\frac32$ holds at any coupling. The same calculation, done directly in imaginary time, shows where the extra half comes from: the electrons contribute one third and the bath correlator's own temperature dependence one sixth to the coefficient of the logarithm (Appendix~\ref{app:entropy}). Ref.~\cite{Chowdhury2018} attributes the logarithm to the two terms that contain the self-energy; for a flat band these two terms each carry a logarithm three times the mass-enhancement value, with opposite signs, and the whole net logarithm sits in the interaction term. We confirm this numerically in Appendix~\ref{app:entropy}.
+
+Entropy carried by anything else can only increase $B$, so a conformal local bath obeys
+\begin{equation}
+Q\le Q_{\rm conf}=4.913 ,
+\label{eq:bound}
+\end{equation}
+which can be tested with transport and calorimetry alone. The bound requires bath dynamics that do not depend on the electrons, as for SYK islands that far outnumber the electrons or for an AdS$_{2}$ sector. The residual entropy and the $T$-linear specific heat of the islands themselves carry no logarithm and do not enter $B$. A crossover to SYK criticality has also been found in an infinite-range quantum Heisenberg spin glass~\cite{HosseinabadiSachdevMarino2026}, which widens the class of systems in which a conformal local bath can arise.
+
+\begin{figure}[t]
+\includegraphics[width=\columnwidth]{figS_syk.pdf}
+\caption{Two-band SYK model~\cite{Chowdhury2018}, $U_{f}=0.05D$ (Appendix~\ref{app:syk}). Left: the coupling read off from the specific heat, $\lambda_{C}=\frac{2}{3\gamma_{b}}|d(C/T)/d\ln T|$ (lines), obtained from the free energy on the Matsubara axis, and the coupling read off from transport, $\lambda_{\rm tr}=\hbar/(\ttr\kB TC_{b})$ (dots), obtained from the Kubo formula on the real axis, for $U=0.17$, $0.3$ and $0.5$; stars and bars mark the $T\to0$ extrapolations. Right: $Q/Q_{\rm conf}=\lambda_{\rm tr}/\lambda_{C}$ at $T\to0$ for the frozen-bath runs, for $U_{f}=0.1D$, for half the time step, and with the islands responding to the electrons at $N_{c}=N_{f}$.}
+\label{fig:syk}
+\end{figure}
+
+The derivation of Eq.~(\ref{eq:Qconf}) uses the bubble formula for the free energy and the Kubo formula without vertex corrections. To test both, we solved the large-$N$ two-band SYK model of Ref.~\cite{Chowdhury2018}: conduction electrons with a semicircular band of half-width $D$, coupled by random four-fermion interactions of strength $U$ to SYK islands with interaction $U_{f}$. For $T\ll U_{f}$ the islands are conformal, and the electrons see exactly the bath $w=\tanh(x/2)$ with
+\begin{equation}
+\lambda=\frac{2U^{2}}{\pi^{3/2}DU_{f}} .
+\label{eq:lamSYK}
+\end{equation}
+We computed the two sides of $Q$ by independent routes: $B$ from the free energy on the Matsubara axis, and $\alpha$ from the Kubo formula with spectral functions solved on the real-frequency axis (Appendix~\ref{app:syk}).
+
+The result is $Q/Q_{\rm conf}=1.0020$, $1.0022$ and $1.0024$ for $U=0.17$, $0.3$ and $0.5$ at $U_{f}=0.05D$, over a ninefold range of $\lambda$ ($0.21$-$1.80$, Fig.~\ref{fig:syk}). The transport coupling $\lambda_{\rm tr}=\alpha/7.370$ agrees with Eq.~(\ref{eq:lamSYK}) to four digits, which checks $C_{b}$ independently. Doubling $U_{f}$ halves the excess, to $1.0010$, which identifies it as a correction of order $T/U_{f}$ that vanishes in the conformal limit. Halving the imaginary-time step changes $Q$ by $0.05\%$, and letting the islands respond to the electrons at $N_{c}=N_{f}$ changes it by $0.03\%$. The two-band SYK model, into which $Q$ was never put, therefore reproduces $Q_{\rm conf}$.
+
+A density of states that is not flat on the scale $\kB T$, as near a van Hove point, could in principle change both $C_{b}$ and $b$. With the energy-dependent density of states and transport function of measured LSCO bands, the van Hove point lowers the conformal dc rate at fixed coupling, by $2\%$ at $50$~K and by $11$-$28\%$ at $100$-$300$~K near $p=0.24$, and no band raises it by more than $5\%$ (Appendix~\ref{app:datadetails}). A peaked band therefore cannot lift a conformal bath toward larger $Q$.
+
+\subsection{The critical boson of the Yukawa-SYK theory}
+\label{sec:field}
+
+Consider now a bath whose dynamics are generated by the electrons it scatters. We take an $M$-component two-dimensional field with propagator
+\begin{equation}
+D^{-1}(q,i\Omega_{n})=m(T)+\nu_{0}q^{2}+\gamma|\Omega_{n}|,\qquad \nu_{0}q^{2}\in[0,E_{L}],
+\label{eq:D}
+\end{equation}
+coupled to the local electron density through spatially random vertices of zero mean and variance $\overline{g'^{2}}$, as in the two-dimensional Yukawa-SYK theory~\cite{Esterlis2021,PatelGuoEsterlisSachdev2023,SachdevReview2025}. The term $\gamma|\Omega_{n}|$ is the damping by the electrons, $\gamma=2\pi\overline{g'^{2}}N_{0}^{2}$, which is the bath self-energy $\Pi$ of Eq.~(\ref{eq:eliashberg}). The local spectrum is the arctan form $w=(2/\pi)\arctan(x/r)$ with $r=m/\gamma\kB T$ for $\gamma\Omega\ll E_{L}$, and the coupling is $\lambda=M\overline{g'^{2}}N_{0}\rho$, with $\rho=1/4\pi\nu_{0}$ the density of field modes per unit energy. One vertex thus sets both the coupling of the electrons and the damping of the field.
+
+The thermal mass $m$ is stationary at the large-$M$ saddle, so the entropy is $S=-\partial F/\partial T$ at fixed $m$. For $\gamma\kB T\ll E_{L}$ the field determinant gives (Appendix~\ref{app:field})
+\begin{equation}
+S_{\phi}=\frac{M\rho\gamma T}{\pi}\left[\frac{\pi^{2}}{3}\ln\frac{E_{L}}{\gamma T}-K(r)\right],
+\label{eq:Sfield}
+\end{equation}
+with $K(r)=\frac12\int_{0}^{\infty}dx\,\sigma(x)\ln(r^{2}+x^{2})$ and $\sigma(x)$ the entropy of one oscillator. $S_{\phi}$ vanishes as $T\ln T$ for $T\to0$, so there is no residual entropy, and its logarithmic coefficient is
+\begin{equation}
+B=\frac{\pi M\rho\gamma}{3}=\frac{2\pi^{2}}{3}M\overline{g'^{2}}N_{0}^{2}\rho=\gamma_{b}\lambda .
+\label{eq:identity}
+\end{equation}
+Hence $b=1$ at leading logarithm. The boson has no dynamics of its own, so the heat it stores is not separate from the mass enhancement of the electrons, and the logarithm in $C/T$ is counted once. This agrees with Ref.~\cite{Esterlis2021}, which found that the whole enhancement of $C/T$ resides in the boson determinant. The identity holds because the vertex that sets $\lambda$ also sets the damping $\gamma$, which controls the entropy of the field. The temperature dependence of $r$ adds a correction of relative order $1/\ln(E_{L}/T)$, which the saddle gives as $\delta\equiv b-1=0.007$-$0.074$, so $\eta=0.93$-$0.99$ for $\gamma\kB T/E_{L}=10^{-5}$-$10^{-2}$.
+
+Equation~(\ref{eq:bIw}) would give a different and wrong answer here. For the arctan form $1-w\simeq2r/\pi x$ at large $x$, so $I_{w}$ diverges at the cutoff and would produce a temperature-independent entropy. In the field theory this piece is the term linear in $m$, which the critical tuning of the bare mass cancels exactly (Appendix~\ref{app:field}). The fixed-bath formula fails because changing the coupling changes $\gamma$ and $\lambda$ together.
+
+The field is at its upper critical dimension, where its self-interaction $u\phi^{4}$ is marginally irrelevant and the thermal mass is suppressed by a logarithm~\cite{Esterlis2021}. We solved the large-$M$ saddle for $m(T)$ over three decades of both $u$ and $\gamma\kB T/E_{L}$ (Appendix~\ref{app:field}). The ratio $r$ grows with $u$ and saturates. At $u\to\infty$ the field has a fixed amplitude, $\langle\phi^{2}\rangle_{T}=\langle\phi^{2}\rangle_{0}$, which is the fastest the boson can relax at fixed $E_{L}/\gamma$. Hence (Fig.~\ref{fig:field}a)
+\begin{equation}
+\beta\ge\beta_{\infty}\simeq2.8\text{-}3.8,\qquad \eta=0.93\text{-}0.98,\qquad Q\approx9\text{-}13,
+\label{eq:floor}
+\end{equation}
+for $\gamma\kB T/E_{L}=10^{-5}$-$10^{-2}$. A finite $u$ raises $\beta$ up to $4.5$, $\eta$ up to $0.99$ and $Q$ up to $15.5$. The slowness of the boson is not tuned, but it is not constant either: $\beta$ rises on cooling by $0.1$-$0.5$ per decade of temperature.
+
+\begin{figure}[t]
+\includegraphics[width=\columnwidth]{fig2_field.pdf}
+\caption{The Yukawa-SYK boson. (a)~$\beta$ from the large-$M$ saddle against $\gamma\kB T/E_{L}$ for $u\rho=0.3$ (dotted), $1$ (dashed) and $\infty$ (fixed amplitude, thick) at frequency cutoff $E_{c}=E_{L}$; thin lines: fixed amplitude at $E_{c}=0.3E_{L}$ and $3E_{L}$. The fixed-amplitude limit is a floor. Grey band: nodal photoemission in Bi-based cuprates~\cite{Reber2019,Smit2021}. Green: the conformal bath. (b)~Temperature dependence of the resistivity exponent. Blue band: the local exponent $n=d\ln(\rho-\rho_{0})/d\ln T$ predicted from $\rho-\rho_{0}\propto T\,C_{b}(T)$, for the parameters of (a) and $E_{L}/\gamma=1$-$10$~eV. Green: the conformal bath, $n=1$. Boxes: power-law exponents fitted to published resistivities (spread across windows or $\pm1\sigma$): Nd-LSCO, $p=0.24$, $33$~T~\cite{Daou2009,Legros2019}; LSCO, $p=0.23$, $48$~T~\cite{Cooper2009,Legros2019}; LSCO, $p=0.24$, $0$~T, $40$-$85$~K~\cite{Michon2023}.}
+\label{fig:field}
+\end{figure}
+
+\subsection{Full solution of the Yukawa-SYK model}
+\label{sec:direct}
+
+The value of $Q$ for the boson rests on two approximate steps: the transport rate is computed from the shape of the bath spectrum along the saddle $r(T)$, and the logarithm from the entropy of the field at fixed damping. To test both at once, we solved the full large-$N$ Yukawa-SYK model and computed $Q$ from its definition, Eq.~(\ref{eq:Qdef}), without using Eqs.~(\ref{eq:Cb}), (\ref{eq:identity}) or (\ref{eq:floor}). This is the same kind of test as the two-band SYK calculation above.
+
+The model is that of Ref.~\cite{Esterlis2021} with only the random Yukawa coupling: electrons with a semicircular band of half-width $D$, and a two-dimensional boson with mode energies from $0$ to $\Lambda=50D$, coupled through a random coupling of variance $g^{2}$. The electrons damp the boson self-consistently through Eq.~(\ref{eq:eliashberg}), with damping coefficient $c=\pi g^{2}N_{0}^{2}$ at low temperature, and the boson is held at its critical point by the fixed-amplitude constraint. In units with $D=1$ we took $g^{2}=10$ and $20$, which give $\lambda=0.51$ and $1.01$. As in the SYK test, $\alpha$ comes from the Kubo formula with the self-energy solved on the real-frequency axis, and $B$ from the free energy on the Matsubara axis (Appendix~\ref{app:direct}).
+
+\begin{figure}[t]
+\includegraphics[width=\columnwidth]{fig_ysyk_direct.pdf}
+\caption{$Q$ from the full large-$N$ solution of the two-dimensional Yukawa-SYK model (Appendix~\ref{app:direct}), with $\alpha$ from the Kubo formula and $B$ from the free energy, at two couplings. (a)~Filled circles: $g^{2}=10$ ($\lambda=0.51$); open squares: $g^{2}=20$ ($\lambda=1.01$). Blue lines: the formula $Q=C_{b}(r)/b$ of Sec.~\ref{sec:field} evaluated on the thermal mass $r(T)$ of the same solution (solid, $g^{2}=10$; dashed, $20$). Dotted: the formula on the large-$M$ saddle of Appendix~\ref{app:field}. Green: the conformal value. The horizontal axis $cT/\Lambda$ is the variable $\gamma\kB T/E_{L}$ of Sec.~\ref{sec:field}. (b)~The two halves of $Q$: the transport rate divided by $C_{b}(r)\lambda$ (orange) and the logarithm in $C/T$ divided by $\gamma_{b}\lambda$ (grey).}
+\label{fig:direct}
+\end{figure}
+
+Figure~\ref{fig:direct} shows the result. Over $cT/\Lambda=7.6\times10^{-5}$-$1.8\times10^{-3}$, $Q$ falls from $11.9$ to $9.5$ at $g^{2}=10$ and from $11.6$ to $9.8$ at $g^{2}=20$, $1.9$ to $2.4$ times the conformal value at every temperature. Three features matter.
+
+First, the transport rate equals $C_{b}(r)\lambda$, with $C_{b}$ of the arctan spectrum at the computed thermal mass, to $0.2\%$ at the lowest temperature and to $3.5\%$ at the highest [Fig.~\ref{fig:direct}(b)]. The shape of the bath spectrum sets the transport rate as Sec.~\ref{sec:shape} assumes.
+
+Second, the logarithm in $C/T$ is $B=(1.05$-$1.09)\,\gamma_{b}\lambda$. This is close to $b=1$, as Eq.~(\ref{eq:identity}) predicts, and $2$-$4\%$ above the boson formula with fixed damping. The damping coefficient $c$ itself decreases by $4\%$ across the window, which that formula neglects, but inserting this decrease into the formula overshoots the excess, so we have not identified its origin. As a result the full solution lies $2\%$ below the formula at the lowest temperature and $7\%$ below it at the highest.
+
+Third, doubling the coupling changes $Q$ at the same $cT/\Lambda$ by at most $2.2\%$. $Q$ depends on temperature only through $cT/\Lambda$, and not on the coupling, as the cancellation requires. At $\lambda=1$ the coupling is not weak, and the formula still holds to a few percent.
+
+\subsection{What moves $Q$}
+\label{sec:moves}
+
+\label{sec:fixedslow}
+\textit{A slow bath with dynamics of its own.} The boson is not the only way to reach large $Q$. A slow bath with dynamics of its own, for which $b=1+3I_{w}/\pi^{2}$, reaches the same part of Fig.~\ref{fig:map}. For $w=\min(1,x/s)$, $I_{w}=s^{2}/6$ and $\eta=1/(1+s^{2}/2\pi^{2})$, which approaches one as $s$ decreases and $\beta$ grows. At $\beta=3.4$-$3.9$ this family has $\eta=0.95$-$0.97$ and $Q=11.7$-$13.2$, essentially the values of the boson. At $s=1$ it is the polarizability postulated in the marginal-Fermi-liquid hypothesis~\cite{Varma1989}, with $\beta=3.44$, $\eta=0.95$ and $Q=11.7$. Such a bath is not conformal, since conformal symmetry fixes $w=\tanh(x/2)$, and we know of no microscopic model of it. This is a reason to prefer the Yukawa-SYK boson, which is a solved model, but not a reason to conclude that the data select it.
+
+\label{sec:reservoir}
+\textit{A second source of damping.} Let the boson be damped by the electrons, $c_{L}=\gamma$, and also by an Ohmic reservoir, $c_{R}$, so that $\gamma\to c_{L}+c_{R}$ in Eq.~(\ref{eq:D}). The plateau of the Eliashberg function, which sets $\lambda$ and the rate, does not depend on the damping, so $\gamma_{b}\lambda\propto c_{L}$, while Eq.~(\ref{eq:identity}) gives $B\propto c_{L}+c_{R}$. Hence
+\begin{equation}
+\eta=\frac{c_{L}}{c_{L}+c_{R}}
+\label{eq:reservoir}
+\end{equation}
+at leading logarithm, if the reservoir carries no logarithm of its own; if it does, $\eta$ is smaller still. The reservoir changes $r$ only through the logarithm: in the fixed-amplitude limit at $T/E_{L0}=5\times10^{-4}$, $\beta=3.35$, $3.26$, $3.00$ and $2.69$ at $\eta=1$, $0.5$, $0.1$ and $0.02$. A reservoir moves a material down in $\eta$ at nearly fixed $\beta$ and does not reach the conformal point. Related settings have been studied, a hybridization boson damped by two fermion species~\cite{Aldape2022}, an additional damping channel that enhances the boson specific heat~\cite{Caprara2022}, and the relaxation of a zero-dimensional Yukawa-SYK model coupled to an external bath~\cite{Hosseinabadi2023}, but we have not found Eq.~(\ref{eq:reservoir}) stated.
+
+\textit{A uniform coupling.} A coupling to the boson that is the same on every site, in addition to the random one~\cite{PatelGuoEsterlisSachdev2023}, breaks locality: its self-energy depends on momentum, and the current vertex corrections no longer vanish. To see which way it moves $Q$, we post-processed the large-$N$ solutions of a two-dimensional lattice model with a boson at wave vector $(\pi,\pi)$ and a mixture of uniform and random couplings~\cite{SkrgicStojkovicYSYK}, computing the transport rate with the Boltzmann equation. At $T=0.01t$, $Q$ falls from $11.5$ for a purely random coupling to $9.6$, $7.6$, $5.8$ and $4.2$ as the uniform share of the coupling variance rises from $0$ to $1$ in steps of $\frac14$. The reason is simple. The uniform coupling scatters strongly only at hot spots, which the rest of the Fermi surface short-circuits~\cite{HlubinaRice1995}, but its mass enhancement enters $C/T$ in full, so its own ratio is about $4$; the random coupling alone gives $11.5$-$14$. $Q$ of the mixture is the average of the two, weighted by each channel's share of the logarithm. These are local ratios in a window where $C/T$ is not yet fully logarithmic, and we assumed that the logarithm is counted once, as it is for the random coupling; they fix the direction and rough size of the effect, not precise values. For a boson at small wave vector the uniform coupling relaxes almost no current~\cite{PatelGuoEsterlisSachdev2023}, and $Q$ would fall further.
+
+\textit{Potential disorder.} Elastic scattering from impurities adds a temperature-independent resistivity, which the slope $A_{1}$ removes, and carries no logarithmic entropy. In the Yukawa-SYK theory with potential disorder the $T$-linear slope still comes from the random Yukawa coupling~\cite{PatelGuoEsterlisSachdev2023}. Where a uniform coupling concentrates scattering at hot spots, impurities mix hot and cold electrons and make the hot-spot scattering more effective at relaxing current~\cite{Rosch1999}. This would raise the transport rate of the uniform channel at fixed entropy, and so moves $Q$ back up toward the random-coupling value. We have not computed this effect.
+
+\textit{The band and static scatterers.} A peaked density of states changes the conformal value by at most $5\%$ and lowers it at high temperature (Sec.~\ref{sec:conformal}). Scatterers that remain static down to the lowest temperatures raise $Q$ and leave a Curie- or Schottky-like term in $C/T$ (Sec.~\ref{sec:Q}).
+
+Of all these mechanisms, only static scatterers raise $Q$ above the value of its bath. A value above $4.913$ therefore excludes a conformal local bath, unless $C/T$ shows the signature of static scatterers, while a value below $4.913$ does not by itself identify a conformal bath.
+
+\label{sec:separate}
+\textit{Telling the boson from a slow bath with dynamics of its own.} $Q$, $\beta$ and $\eta$ do not separate the two, but two other properties do. First, because the boson's $r$ falls logarithmically on cooling, $C_{b}$ and hence the resistivity slope rise by $3$-$17\%$ per decade of temperature, so that $\rho-\rho_{0}\propto T^{n}$ with $n\approx0.93$-$0.99$ over typical windows, whereas a bath with dynamics of its own gives $n=1$ (Fig.~\ref{fig:field}b). Second, the photoemission rate approaches its high-energy line differently. For $|\varepsilon|\gg T$ write $-\Im\Sigma=\frac{\pi}{2}\lambda[\,|\varepsilon|+T\,c(\varepsilon/T)]$. For a bath with a convergent $\int(1-w)\,dx$ the offset tends to a constant,
+\begin{equation}
+c'=\int_{0}^{\infty}[w\coth(x/2)-1]\,dx ,
+\label{eq:cprime}
+\end{equation}
+which is the temperature slope of the rate at fixed $\varepsilon$ in units of its energy slope. It vanishes for the conformal bath and is $0.85$-$2.4$ for the slower spectra of Table~\ref{tab:shapes}. For the boson $1-w\simeq2r/\pi x$ up to the bandwidth, so $c$ decreases as $(2r/\pi)\ln(\varepsilon/T)$ and
+\begin{equation}
+\frac{\partial^{2}(-\Im\Sigma)}{\partial T\,\partial\ln|\varepsilon|}=-\lambda r .
+\label{eq:offset}
+\end{equation}
+At $r=0.45$ the offset is $1.54$, $1.29$ and $0.99$ at $\varepsilon/T=5$, $10$ and $20$, while slow baths with dynamics of their own and the same $\beta$ stay at $1.8$-$2.0$. The form $[\varepsilon^{2}+(\beta T)^{2}]^{1/2}$ used in photoemission fits has an offset $\beta^{2}T/2\varepsilon$ and represents neither.
+
+%=====================================================================
+\section{LSCO at the critical doping}
+\label{sec:data}
+
+\subsection{The value of $Q$}
+\label{sec:Qdata}
+
+$Q$ needs three numbers: the transport rate $\alpha$, the coefficient $B$ of the logarithm in $C/T$, and the Sommerfeld coefficient $\gamma_{b}$ of the bare band. LSCO at $p=0.24$ is the only strange metal for which all three have been published near $p^{*}$. Table~\ref{tab:inputs} in Appendix~\ref{app:datadetails} lists the inputs and their sources.
+
+Girod et al.\ measured $B=2.0$, $2.2$ and $2.1\pm0.3$~mJ\,K$^{-2}$\,mol$^{-1}$ in LSCO at $p=0.22$, $0.24$ and $0.25$~\cite{Girod2021}. We use $B=2.2\pm0.3$ at $p=0.24$. The specific heat of Eu-LSCO at the same doping~\cite{Michon2019} gives $B=2.63$ between $0.55$ and $10$~K and is fitted better by a logarithm than by the best power law, $C/T\propto T^{-0.17}$ (Fig.~\ref{fig:data}a). This matters, because a power law $C/T\propto T^{-s}$ would come with $\rho\propto T^{1-s}$ for a local bath (Appendix~\ref{app:outside}), and the measured $T$-linear resistivity requires $s=0$.
+
+For the transport rate we use two measurements on one crystal~\cite{Michon2023}. The optical conductivity gives $\alpha=5$ in the limit of zero frequency, and the resistivity slope gives $\alpha=5.7$ with the conversion of Ref.~\cite{Michon2023}; the $14\%$ difference is within the usual uncertainty of the sample geometry. With the tight-binding band of Ref.~\cite{Michon2023}, $\gamma_{b}=3.89$~mJ\,K$^{-2}$\,mol$^{-1}$, we find
+\begin{equation}
+Q=\frac{\alpha\gamma_{b}}{B}=8.8\text{-}10.1\quad(7.8\text{-}11.7\text{ including the error on }B),
+\label{eq:QLSCO}
+\end{equation}
+about twice the conformal value. The resistivity slope of the same crystal at $20$-$40$~K in $16$~T, closer to the temperatures at which $B$ is measured, gives $Q=9.8$ ($8.6$-$11.3$), and a second crystal at $p=0.23$ in $48$~T~\cite{Cooper2009} gives $Q\approx12$-$13$.
+
+The band enters through $\gamma_{b}$, and in LSCO the van Hove point lies close to the Fermi level~\cite{Zhong2022}. We checked three effects (Appendix~\ref{app:datadetails}). The band itself makes $C/T$ fall on cooling at $p=0.24$, so it cannot produce the logarithm; subtracting it lowers $Q$ by at most $11\%$. Other published tight-binding bands change $Q$ by factors between $0.87$ and $2.0$, and only one lowers it. A parabolic band, which has no van Hove point and underestimates $\gamma_{b}$, gives $Q=6.1$-$7.0$. Combining all the least favorable choices for a tight-binding band gives $Q=6.1$, still above $4.913$; with the parabolic band the same combination reaches $4.9$, at the bound. Transport and specific heat alone therefore exclude a conformal local bath in LSCO at $p=0.24$ for every tight-binding band. The conclusion would fail only if $B$ on the transport crystal were above $3.4$-$4.0$~mJ\,K$^{-2}$\,mol$^{-1}$, against the measured $2.2\pm0.3$, or if a static scatterer with no logarithmic entropy produced a fifth to a half of the resistivity slope.
+
+\subsection{The bath is slower than conformal}
+
+The exponent $\beta$ gives a second argument, which uses neither the specific heat nor the band. The optical ratio of Eq.~(\ref{eq:Ropt}) does not depend on the coupling. For LSCO at $p=0.24$ the measured high-frequency slope, $0.616$-$0.635$, gives $\lambda=0.40$, and the zero-frequency value then gives $R_{\rm opt}=8.0$-$9.1$, against $4.69$ for a conformal bath (Fig.~\ref{fig:data}b). This corresponds to $\beta=3.6$-$4.1$. The optical mass enhancement reported in Ref.~\cite{Michon2023} gives instead $\lambda=0.46$ and $\beta=3.1$-$3.5$. Including the scatter of the zero-frequency value, the two estimates span $\beta=2.7$-$4.2$. Michon et al.\ had already noted that the zero-frequency rate exceeds the conformal value~\cite{Michon2023}. Photoemission on Bi-based cuprates gives $\beta=3$-$4$ independently~\cite{Reber2019,Smit2021}, though in a different material. Both routes show a bath that relaxes more slowly than a conformal one. Their agreement is also a check of locality, since a local bath requires the optical ratio to match the $\beta$ that photoemission measures.
+
+\begin{figure}[t]
+\includegraphics[width=\columnwidth]{fig3_data.pdf}
+\caption{Published data at $p=0.24$. (a)~Electronic specific heat of Eu-LSCO (dark) and Nd-LSCO (grey)~\cite{Michon2019}. Blue: logarithmic fit to Eu-LSCO, $B=2.63$~mJ\,K$^{-2}$\,mol$^{-1}$; orange dashed: the best power law, $C/T\propto T^{-0.17}$. (b)~Optical scattering rate $\hbar/\tau(\omega)$ of LSCO in units of $\kB T$, at eight temperatures from $50$ to $300$~K~\cite{Michon2023} (grey). Lines: a local bath with the measured high-frequency slope ($\lambda=0.40$), for the conformal bath (green) and for the Yukawa-SYK boson with $r=0.45$ (blue) and $0.30$ (dashed). The models differ mainly at zero frequency. Black bar: the measured zero-frequency value, $5$ from optics~\cite{Michon2023} to $5.7$ from the resistivity.}
+\label{fig:data}
+\end{figure}
+
+\subsection{What the data leave open}
+\label{sec:drift}
+
+The data exclude a conformal bath and agree with the Yukawa-SYK boson, but they do not single it out. A slow bath with dynamics of its own, such as the marginal-Fermi-liquid spectrum, gives similar $Q$ and $\beta$ (Fig.~\ref{fig:map}). Three further quantities could separate them, and published data decide none of them (Appendix~\ref{app:datadetails}). The fraction $\eta=\gamma_{b}\lambda/B$ is $0.70$-$0.81$, somewhat below the $0.93$-$0.99$ of the boson but within the band uncertainty, and consistent both with a boson that is also damped by a reservoir or coupled uniformly and with a slow bath that has dynamics of its own. Fits of the resistivity exponent give $n=0.955$-$1.031$, but magnetoresistance, superconducting fluctuations and a weak superlinear term change $n$ by the same few percent as the predicted effect. The one published photoemission data set that tests Eq.~(\ref{eq:offset})~\cite{Smit2021} disfavors the slowest fixed spectra, but it is not at $p^{*}$. In Nd-LSCO at $p=0.24$ two measurements of the rate disagree by a factor of $1.8$, giving $Q=4.6\pm1.6$ from ADMR~\cite{Grissonnanche2021} and $Q=8.3\pm1.4$ from the resistivity of another crystal~\cite{Daou2009,Legros2019}; most of this factor lies within the uncertainty of the sample geometries. Across dopings, $Q$ stays above $4.91$ from $p=0.21$ to $0.26$ for every band (Appendix~\ref{app:datadetails}).
+
+\subsection{Other materials}
+\label{sec:materials}
+
+\label{sec:ruler}
+For a layered metal with one conducting plane per formula unit, Eq.~(\ref{eq:Qmeas}) becomes
+\begin{equation}
+Q=2.12\;\frac{n_{\rm eff}\,\Asq\,[\Omega/{\rm K}]}{B\,[{\rm mJ\,K^{-2}\,mol^{-1}}]},
+\label{eq:Qlab}
+\end{equation}
+where $\Asq=A_{1}/d$ is the low-temperature resistivity slope per plane, measured with superconductivity suppressed and the magnetoresistance removed, and $B$ is per mole of planes, from a fit $C_{\rm el}/T=B\ln(T_{0}/T)$ over at least a decade below about $10$~K. For a parabolic band $n_{\rm eff}$ is the number of carriers per plane and formula unit; for a tight-binding band $n_{\rm eff}=\pi N_{\rm tot}^{2}\langle v_{x}^{2}\rangle$ in units with $\hbar=a=1$, with $N_{\rm tot}$ the density of states per site at the Fermi level and $\langle v_{x}^{2}\rangle$ the Fermi-surface average of the squared velocity. For LSCO at $p=0.24$, $n_{\rm eff}=0.76$ for the parabolic band and $1.10$ for the band of Ref.~\cite{Michon2023}.
+
+Figure~\ref{fig:ruler} places the published values on one scale. A value above $4.91$ excludes a conformal bath with dynamics of its own, and a value above $7.37$ excludes any bath with the conformal spectrum, even with $\eta=1$. Since $\eta\le1$, a value of $Q$ also sets a lower limit on how slow the bath is, $\beta\gtrsim Q/3.6$. Outside the cuprates the inputs come from different samples, and the values are good to a factor of a few. Sr$_{3}$Ru$_{2}$O$_{7}$ gives $Q=4.7$ ($3.7$-$6.1$), close to the conformal value, so there $\beta$ would decide. Four heavy-fermion compounds, CeCoIn$_{5}$, YbRh$_{2}$Si$_{2}$, CeCu$_{5.9}$Au$_{0.1}$ and Ce$_{3}$Pd$_{20}$Si$_{6}$, give $Q=0.2$-$1.8$, an order of magnitude below $4.91$. If their bath is local, only $2$-$25\%$ of their logarithm in $C/T$ comes from the mass enhancement of the conduction electrons, and most of the critical entropy sits in degrees of freedom that barely scatter them. Whether their bath is local has not been established.
+
+\begin{figure}[t]
+\includegraphics[width=\columnwidth]{fig_ruler.pdf}
+\caption{$Q=\alpha\gamma_{b}/B$ from published data (points) compared with the theoretical values (lines and bands). Solid green line: $Q_{\rm conf}=4\pi^{3}/21\zeta(3)=4.91$ for a conformal bath with dynamics of its own; values below it are compatible with a conformal bath. Dashed green line: $7.37$, the largest value any bath with the conformal spectrum can reach. Blue band: the Yukawa-SYK boson, $Q\approx9$-$15.5$. Dotted line: the marginal-Fermi-liquid spectrum $w=\min(1,x)$, $Q=11.7$. Top row: the two-band SYK model, a numerical check of $4.91$, not a material. Cuprates (blue): filled symbols with the tight-binding band of Ref.~\cite{Michon2023}, open symbols with a parabolic band; for LSCO at $p=0.24$ the bar covers all systematics of Sec.~\ref{sec:Qdata}; $\dagger$: $B$ not measured at that doping. Nd-LSCO: from the resistivity and from angle-dependent magnetoresistance. Sr$_{3}$Ru$_{2}$O$_{7}$ (violet) and heavy fermions (orange) combine inputs from different samples.}
+\label{fig:ruler}
+\end{figure}
+
+%=====================================================================
+\section{Discussion}
+\label{sec:discussion}
+
+Three results in this paper are exact. For a local bath with random couplings at large $N$, Eliashberg theory is exact, and the coupling cancels from $Q=\alpha\gamma_{b}/B$, leaving $Q=C_{b}\eta$. For a bath with conformal symmetry in time, a flat density of states and dynamics that do not depend on the electrons, $C_{b}=2\pi^{3}/7\zeta(3)$, $b=\frac32$ to all orders, and $Q_{\rm conf}=4\pi^{3}/21\zeta(3)=4.913$, which becomes an upper bound once other entropy is allowed. For the Yukawa-SYK boson, $B=\gamma_{b}\lambda$ at leading logarithm. The size of $\delta=b-1$, the floor on $\beta$, the drift of the resistivity slope and $C_{b}\simeq3.6\beta$ are numerical. Two independent exact solutions, in which $Q$ is computed from the free energy and the Kubo formula without our formula, confirm the two central values: the two-band SYK model gives $Q_{\rm conf}$ to $0.2\%$, and the full Yukawa-SYK model gives $Q=9.5$-$11.9$, within $2$-$7\%$ of the formula and independent of the coupling to $2\%$. The reservoir formula, Eq.~(\ref{eq:reservoir}), is a leading-logarithm argument, and the effect of a uniform coupling is a lattice estimate with the caveats of Sec.~\ref{sec:moves}.
+
+On the data side, the LSCO result combines inputs from more than one crystal. $Q$ stays above $4.91$ for every tight-binding band, calibration and background choice we tried, with a lowest value of $6.1$, and the exponent $\beta=2.7$-$4.2$, which needs no band, shows a bath slower than the conformal $\beta=2$. We do not identify the microscopic bath: the Yukawa-SYK boson fits, but so does a slow bath with dynamics of its own, and the drift of the resistivity slope and the high-energy photoemission slope that would separate them are not decided by published data.
+
+The scope of $Q$ is set by locality. A local bath with zero-mean random coupling produces an isotropic rate but no $d$-wave pairing attraction, so the $d$-wave superconductor of the cuprates requires a second, momentum-dependent channel~\cite{SachdevReview2025,SkrgicStojkovicYSYK}. If that channel also carries critical entropy, it lowers $\eta$, and Sec.~\ref{sec:moves} shows that it lowers $Q$; a measured $Q$ above $4.913$ remains an exclusion of a conformal local bath. We do not address pairing here.
+
+The transport coefficient $C_{b}=2\pi^{3}/7\zeta(3)$ of the conformal bath was obtained numerically in Ref.~\cite{PatelMcGreevyArovasSachdev2018} and in closed form in Ref.~\cite{MaebashiVarma2025}. The specific-heat logarithm and the resistivity have been compared at a common coupling~\cite{Varma2020,Michon2023}, the Planckian coefficient has been written as a ratio of rate to mass enhancement~\cite{Esterlis2021,PatelGuoEsterlisSachdev2023}, the whole enhancement of $C/T$ in the Yukawa-SYK model has been located in the boson determinant~\cite{Esterlis2021}, and the random-coupling theory has been fitted to the LSCO optics~\cite{Li2024}. In each comparison the coupling remained. What we add is the combination $Q$ in which it cancels; the value $b=\frac32$ to all orders for a conformal bath and the resulting bound; the identity $b=1$ for the Yukawa-SYK boson, its extension to a reservoir, and its confirmation by a full solution at two couplings; the high-energy slope $c'$ that separates the boson from slow baths with dynamics of their own; and the analysis of the published data with its systematics. We have not found $Q$, the value $\frac32$ or Eq.~(\ref{eq:reservoir}) in the literature.
+
+Table~\ref{tab:tests} lists the measurements that would decide. The central one is the resistivity, specific heat and optical conductivity of one crystal at the critical doping, with its band from photoemission or quantum oscillations to fix $\gamma_{b}$. This removes the cross-sample uncertainties that dominate the present analysis. Two signatures beyond $Q$ also separate the conformal bath from the boson. The boson appears in the local charge response as a quasi-elastic continuum that is broad in momentum: $\chi''_{\rm loc}$ reaches half its plateau at $\hbar\omega\approx r\kB T\approx0.45\,\kB T$, and $\chi''_{\rm loc}/\omega$ at low frequency is $4/\pi r\approx2.8$ times the conformal value and falls to half at $\hbar\omega\approx2.33\,r\kB T\approx1.05\,\kB T$ (Fig.~\ref{fig:spectra}b), within reach of electronic Raman, resonant inelastic x-ray and electron energy-loss spectroscopies~\cite{Mitrano2018,Husain2019}. Its symmetry would identify the boson. A B$_{1g}$ signal, which elastoresistance would show as a diverging nematic susceptibility~\cite{Ishida2020,Auvray2019}, would point to nematic order coupled to the local density through random strain, with a uniform $d$-wave coupling~\cite{LedererSchattnerBergKivelson2015} contributing to $1-\eta$; an A$_{1g}$ signal would point to the hybridization field of the transition from a fractionalized to a conventional Fermi liquid~\cite{SenthilSachdevVojta2003,SachdevLectures2024,SachdevReview2025}. The inelastic Lorenz ratio is $0.713\,L_{0}$ for the conformal bath~\cite{PatelMcGreevyArovasSachdev2018,MaebashiVarma2025} and $0.76$-$0.80\,L_{0}$ for the boson ($r=0.6$-$0.3$). Elastic scattering raises both ($0.82\,L_{0}$ for the conformal bath at $\rho_{0}/\rho=0.5$), so the test needs the inelastic part extracted from the temperature dependence~\cite{TulipmanBerg2023}.
+
+\begin{table*}[t]
+\caption{Measurements that would decide, and what each class of local bath predicts.}
+\label{tab:tests}
+\begin{ruledtabular}
+\begin{tabular}{p{5.0cm}p{3.6cm}p{2.4cm}p{2.6cm}p{2.6cm}}
+Measurement & Quantity & Conformal & Yukawa-SYK boson & Slow bath, own dynamics \\ \hline
+$\rho$, $C/T$ and optics on one crystal at $p^{*}$, with its band & $Q$, $\beta$, $\eta$ & $\le4.91$, $2$, $\le\frac23$ & $9$-$16$, $\ge2.8$, $0.93$-$0.99$\footnotemark[1] & $>4.91$, $>2$, $<1$ \\
+Zero-field-extrapolated $\rho(T)$, $1$-$100$~K, one crystal, magnetoresistance removed & Exponent $n$ & $1$ & $0.93$-$0.99$ & $1$ \\
+Temperature-resolved nodal photoemission at $\varepsilon\gg\kB T$ & $c'$ and its $\ln|\varepsilon|$ dependence & $0$ & falls as $-\lambda r\ln|\varepsilon|$ & constant, $0.85$-$2.4$ \\
+ADMR rate and $\rho_{xx}$ on adjacent pieces of one LSCO crystal, $C/T$ on the same batch & $Q$ without cross-crystal geometric factors & $\le4.91$ & $9$-$16$ & $>4.91$ \\
+Local charge response (Raman, RIXS, EELS) & Half-plateau frequency & $1.10\,\kB T$ & $\approx0.45\,\kB T$ & shape dependent \\
+Inelastic Lorenz ratio & $L/L_{0}$ & $0.713$ & $0.76$-$0.80$ & shape dependent \\
+Quantum-oscillation mass vs $C/T$ & Uniform coupling vs reservoir & - & mass short of $C/T$ for a reservoir & - \\
+\end{tabular}
+\end{ruledtabular}
+\footnotetext[1]{Zero-mean random coupling at large $M$, $\gamma\kB T/E_{L}\le10^{-2}$; a uniform coupling or a reservoir lowers $\eta$ and $Q$ at nearly fixed $\beta$.}
+\end{table*}
+
+Strange metals are usually compared through the Planckian coefficient, which carries an unknown coupling and drifts as $1/\ln(T_{0}/T)$ with the temperature at which the mass is read. Dividing the transport rate by the logarithmic entropy removes the coupling for a local bath and leaves $Q=\alpha\gamma_{b}/B$, a number fixed by the kind of bath rather than by its strength, in the way that the Wilson and Kadowaki-Woods ratios are fixed for Fermi liquids. A conformal bath gives exactly $4\pi^{3}/21\zeta(3)$, and the critical boson of the Yukawa-SYK theory about twice that, both confirmed by exact solutions. LSCO at $p=0.24$ gives about twice the conformal value, with a spectral exponent that agrees, so its bath is not conformal. Any theory of a local strange metal now has a coupling-free number to predict, and any strange metal a coupling-free number to measure. Resistivity, specific heat and optics on one crystal, together with its band, are all that measurement needs.
+
+\begin{acknowledgments}
+D.~\v{S}. and D.~S. are partially supported by the US National Science Foundation, under Grant No.~PHY-2310363.
+
+Claude Opus 5.5 was used in assisting with sentence-level editing and numerical code, as well as auditing earlier versions of the manuscript; the authors checked all of its output and take full responsibility for the content.
+\end{acknowledgments}
+
+\section*{Data availability}
+The digitized data and the code that reproduce every number and figure in this paper are available at REPRO.
+
+\bibliography{refs_v12}
+
+\begin{widetext}
+\appendix
+
+%=====================================================================
+\section{The transport integrals}
+\label{app:shape}
+
+This appendix derives $\beta$, $C_{b}$ and $R_{\rm opt}$ for a given bath spectrum $w$, in closed form for the conformal bath.
+
+\textit{The rate at the Fermi level.} At $\varepsilon=0$ the bracket in Eq.~(\ref{eq:ImSigma}) is $2n_{B}(\Omega)+2f(\Omega)=2/\sinh(\Omega/T)$. With $\aF=\frac{\lambda}{2}w(\Omega/T)$ and $x=\Omega/T$,
+\begin{equation}
+-\Im\Sigma(0,T)=\pi\int_{0}^{\infty}d\Omega\,\frac{\lambda}{2}w\Big(\frac{\Omega}{T}\Big)\frac{2}{\sinh(\Omega/T)}=\frac{\pi}{2}\lambda T\cdot2\int_{0}^{\infty}dx\,\frac{w(x)}{\sinh x}\equiv\frac{\pi}{2}\lambda T\beta ,
+\end{equation}
+which is Eq.~(\ref{eq:beta}). For $w=\tanh(x/2)$, $\tanh(x/2)/\sinh x=1/[2\cosh^{2}(x/2)]$, so $\beta=\int_{0}^{\infty}dx\,\cosh^{-2}(x/2)=2$.
+
+\textit{The transport average.} For the conformal bath the full rate is $-\Im\Sigma(\varepsilon,T)=\frac{\pi}{2}\lambda\varepsilon\coth(\varepsilon/2T)$. With $-\partial f/\partial\varepsilon=[4T\cosh^{2}(\varepsilon/2T)]^{-1}$ and $x=\varepsilon/T$,
+\begin{equation}
+\langle\tau\rangle=\frac{1}{\pi\lambda T}\int_{0}^{\infty}dx\,\frac{\tanh(x/2)}{2x\cosh^{2}(x/2)}=\frac{1}{\pi\lambda T}\,\frac{7\zeta(3)}{2\pi^{2}},
+\end{equation}
+so $C_{b}=1/(\lambda T\langle\tau\rangle)=2\pi^{3}/7\zeta(3)=7.370$. This agrees with Ref.~\cite{PatelMcGreevyArovasSachdev2018}, whose coefficient $0.120251$ equals $7\zeta(3)/4\pi^{5/2}$, and with Eq.~(61) of Ref.~\cite{MaebashiVarma2025}. For other spectra we evaluate Eq.~(\ref{eq:ImSigma}) on a grid in $\varepsilon/T$ and integrate numerically.
+
+\textit{The optical ratio.} We use $\sigma(\omega)=(i/\omega)\int d\varepsilon\,[f(\varepsilon)-f(\varepsilon+\omega)]/[\omega+\Sigma^{*}(\varepsilon)-\Sigma(\varepsilon+\omega)]$~\cite{Allen2015}. At $\omega\to0$ the extended-Drude rate reduces to the transport average above, $\hbar/\tau(0)=C_{b}\lambda T$. For $\omega\gg T$ it approaches $\frac{\pi}{2}\lambda\omega$, twice the average of $-\Im\Sigma$ over the window $[-\omega,0]$. The ratio of the two, each in units of $T$, is $C_{b}\lambda/(\pi\lambda/2)=2C_{b}/\pi$. We confirmed both limits numerically, with $\Re\Sigma$ obtained as the Kramers-Kronig partner of Eq.~(\ref{eq:ImSigma}).
+
+%=====================================================================
+\section{The free energy and the bath's share of the entropy}
+\label{app:entropy}
+
+\textit{The bubble.} For a bath with dynamics of its own, the change in free energy to order $g^{2}$ is the local density correlator of the electrons, $\Pi_{\rm loc}$, joined to one bath propagator $D_{\rm loc}$ and summed over bosonic Matsubara frequencies,
+\begin{equation}
+F_{2}=-\frac{T}{2}\sum_{\nu_{n}}g^{2}D_{\rm loc}(i\nu_{n})\Pi_{\rm loc}(i\nu_{n}).
+\end{equation}
+For a constant density of states, $\Im\Pi^{R}_{\rm loc}(\Omega)=2\pi N_{0}^{2}\Omega$; the real part only shifts the bath parameters, so we keep the dynamical part. Converting the sum into a real-frequency integral brings in the Bose factor and expresses $D_{\rm loc}$ through $\aF$ and its Kramers-Kronig partner, $\Lambda(\Omega,T)=-g^{2}N_{0}\Re D^{R}_{\rm loc}(\Omega,T)$. With $\gamma_{b}=\frac{2\pi^{2}}{3}\kB^{2}N_{0}$ the prefactors combine into Eq.~(\ref{eq:F2}).
+
+\textit{A flat spectrum gives $b=1$.} Let $w=1$ up to a cutoff $\omega_{c}$. Then $\Lambda(\Omega)=\frac{\lambda}{2}\ln|(\omega_{c}^{2}-\Omega^{2})/\Omega^{2}|\simeq\lambda\ln(\omega_{c}/\Omega)$. Writing $\Omega\coth(\Omega/2T)=\Omega+2\Omega n_{B}(\Omega)$, the thermal part of Eq.~(\ref{eq:F2}) is
+\begin{equation}
+F_{2}^{\rm th}=-\frac{3\gamma_{b}\lambda}{\pi^{2}}\int_{0}^{\infty}d\Omega\,\Omega\,n_{B}(\Omega)\ln\frac{\omega_{c}}{\Omega}=-\frac{\gamma_{b}\lambda}{2}T^{2}\ln\frac{\omega_{c}}{T}+O(T^{2}),
+\end{equation}
+using $\int_{0}^{\infty}dx\,x\,n_{B}(x)=\pi^{2}/6$. Hence $S=-\partial F/\partial T=\gamma_{b}\lambda T\ln(\omega_{c}/T)+O(T)$ and $C/T=\gamma_{b}\lambda\ln(\omega_{c}/T)+O(1)$, which is $b=1$. This is the mass enhancement of the electrons and nothing else.
+
+\textit{Missing weight below $T$ adds the bath's own heat.} Now let $w(\Omega/T)<1$ below $\Omega\sim T$. The missing weight changes $\Lambda$ by $\delta\Lambda(\Omega,T)=-\lambda\,{\rm P}\!\int_{0}^{\infty}d\omega\,\omega\,[1-w(\omega/T)]/(\omega^{2}-\Omega^{2})$. For $\Omega\gg T$ the integrand is confined to $\omega\lesssim T\ll\Omega$, where $1/(\omega^{2}-\Omega^{2})\simeq-1/\Omega^{2}$, so
+\begin{equation}
+\delta\Lambda(\Omega\gg T)=\frac{\lambda}{\Omega^{2}}\int_{0}^{\infty}d\omega\,\omega\,[1-w(\omega/T)]=\frac{\lambda T^{2}I_{w}}{\Omega^{2}} .
+\end{equation}
+This shift enters the zero-point part of Eq.~(\ref{eq:F2}) over $T\lesssim\Omega\lesssim\omega_{c}$:
+\begin{equation}
+\delta F_{2}=-\frac{3\gamma_{b}}{2\pi^{2}}\int_{T}^{\omega_{c}}d\Omega\,\Omega\,\frac{\lambda T^{2}I_{w}}{\Omega^{2}}=-\frac{3I_{w}}{\pi^{2}}\,\frac{\gamma_{b}\lambda}{2}\,T^{2}\ln\frac{\omega_{c}}{T} .
+\end{equation}
+The coefficient of $T^{2}\ln(\omega_{c}/T)$ is therefore multiplied by $1+3I_{w}/\pi^{2}$, which is Eq.~(\ref{eq:bIw}). The region $\Omega\lesssim T$ contributes only $T^{2}$ terms without a logarithm. In words: removing bath weight below $T$ changes the zero-point energy of the coupled system by an amount that depends on $T$, and this temperature dependence is the bath's own logarithmic entropy. For the conformal spectrum, $1-\tanh(x/2)=2/(e^{x}+1)$ and $I_{w}=2\int_{0}^{\infty}dx\,x/(e^{x}+1)=\pi^{2}/6$, so $b=\frac32$. Evaluating Eq.~(\ref{eq:F2}) directly, with the conformal $\Lambda$ written through the digamma function, over $T=10^{-4}$-$10^{-2}\,\omega_{c}$ gives logarithmic slopes of $9.870$ and $6.580$ for the conformal and flat spectra (with $\lambda=1$ and $\gamma_{b}=2\pi^{2}/3$), equal to the predicted $\pi^{2}$ and $2\pi^{2}/3$ to four digits; their ratio is $\frac32$.
+
+\textit{The result holds to all orders.} For a local self-energy and a flat band with $\omega_{c}\ll W$, the local electron propagator $G_{\rm loc}(i\omega_{n})=-i\pi N_{0}\,{\rm sgn}\,\omega_{n}$ does not depend on $\Sigma$. In the Luttinger-Ward form of the free energy,
+\begin{equation}
+F=-T\,{\rm Tr}\ln(-G^{-1})-T\,{\rm Tr}\,\Sigma G+\Phi[G],
+\end{equation}
+the derivative of the first term with respect to $\Sigma$ is $-G_{\rm loc}$, a constant. The first term is therefore its free value plus a term linear in $\Sigma$, and that term cancels the second. What remains is $F=F_{0}+\Phi[G_{\rm loc}]$. For a bath whose dynamics do not depend on the electrons, $\Phi$ at large $N$ is a single bath line joining two local electron propagators, which is proportional to $\lambda$ with $G_{\rm loc}$ fixed. The free energy is therefore exactly linear in $\lambda$, and the second-order result, including $b=\frac32$, holds to all orders. The argument needs a convergent $I_{w}$ and bath dynamics that the electrons do not change. The second condition fails for the Yukawa-SYK boson, and holds for SYK islands that far outnumber the electrons, which we confirm in Appendix~\ref{app:syk}.
+
+\textit{The same result in imaginary time.} For the two-band SYK model of Appendix~\ref{app:syk} the interaction term is $\Phi=-\frac{U^{2}}{2}\int_{0}^{1/T}d\tau\,G_{c}(\tau)^{2}G_{f}(\tau)^{2}$. In the conformal window the flat-band electron propagator is $G_{c}(\tau)=-\pi N_{0}T/\sin(\pi T\tau)$ and the island propagator obeys $G_{f}(\tau)^{2}=b_{f}^{2}\pi T/[U_{f}\sin(\pi T\tau)]$, with $b_{f}^{2}=1/2\sqrt{\pi}$. With $x=\pi T\tau$,
+\begin{equation}
+\Phi=-\frac{U^{2}}{2}\,\frac{\pi^{2}N_{0}^{2}b_{f}^{2}}{U_{f}}\,T^{2}\int dx\,\frac{1}{\sin^{3}x} .
+\label{eq:sin3}
+\end{equation}
+Counting powers suggests $\Phi\propto T^{2}$, with no logarithm. But near each end of the interval, $1/\sin^{3}x=1/x^{3}+1/(2x)+\dots$, and the term $1/(2x)$ gives $\ln(1/T)$ once the conformal form is cut off at short times $\tau\sim1/U_{f}$, that is at $x\propto T$. The free energy therefore contains $cT^{2}\ln T$ with $c=U^{2}\pi^{2}N_{0}^{2}b_{f}^{2}/2U_{f}$, and since $C/T=-\partial^{2}F/\partial T^{2}$, the logarithm in $C/T$ has $B=2c$. The coefficient $\frac12$ of $1/x$ has two sources. The electrons' $1/\sin^{2}x=1/x^{2}+\frac13+\dots$ contributes $\frac13$, and the bath's $1/\sin x=1/x+x/6+\dots$ contributes $\frac16$. The electrons' part alone gives $B=\gamma_{b}\lambda$, and the total is $(\frac13+\frac16)/\frac13=\frac32$ times that. The extra half comes from the temperature dependence of the bath correlator, that is, from the bath's own entropy. A bath frozen at its zero-temperature form would give $b=1$.
+
+\textit{Where the logarithm sits.} Ref.~\cite{Chowdhury2018} (Sec.~IV.B) attributes the logarithm in $C/T$ to the two terms of the free energy that contain the self-energy, and states that $\Phi$ is proportional to $T^{2}$. That attribution would give $b=1$ and $Q=7.37$. To settle it, we evaluated the three terms separately on the two-band SYK solution of Appendix~\ref{app:syk} ($U=0.3D$, $U_{f}=0.05D$). The logarithmic coefficients are $B=4.03$ from the ${\rm Tr}\ln$ term and $-4.03$ from the ${\rm Tr}\,\Sigma G$ term, which cancel to within $4\times10^{-4}$, and $B=2.026$ from $\Phi$. With $\gamma_{b}\lambda=1.354$ this is $b=1.497$, and $U=0.17D$ gives the same $b$. The analytic value from Eq.~(\ref{eq:sin3}) is $B=2.031$. The logarithm is real, as Ref.~\cite{Chowdhury2018} states; what the flat band does is move all of it, including the bath's share, into $\Phi$.
+
+%=====================================================================
+\section{Entropy and thermal mass of the Yukawa-SYK boson}
+\label{app:field}
+
+For the Landau-damped two-dimensional field of Eq.~(\ref{eq:D}), $D_{R}^{-1}(\bm{q},\Omega)=m+\varepsilon-i\gamma\Omega$ with $\varepsilon=\nu_{0}q^{2}$, so $\Im D_{R}=\gamma\Omega/[(m+\varepsilon)^{2}+(\gamma\Omega)^{2}]$. This is the disorder-averaged field of Refs.~\cite{Esterlis2021,PatelGuoEsterlisSachdev2023}. With an upper cutoff $E_{L}$ on $\varepsilon$, the local Eliashberg function per component is
+\begin{equation}
+\aF=\frac{\lambda}{2}\,\frac{2}{\pi}\Big[\arctan\frac{\gamma\Omega}{m}-\arctan\frac{\gamma\Omega}{m+E_{L}}\Big],\qquad \lambda=M\,\overline{g'^{2}}N_{0}\rho ,
+\end{equation}
+which is the arctan form with $r=m/\gamma T$ for $\gamma\Omega\ll E_{L}$. For a local self-energy and a flat band, the fermion terms of the Luttinger-Ward functional give the free band (Appendix~\ref{app:entropy}), and the whole enhancement of $C/T$ comes from the field~\cite{Esterlis2021}. The field part of the free energy at the large-$M$ saddle is
+\begin{equation}
+F_{\phi}(m,T)=\frac{M}{2}\,T\sum_{n}\rho\int_{0}^{E_{L}}d\varepsilon\,\ln\!\big(m+\varepsilon+\gamma|\Omega_{n}|\big)-\frac{M}{4u}\,(m-m_{c})^{2},
+\label{eq:Fphi}
+\end{equation}
+where $u$ is the self-interaction and $m_{c}$ the bare mass that puts the system at its critical point at $T=0$. The condition $\partial F_{\phi}/\partial m=0$ is the saddle equation $m/u=\langle\phi^{2}\rangle_{T}(m)-\langle\phi^{2}\rangle_{0}(0)$, and requiring $m=0$ at $T=0$ fixes $m_{c}=-u\langle\phi^{2}\rangle_{0}(0)$.
+
+\subsection{Entropy}
+
+Because $\partial F_{\phi}/\partial m=0$ at the saddle, $S=-dF/dT=-\partial F/\partial T|_{m}$. The second term of Eq.~(\ref{eq:Fphi}) does not depend on $T$ explicitly. For the first, each mode $\varepsilon$ is a damped oscillator whose response has the phase $\varphi_{\varepsilon}(\Omega)=\arctan[\gamma\Omega/(m+\varepsilon)]$, and $\frac12T\sum_{n}\ln(m+\varepsilon+\gamma|\Omega_{n}|)=\int_{0}^{\infty}\frac{d\Omega}{\pi}\,\varphi_{\varepsilon}'(\Omega)\,[\frac{\Omega}{2}+T\ln(1-e^{-\Omega/T})]+{\rm const}$. The entropy is then a sum of oscillator entropies weighted by a density of modes,
+\begin{equation}
+S=S_{\rm band}+M\int_{0}^{\infty}d\Omega\,g(\Omega)\,\sigma(\Omega/T),\qquad g(\Omega)=\frac{\rho\gamma}{2\pi}\ln\frac{(m+E_{L})^{2}+\gamma^{2}\Omega^{2}}{m^{2}+\gamma^{2}\Omega^{2}},
+\label{eq:SMSfield}
+\end{equation}
+with $\sigma(x)=x/(e^{x}-1)-\ln(1-e^{-x})$ the entropy of one oscillator. For $\gamma T\ll E_{L}$ and $m=r\gamma T$, $g(xT)=(\rho\gamma/\pi)[\ln(E_{L}/\gamma T)-\frac12\ln(r^{2}+x^{2})]$, and with $\int_{0}^{\infty}\sigma(x)\,dx=\pi^{2}/3$ this gives Eq.~(\ref{eq:Sfield}). At constant $r$, $C/T=dS/dT$ has the logarithmic coefficient of Eq.~(\ref{eq:identity}). The temperature dependence of $r$ adds $-(M\rho\gamma/\pi)\,d[TK(r)]/dT$ to $C$, whose logarithmic part is smaller by a factor of order $d\ln r/d\ln T\sim1/\ln(E_{L}/T)$.
+
+If one inserts the arctan form into Eq.~(\ref{eq:F2}) instead, $1-w\simeq2r/\pi x$ at large $x$ and $I_{w}\simeq(2r/\pi)\,\omega_{c}/T$ diverges at the cutoff. The divergent piece is a free energy linear in $T$, a temperature-independent entropy that would survive to $T=0$. In Eq.~(\ref{eq:Fphi}) this piece is the term linear in $m$, $\frac{M}{2}m\langle\phi^{2}\rangle_{0}$, with an ultraviolet $\langle\phi^{2}\rangle_{0}$, which is linear in $T$ when $m=r\gamma T$. The critical tuning $m_{c}=-u\langle\phi^{2}\rangle_{0}(0)$ cancels it exactly, and stationarity guarantees that the remaining dependence on $m(T)$ enters $S$ only through Eq.~(\ref{eq:SMSfield}), which is finite and vanishes as $T\to0$.
+
+\subsection{Thermal mass}
+
+In units $\gamma=E_{L}=1$ with frequency cutoff $E_{c}$, the saddle equation is $m/u=\langle\phi^{2}\rangle_{T}(m)-\langle\phi^{2}\rangle_{0}(0)$, with $\langle\phi^{2}\rangle_{0}(m)=(\rho/\pi)\int_{0}^{E_{L}}d\varepsilon\,\ln[(m+\varepsilon+E_{c})/(m+\varepsilon)]$ and the thermal part $(\rho/\pi)\int_{0}^{\infty}d\Omega\,2n_{B}(\Omega)[\arctan((m+E_{L})/\Omega)-\arctan(m/\Omega)]$. We solve it for $m(T)$, evaluate $S$ from Eq.~(\ref{eq:SMSfield}) along the solution, and obtain $C/T=dS/dT$, $B=-d(C/T)/d\ln T$ and $\delta=B/B_{0}-1$ with $B_{0}=\pi\rho/3$. Table~\ref{tab:saddle} gives $r=m/\gamma T$, which increases with $u$ and saturates. At $u\to\infty$ the saddle becomes the constraint $\langle\phi^{2}\rangle_{T}(m)=\langle\phi^{2}\rangle_{0}(0)$ of a field with fixed amplitude, and $u$ drops out; numerically we take this limit at $u\rho=10^{3}$. Table~\ref{tab:floor} gives the resulting $\beta$, $C_{b}$, $\delta$ and $Q$. Across $E_{c}=0.3$-$3$, $u\rho\ge0.3$ and $\gamma T/E_{L}=10^{-5}$-$10^{-2}$, $\beta=2.8$-$4.5$, $\delta=0.007$-$0.074$ and $Q=9.2$-$15.5$. In the model of Refs.~\cite{Esterlis2021,Li2024} the fixed-amplitude limit has the closed form $r=\pi W_{0}(\ell/\pi)/\ell$ with $\ell=\ln(a_{0}e^{\gamma_{E}}/2\pi T)$ [Eq.~(8.20) of Ref.~\cite{Esterlis2021}]; a finite $u$ adds a positive term $\propto1/u$ to $\ell$, which lowers $r$. That form gives $r=0.45$ at $\ell=5.57$, i.e.\ $a_{0}/T\approx9\times10^{2}$.
+
+\begin{table}[htb]
+\caption{$r=m/(\gamma T)$ from the saddle at $E_{c}=E_{L}$ (the last row is $u\rho=10^{3}$).}
+\label{tab:saddle}
+\begin{ruledtabular}
+\begin{tabular}{lcccc}
+$u\rho$ $\backslash$ $\gamma T/E_{L}$ & $10^{-5}$ & $10^{-4}$ & $10^{-3}$ & $10^{-2}$ \\ \hline
+$0.3$ & $0.230$ & $0.248$ & $0.268$ & $0.293$ \\
+$1$ & $0.299$ & $0.333$ & $0.379$ & $0.442$ \\
+$3$ & $0.330$ & $0.374$ & $0.437$ & $0.534$ \\
+$10$ & $0.342$ & $0.392$ & $0.463$ & $0.580$ \\
+$\infty$ & $0.348$ & $0.400$ & $0.476$ & $0.603$ \\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+\begin{table}[htb]
+\caption{The fixed-amplitude limit ($u\rho=10^{3}$, $E_{c}=E_{L}$): $r$, $\beta$, its change per decade of temperature, $C_{b}$, $\delta=b-1$ and $Q=C_{b}/(1+\delta)$.}
+\label{tab:floor}
+\begin{ruledtabular}
+\begin{tabular}{lcccccc}
+$\gamma T/E_{L}$ & $r$ & $\beta$ & $\frac{d\beta}{d\log_{10}T}$ & $C_{b}$ & $\delta$ & $Q$ \\ \hline
+$7.0\times10^{-5}$ & $0.390$ & $3.59$ & $-0.25$ & $12.6$ & $0.028$ & $12.3$ \\
+$2.2\times10^{-4}$ & $0.423$ & $3.45$ & $-0.28$ & $12.2$ & $0.033$ & $11.8$ \\
+$7.1\times10^{-4}$ & $0.462$ & $3.31$ & $-0.32$ & $11.7$ & $0.040$ & $11.2$ \\
+$2.3\times10^{-3}$ & $0.513$ & $3.13$ & $-0.36$ & $11.1$ & $0.049$ & $10.6$ \\
+$7.2\times10^{-3}$ & $0.580$ & $2.94$ & $-0.42$ & $10.5$ & $0.056$ & $9.9$ \\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+%=====================================================================
+\section{The two-band SYK computation}
+\label{app:syk}
+
+The bound $Q\le Q_{\rm conf}$ rests on $C_{b}=7.370$ and $b=\frac32$ for a conformal bath with dynamics of its own. The two-band SYK model of Ref.~\cite{Chowdhury2018} contains such a bath. We compute its transport rate and specific heat without reference to Eqs.~(\ref{eq:Cb}) or (\ref{eq:bIw}), and their ratio reproduces $Q_{\rm conf}=4.913$ to $0.2\%$.
+
+\textit{Model.} There are $N_{c}$ flavors of conduction electrons $c$ with a semicircular density of states of half-width $D$, $\rho_{0}(\varepsilon)=2\sqrt{D^{2}-\varepsilon^{2}}/\pi D^{2}$, chosen because it is smooth and particle-hole symmetric at the Fermi level and gives closed forms. There are $N_{f}$ flavors of fermions $f$ on SYK islands, with random four-fermion interactions of variance $\propto U_{f}^{2}$. The two species are coupled by random interactions $U_{ij;kl}\,c^{\dagger}_{i}c_{j}f^{\dagger}_{k}f_{l}$ of variance $\propto U^{2}$. Because all couplings are random and the number of flavors is large, the self-energies are given exactly by the large-$N$ (melonic) equations. At half filling, where $G(-\tau)=-G(\tau)$, they read
+\begin{align}
+\Sigma_{c}(\tau)&=U^{2}\,G_{c}(\tau)\,G_{f}(\tau)^{2},\label{eq:SYKc}\\
+\Sigma_{f}(\tau)&=U_{f}^{2}\,G_{f}(\tau)^{3}+r_{N}U^{2}\,G_{f}(\tau)\,G_{c}(\tau)^{2},\label{eq:SYKf}
+\end{align}
+with $r_{N}=N_{c}/N_{f}$, $G_{c}(i\omega_{n})=\int d\varepsilon\,\rho_{0}(\varepsilon)/[i\omega_{n}-\varepsilon-\Sigma_{c}(i\omega_{n})]$ and $G_{f}(i\omega_{n})=1/[i\omega_{n}-\Sigma_{f}(i\omega_{n})]$. The parameter $r_{N}$ controls whether the islands feel the electrons. At $r_{N}=0$ (the limit $N_{f}\gg N_{c}$), Eq.~(\ref{eq:SYKf}) is the pure SYK equation and the islands are a bath whose dynamics do not depend on the electrons, the condition under which $b=\frac32$ was derived. We use $r_{N}=0$ for the main runs and $r_{N}=1$ as a check.
+
+\textit{The bath the electrons see.} For $T\ll U_{f}$ the SYK solution is conformal, $G_{f}(\tau)=-b_{f}\,[\pi T/(U_{f}\sin\pi T\tau)]^{1/2}$ for $0<\tau<1/T$, with $b_{f}^{4}=1/4\pi$. Equation~(\ref{eq:SYKc}) then describes an electron scattered by a local bath with correlator
+\begin{equation}
+U^{2}G_{f}(\tau)^{2}=\frac{U^{2}b_{f}^{2}\pi}{U_{f}}\,\frac{T}{\sin(\pi T\tau)} .
+\end{equation}
+The function $T/\sin(\pi T\tau)$ is the imaginary-time correlator whose spectrum is $\tanh(\Omega/2T)$, since $\int_{0}^{\infty}d\Omega\,\cosh[\Omega(1/2T-\tau)]/\cosh(\Omega/2T)=\pi T/\sin(\pi T\tau)$. The electrons therefore see exactly the conformal spectrum $w=\tanh(x/2)$, with plateau $\aF\to N_{0}U^{2}b_{f}^{2}/U_{f}$, $N_{0}=\rho_{0}(0)=2/\pi D$ and $b_{f}^{2}=1/2\sqrt{\pi}$. This gives the coupling of Eq.~(\ref{eq:lamSYK}), which we use only to compare with the numerics, never as an input.
+
+\textit{What is compared.} Because $\alpha=C_{b}\lambda$ and $B=b\gamma_{b}\lambda$, $Q/Q_{\rm conf}$ is the ratio of two couplings, each read off from one measurement assuming a conformal bath:
+\begin{equation}
+\frac{Q}{Q_{\rm conf}}=\frac{\lambda_{\rm tr}}{\lambda_{C}},\qquad \lambda_{\rm tr}\equiv\frac{\alpha}{7.370},\qquad \lambda_{C}\equiv\frac{2B}{3\gamma_{b}} .
+\label{eq:lamratio}
+\end{equation}
+If both assumptions hold, $\lambda_{\rm tr}=\lambda_{C}=\lambda$. For the semicircle, $\gamma_{b}=(\pi^{2}/3)\rho_{0}(0)=2\pi/3D$ per spinless flavor with $\kB=1$.
+
+\textit{Specific heat.} We solve Eqs.~(\ref{eq:SYKc})-(\ref{eq:SYKf}) in imaginary time with steps $d\tau=0.02/D$, up to $5\times10^{5}$ points at the lowest temperature, at $24$ temperatures between $10^{-4}D$ and $4\times10^{-3}D$ ($T/U_{f}=0.002$-$0.08$ for $U_{f}=0.05D$). The free energy per conduction flavor, measured from the decoupled system, is the Luttinger-Ward functional
+\begin{equation}
+\Delta F=-T\sum_{n}\big[L(i\omega_{n}-\Sigma_{c})-L(i\omega_{n})\big]-T\sum_{n}\Sigma_{c}G_{c}+\Phi_{cf},
+\label{eq:LWsyk}
+\end{equation}
+with $L(z)=\int d\varepsilon\,\rho_{0}(\varepsilon)\ln(z-\varepsilon)$, which has a closed form for the semicircle, and $\Phi_{cf}=-\frac{U^{2}}{2}\int_{0}^{1/T}d\tau\,G_{c}(\tau)^{2}G_{f}(\tau)^{2}$. At $r_{N}=0$ the islands' own free energy does not depend on $U$ and drops out; the bath's share of the logarithm enters through the temperature dependence of $G_{f}$ inside $\Phi_{cf}$. At $r_{N}=1$ we add the change of the island free energy, computed in the same way. We fit
+\begin{equation}
+\Delta F(T)=a_{0}+a_{2}T^{2}+\frac{B}{2}T^{2}\ln T+a_{3}T^{3}+a_{3}'T^{3}\ln T ,
+\label{eq:Ffit}
+\end{equation}
+whose $T^{2}\ln T$ term gives $C/T=-\partial^{2}F/\partial T^{2}=B\ln(1/T)+\dots$. The fit is repeated over three windows, $T\le10^{-3}$, $2\times10^{-3}$ and $4\times10^{-3}D$, and $B$ is their mean. The r.m.s.\ residuals are $1.5\times10^{-12}$-$2\times10^{-11}$, against $|\Delta F|\approx3\times10^{-3}$-$2\times10^{-2}D$. For $U=0.3D$ the three windows give $B=2.0289$, $2.0264$ and $2.0245$, a spread of $\pm0.1\%$.
+
+\textit{Transport.} The transport rate needs the retarded self-energy, which analytic continuation of Matsubara data cannot provide at the required accuracy. We therefore solve the same equations directly on the real axis, on a grid $-4D\le\omega\le4D$ with $2^{21}$ points. The spectral density of $\Sigma_{f}$ is
+\begin{equation}
+-\frac{1}{\pi}\Im\Sigma^{R}_{f}(\omega)=U_{f}^{2}\!\int\! d\omega_{1}d\omega_{2}d\omega_{3}\,A_{f}A_{f}A_{f}\,\delta(\omega-\omega_{1}-\omega_{2}+\omega_{3})\big[(1-f_{1})(1-f_{2})f_{3}+f_{1}f_{2}(1-f_{3})\big],
+\end{equation}
+with $f_{i}=f(\omega_{i})$, and the same with $A_{c}A_{f}A_{f}$ and $U^{2}$ for $\Sigma_{c}$. The triple convolution is a product of Fourier transforms in real time, and $\Re\Sigma^{R}$ follows by multiplying by the step function $\theta(t)$, which is the Kramers-Kronig transform. The real-axis $\Sigma_{c}$, transformed to Matsubara frequencies, agrees with the Matsubara solution to $10^{-4}$. Vertex corrections vanish (Sec.~\ref{sec:eliashberg}), and with the transport function of the semicircular band, $\Phi(\varepsilon)\propto(D^{2}-\varepsilon^{2})^{3/2}$,
+\begin{equation}
+\ttr=\pi\int d\omega\left(-\frac{\partial f}{\partial\omega}\right)\int d\varepsilon\,\frac{\Phi(\varepsilon)}{\Phi(0)}A_{c}(\varepsilon,\omega)^{2}\simeq\int d\omega\left(-\frac{\partial f}{\partial\omega}\right)\frac{\Phi(\omega-\Re\Sigma_{c})/\Phi(0)}{2\Gamma(\omega)} ,
+\label{eq:kubo}
+\end{equation}
+where $\Gamma=-\Im\Sigma^{R}_{c}$ and the second form holds up to corrections of order $(\Gamma/D)^{2}\lesssim3\times10^{-4}$. We compute $\alpha(T)=1/(T\ttr)$ at ten temperatures from $1.25\times10^{-4}D$ to $2.8\times10^{-3}D$. Because the islands are conformal only for $T\ll U_{f}$, $\alpha(T)$ approaches a constant on cooling (for $U=0.3D$, from $4.558$ at $2.8\times10^{-3}D$ to $4.756$ at $1.25\times10^{-4}D$). Extrapolating to $T\to0$ with linear, quadratic and cubic fits and taking the mean gives $\alpha_{0}=1.5300$, $4.7647$ and $13.235$ for $U=0.17$, $0.3$ and $0.5D$; the three extrapolations differ by less than $5\times10^{-5}$ in relative terms.
+
+\textit{Results.} Table~\ref{tab:syk} collects the runs. In the three frozen-bath runs $\lambda$ varies ninefold, and $\lambda_{\rm tr}$ agrees with Eq.~(\ref{eq:lamSYK}), which checks $C_{b}=7.370$ directly. The specific-heat coupling $\lambda_{C}$ is lower by $0.20$-$0.24\%$, so $Q/Q_{\rm conf}=1.0020$-$1.0024$, which checks $b=\frac32$. Three variations identify the origin of the remaining $0.2\%$. Doubling $U_{f}$ halves $T/U_{f}$ over the same temperatures and halves the excess, to $1.0010$, as expected for a correction of relative order $T/U_{f}$. Halving the imaginary-time step changes $Q$ by $0.05\%$, so discretization is not responsible. Letting the islands respond to the electrons at $N_{c}=N_{f}$ changes $Q$ by $0.03\%$, so the frozen-bath condition is not delicate here. With the $\pm0.1\%$ spread of $B$ between fit windows, we quote $Q/Q_{\rm conf}=1.002\pm0.001$. This test does not cover the Yukawa-SYK boson, whose dynamics are generated by the electrons (Appendix~\ref{app:direct}), nor a density of states that varies on the scale $\kB T$, since the semicircle is flat near its center to order $(T/D)^{2}$ (Appendix~\ref{app:datadetails}).
+
+\begin{table}[htb]
+\caption{Two-band SYK runs. $\lambda$: analytic coupling, Eq.~(\ref{eq:lamSYK}); $\lambda_{\rm tr}$ and $\lambda_{C}$: from transport and specific heat, Eq.~(\ref{eq:lamratio}). All energies in units of $D$.}
+\label{tab:syk}
+\begin{ruledtabular}
+\begin{tabular}{lcccccc}
+Run & $U_{f}$ & $U$ & $\lambda$ & $\lambda_{\rm tr}$ & $\lambda_{C}$ & $Q/Q_{\rm conf}$ \\ \hline
+Frozen bath & $0.05$ & $0.17$ & $0.2076$ & $0.2076$ & $0.2072$ & $1.0020$ \\
+Frozen bath & $0.05$ & $0.3$ & $0.6465$ & $0.6465$ & $0.6451$ & $1.0022$ \\
+Frozen bath & $0.05$ & $0.5$ & $1.7959$ & $1.7959$ & $1.7915$ & $1.0024$ \\
+Larger $U_{f}$ & $0.1$ & $0.3$ & $0.3233$ & $0.3233$ & $0.3229$ & $1.0010$ \\
+Half step $d\tau$\footnotemark[1] & $0.05$ & $0.3$ & $0.6465$ & $0.6465$ & $0.6454$ & $1.0017$ \\
+Feedback, $r_{N}=1$ & $0.05$ & $0.3$ & ($0.6465$)\footnotemark[2] & $0.6464$ & $0.6452$ & $1.0019$ \\
+\end{tabular}
+\end{ruledtabular}
+\footnotetext[1]{Only the Matsubara free energy depends on $d\tau$; $\lambda_{\rm tr}$ is the real-axis value.}
+\footnotetext[2]{Frozen-bath value; with feedback the islands are modified by the electrons.}
+\end{table}
+
+%=====================================================================
+\section{Full solution of the two-dimensional Yukawa-SYK model}
+\label{app:direct}
+
+This appendix describes the calculation of Sec.~\ref{sec:direct}. As in Appendix~\ref{app:syk}, $\alpha$ and $B$ are computed by independent routes, and neither uses $C_{b}$, $b$ or the saddle of Appendix~\ref{app:field}.
+
+\textit{Model.} $N$ flavors of spinless electrons have a semicircular density of states of half-width $D=1$, so $N_{0}=2/\pi$, at half filling. $N$ flavors of real bosons have the bare dispersion $\nu^{2}+e$, where $\nu$ is the bosonic frequency and $e=q^{2}$ runs from $0$ to $\Lambda=50$ with the flat two-dimensional density $\rho_{b}=1/4\pi$. Electrons and bosons are coupled through a Yukawa coupling that is random in flavor and in space, with zero mean and variance $g^{2}$; there is no uniform coupling and no potential disorder. At large $N$ the self-energies are Eq.~(\ref{eq:eliashberg}), with the local boson propagator
+\begin{equation}
+D_{\rm loc}(i\nu)=\rho_{b}\int_{0}^{\Lambda}\frac{de}{\nu^{2}+e+X(i\nu)}=\rho_{b}\ln\frac{\nu^{2}+X+\Lambda}{\nu^{2}+X},\qquad X(i\nu)=m_{0}-\Pi(i\nu),
+\end{equation}
+and $G(i\omega)$ obtained from the semicircle at $i\omega-\Sigma(i\omega)$~\cite{Esterlis2021}. The damping is not put in by hand: $\Pi(0)-\Pi(i\nu)\simeq c|\nu|$ at low frequency, with $c=\pi g^{2}N_{0}^{2}$ as $T\to0$ ($c=12.7$ at $g^{2}=10$). The boson is held at its critical point by the fixed-amplitude constraint of Appendix~\ref{app:field}, $\langle\phi^{2}\rangle_{T}=\langle\phi^{2}\rangle_{0}$, in which $m_{0}$ is the Lagrange multiplier and $\langle\phi^{2}\rangle_{0}$ is the value at $T=0$ at the critical point. The thermal mass is $m_{0}-\Pi(0)$, and $r=[m_{0}-\Pi(0)]/cT$. The coupling is $\lambda=g^{2}N_{0}\rho_{b}=0.507$ and $1.013$ for $g^{2}=10$ and $20$, and $\gamma_{b}=2\pi/3$.
+
+\textit{Matsubara solution and free energy.} The equations are solved in imaginary time with step $d\tau=0.02$ and fast Fourier transforms, with the high-frequency tails subtracted analytically. Each temperature is shifted slightly so that $1/(T\,d\tau)$ is an even integer; otherwise the change of the step between temperatures adds noise of order $10^{-8}$ to the free energy. The reference $\langle\phi^{2}\rangle_{0}$ needs care. The thermal mass at the lowest temperature is a small difference between two large numbers, and an error of $5\times10^{-5}$ in $\langle\phi^{2}\rangle_{0}$ halves it at $T=3\times10^{-4}$. We therefore evaluate the $T=0$ integral on a logarithmic grid and extrapolate the reference from three low-temperature solutions. The free energy per flavor is the Luttinger-Ward functional at the solution, measured from the decoupled system, as in Eq.~(\ref{eq:LWsyk}) with the boson determinant and the constraint added. $B$ is obtained by fitting $F(T)$ at $41$ temperatures with forms like Eq.~(\ref{eq:Ffit}). We use eight fit forms and windows, scaled with $1/g^{2}$ so that both couplings cover the same range of $cT/\Lambda$, and take the spread as the uncertainty. It is about $1\%$ at the lowest temperatures and grows to $-2/{+4}\%$ for $g^{2}=10$ and $\pm6\%$ for $g^{2}=20$ at the highest. Halving the time step to $0.01$ changes $B$ by at most $0.7\%$ ($g^{2}=10$).
+
+\textit{Real-axis solution and transport.} The same equations are solved on the real axis as in Appendix~\ref{app:syk}, on a grid $-48\le\omega\le48$ with $2^{23}$ points. The grid must be this wide: the $\nu^{2}$ term of the boson produces a satellite at high energy, and on a grid of $\pm16$ it wraps around and $1.5\%$ of the spectral weight is lost. The thermal mass is taken from the Matsubara solution. The real-axis self-energy, transformed to Matsubara frequencies, agrees with the Matsubara solution to $0.03\%$ at the first frequency, and the boson self-energy at zero frequency agrees to $0.2\%$. The transport rate follows from Eq.~(\ref{eq:kubo}).
+
+\textit{Results.} Table~\ref{tab:direct} lists representative temperatures. The column $C_{b}(r)$ uses the arctan spectrum at the computed $r$, and the formula column is $C_{b}(r)/b$ with $b$ from the field entropy at fixed damping on the same $r(T)$. The thermal mass of the full solution is $3$-$10\%$ above the saddle of Appendix~\ref{app:field}, because the full model has a $\nu^{2}$ term where the saddle has a hard frequency cutoff $E_{c}=E_{L}$; this is within the spread over $E_{c}=0.3$-$3E_{L}$ in Fig.~\ref{fig:field}(a). The damping coefficient decreases with temperature, from $12.71$ to $12.21$ at $g^{2}=10$ and from $25.41$ to $24.49$ at $g^{2}=20$ across the window, which the fixed-damping formula for $B$ neglects. Inserting this decrease into the formula gives $B$ $2$-$18\%$ above the full solution, so the drift of $c$ alone does not explain the $2$-$4\%$ excess, and we have not isolated its origin. Some low-temperature solutions at $g^{2}=20$ stopped at an iteration error of about $10^{-7}$, which makes its free energy noisier.
+
+\begin{table*}[htb]
+\caption{Full solution of the Yukawa-SYK model at representative temperatures. $r$: thermal mass of the full solution (in brackets, the saddle of Appendix~\ref{app:field} at the same $cT/\Lambda$). $\alpha/C_{b}(r)\lambda$ and $B/\gamma_{b}\lambda$: the two halves of $Q$ in units of their leading-order values. $Q$: from the definition, Eq.~(\ref{eq:Qdef}). Formula: $C_{b}(r)/b$ on the same $r$. $c$: damping coefficient.}
+\label{tab:direct}
+\begin{ruledtabular}
+\begin{tabular}{lcccccccc}
+$g^{2}$ & $T$ & $cT/\Lambda$ & $r$ & $\alpha/C_{b}(r)\lambda$ & $B/\gamma_{b}\lambda$ & $Q$ & Formula & $c$ \\ \hline
+$10$ & $3.0\times10^{-4}$ & $7.6\times10^{-5}$ & $0.404$ ($0.393$) & $0.998$ & $1.046$ & $11.87$ & $12.10$ & $12.71$ \\
+$10$ & $9.5\times10^{-4}$ & $2.4\times10^{-4}$ & $0.438$ ($0.425$) & $0.994$ & $1.062$ & $11.23$ & $11.60$ & $12.66$ \\
+$10$ & $3.0\times10^{-3}$ & $7.5\times10^{-4}$ & $0.489$ ($0.465$) & $0.984$ & $1.078$ & $10.39$ & $10.94$ & $12.51$ \\
+$10$ & $7.6\times10^{-3}$ & $1.8\times10^{-3}$ & $0.549$ ($0.503$) & $0.965$ & $1.091$ & $9.52$ & $10.28$ & $12.21$ \\
+$20$ & $1.5\times10^{-4}$ & $7.6\times10^{-5}$ & $0.416$ ($0.393$) & $0.998$ & $1.055$ & $11.61$ & $11.94$ & $25.41$ \\
+$20$ & $4.3\times10^{-4}$ & $2.2\times10^{-4}$ & $0.442$ ($0.422$) & $0.995$ & $1.058$ & $11.23$ & $11.56$ & $25.33$ \\
+$20$ & $1.2\times10^{-3}$ & $6.2\times10^{-4}$ & $0.485$ ($0.457$) & $0.987$ & $1.061$ & $10.63$ & $11.00$ & $25.09$ \\
+$20$ & $3.5\times10^{-3}$ & $1.7\times10^{-3}$ & $0.550$ ($0.500$) & $0.968$ & $1.064$ & $9.78$ & $10.27$ & $24.49$ \\
+\end{tabular}
+\end{ruledtabular}
+\end{table*}
+
+%=====================================================================
+\section{Details of the data analysis}
+\label{app:datadetails}
+
+\begin{table*}[htb]
+\caption{Published inputs. ``Read from figure'' means we digitized the published curve; ``quoted'' means the value is stated in the text. Crystal O is the LSCO $p=0.24$ crystal on which Ref.~\cite{Michon2023} measured both the optics and the resistivity.}
+\label{tab:inputs}
+\begin{ruledtabular}
+\begin{tabular}{p{4.6cm}p{3.4cm}p{3.0cm}p{5.4cm}}
+Quantity & Value & Source & How obtained \\ \hline
+Resistivity slope, $0$~T & $0.63~\mu\Omega$\,cm/K & Ref.~\cite{Michon2023}, Fig.~2a & Read from figure; crystal O \\
+Resistivity slope, $16$~T, $20$-$40$~K & $0.61~\mu\Omega$\,cm/K & Ref.~\cite{Michon2023} & Read from figure; crystal O \\
+Optical scattering rate at $\omega\to0$ & $\hbar/\tau\kB T\approx5$ ($4.4$-$5.9$) & Ref.~\cite{Michon2023} & Quoted; range from the figure at $100$-$300$~K; crystal O \\
+Slope of the optical rate at high $\omega$ & $0.616$-$0.635$ & Ref.~\cite{Michon2023}, Fig.~2b & Linear fits at $\hbar\omega/\kB T=20$-$80$; crystal O \\
+$B$, LSCO $p=0.24$ & $2.2\pm0.3$~mJ\,K$^{-2}$\,mol$^{-1}$ & Ref.~\cite{Girod2021} & Quoted; a different crystal \\
+$B$, Eu-LSCO $p=0.24$ & $2.63$ & Ref.~\cite{Michon2019}, Fig.~2d & Read from figure and fitted, $0.55$-$10$~K \\
+$\gamma_{b}$ of the bare band & $3.89$~mJ\,K$^{-2}$\,mol$^{-1}$ & Ref.~\cite{Michon2023} & Their tight-binding band \\
+Photoemission exponent $\beta$ & $3$-$4$ & Refs.~\cite{Reber2019,Smit2021} & Quoted; Bi-based cuprates, not LSCO \\
+Resistivity slope, LSCO $p=0.23$, $48$~T & $0.75~\mu\Omega$\,cm/K & Refs.~\cite{Cooper2009,Legros2019} & Read from figure, $1.4$-$30$~K \\
+Nd-LSCO $p=0.24$: slope, $33$~T & $\Asq=7.4\pm0.8~\Omega$/K & Refs.~\cite{Daou2009,Legros2019} & Quoted and read from figure, $1$-$27$~K \\
+Nd-LSCO $p=0.24$: ADMR rate & $\alpha=1.2\pm0.4$, $\gamma_{b}=11.0$ & Ref.~\cite{Grissonnanche2021} & Quoted, with their band; a different crystal \\
+Nd-LSCO $p=0.24$: $B$ & $2.87$ & Ref.~\cite{Michon2019}, Fig.~3d & Read from figure, $2$-$10$~K at $18$~T \\
+\end{tabular}
+\end{ruledtabular}
+\end{table*}
+
+\textit{Digitized curves.} The specific heats of Eu-LSCO and Nd-LSCO at $p=0.24$ are vector graphics in Figs.~2d and 3d of Ref.~\cite{Michon2019}, from which we extracted about $3{,}700$ points each. The reference lines of the figures come out at $4.14$ and $3.62$~mJ\,K$^{-2}$\,mol$^{-1}$, against the stated $4.2$ and $3.6$. For Eu-LSCO and Nd-LSCO respectively, fits of $C_{\rm el}/T=B\ln(T_{0}/T)$ give $B=2.63$ and $3.02$ over $0.55$-$10$~K, $2.70$ and $2.87$ over $2$-$10$~K (Nd-LSCO at $18$~T, where the Nd nuclear term is negligible), and $2.56$ and $3.72$ over $0.55$-$2$~K. For Eu-LSCO the logarithm has an r.m.s.\ residual of $0.15$~mJ\,K$^{-2}$\,mol$^{-1}$, against $0.23$ for the best power law. The excess of Nd-LSCO below $2$~K (about $1.6$, $1.1$ and $0.5$~mJ\,K$^{-2}$\,mol$^{-1}$ at $0.56$, $1.0$ and $1.7$~K) is closer to $1/T$ than to a Schottky tail. It may come from Nd moments not removed by the subtraction of the $p=0.12$ reference, or from a small doping mismatch. The resistivity of LSCO in Fig.~2a of Ref.~\cite{Michon2023} was read in the same way; the guide line of that figure comes out as $\rho=13.5+0.629T~\mu\Omega$\,cm, against the stated slope $0.63$.
+
+\textit{The transport rate.} The optical value $\alpha=5$ does not depend on the sample dimensions, while the resistivity value $\alpha=5.7$ does, through the conversion of Ref.~\cite{Michon2023} ($\alpha=5$ corresponds to $0.55~\mu\Omega$\,cm/K). The optics were measured at $50$-$300$~K and the specific heat at $0.5$-$10$~K. The resistivity slope of the same crystal at $20$-$40$~K in $16$~T is only $3\%$ smaller than at high temperature and gives $\alpha=5.5$, so the mismatch of temperature windows does not raise $Q$.
+
+\textit{Band contribution to $C/T$.} We computed $C/T$ of the non-interacting bands of Ref.~\cite{Zhong2022} ($t_{z}=0.03t_{1}$, fixed chemical potential), which reproduce how $C/T$ at $2$~K varies with doping. At $x=0.24$, where the Fermi level lies $4$~meV below the van Hove energy, the band gives $-d(C/T)/d\ln T=-0.17$ to $-0.26$~mJ\,K$^{-2}$\,mol$^{-1}$ over $1$-$10$~K: it makes $C/T$ fall on cooling. At $x=0.26$ it gives $-0.01$, and at $x=0.22$, just past the point where the Fermi surface changes topology, $+1.0$ to $+1.3$, while the measured $B$ stays flat~\cite{Girod2021}. The band of Ref.~\cite{Michon2023} gives $-0.04$ to $+0.03$. Subtracting the term at $x=0.24$ raises $B$ to about $2.4$.
+
+\textit{Band and the conformal rate.} We repeated the transport calculation of Sec.~\ref{sec:shape} with the energy-dependent density of states and transport function of the same bands. At $x=0.24$ the conformal rate at fixed coupling changes by factors $1.01$, $0.98$, $0.89$, $0.78$ and $0.72$ at $10$, $50$, $100$, $200$ and $300$~K; at $x=0.26$ by at most $1.04$; and for the band of Ref.~\cite{Michon2023} by at most $1.05$. The arctan spectrum changes by the same factor to within $1\%$, so $C_{b}\simeq3.6\beta$ is unaffected. Between $1$ and $10$~K, $\kB T\le0.9$~meV, and corrections to $b=\frac32$ are of order $(\kB T/\Delta_{\rm vH})^{2}\lesssim4\%$, with $\Delta_{\rm vH}$ the distance of the Fermi level from the van Hove point.
+
+\textit{Other bands.} At fixed measured $\alpha$ and $B$, both $Q$ and $\eta$ are proportional to $\gamma_{b}$. At filling $n=0.76$, other LSCO bands multiply them by $0.87$-$0.90$ for $t'/t=-0.12$, $1.10$-$1.12$ for $t'/t=-0.20$, $1.51$-$1.55$ for $t'/t=-0.25$, $1.60$-$1.74$ for the band of Ref.~\cite{Yoshida2006}, and $1.58$-$1.70$ for the band fitted to ADMR in Nd-LSCO~\cite{Grissonnanche2021} ($2.0$ with its interlayer hopping). If $\alpha$ is instead recomputed from each band's own Drude weight, which differs by less than $12\%$ between these bands, the factors become $0.89$, $1.10$, $1.51$, $1.74$ and $1.70$. We keep the band of Ref.~\cite{Michon2023}, which was fitted independently of this work.
+
+\textit{Parabolic band.} For a parabolic band the band mass cancels, and Eq.~(\ref{eq:Qmeas}) becomes $Q=\pi e^{2}\kB N_{A}\,n\,A_{1}/(3\hbar d\,B)$, with $n$ the number of carriers per Cu and $d=6.6$~\AA\ the layer spacing. With $n=1-p$ as in Ref.~\cite{Legros2019}, LSCO at $p=0.24$ gives $Q=6.1$-$7.0$ for the optical and resistivity slopes and $6.8$ for the low-temperature slope; LSCO at $p=0.23$ in $48$~T gives $8.9$; and Nd-LSCO at $p=0.24$ gives $4.2$-$4.5$. The parabolic band was used in the Planckian analysis of Ref.~\cite{Legros2019}; it has no van Hove point and underestimates $\gamma_{b}$, so we treat it as a lower limit.
+
+\textit{Optical estimates of $\beta$.} From the high-frequency slope, $\lambda=2\times0.625/\pi=0.40$, and the zero-frequency value gives $C_{b}=\alpha/\lambda=12.6$-$14.3$, $r=0.29$-$0.40$ and $\beta=3.6$-$4.1$. Ref.~\cite{Michon2023} quotes a zero-frequency rate of about $5$, which is $1.47$ times the conformal value $C_{b}\lambda=3.40$ at their coupling $g=0.23$, and a measured slope $1.66$ times their model's. This corresponds to $\lambda=2g=0.46$, $C_{b}=10.9$-$12.4$, $r=0.41$-$0.54$ and $\beta=3.1$-$3.5$. The main uncertainty in the high-frequency slope is the background dielectric constant $\varepsilon_{\infty}$. Below $\hbar\omega\approx10\,\kB T$ the curves at $50$-$75$~K do not collapse perfectly. We use the band of Ref.~\cite{Michon2023} but not their normalization of the spectral weight, which assumes equal logarithms in the optical mass and in $C/T$, that is, $b=1$.
+
+\textit{The fraction $\eta$.} $\eta=0.70$ ($0.62$-$0.82$) for $\lambda=0.40$ and $0.81$ ($0.72$-$0.94$) for $\lambda=0.46$. Reaching the $0.93$-$0.99$ of the Yukawa-SYK boson would need a band with $\gamma_{b}$ $1.31$-$1.40$ ($\lambda=0.40$) or $1.14$-$1.22$ ($\lambda=0.46$) times that of Ref.~\cite{Michon2023}, between the $t'/t=-0.20$ and $-0.25$ bands.
+
+\textit{Temperature dependence of the slope.} The Yukawa-SYK model predicts $n=0.956$-$0.988$ over $1$-$27$~K and $0.934$-$0.986$ over $40$-$85$~K, for $E_{L}/\gamma=1$-$10$~eV. The optical data scatter by $\pm15\%$ between $100$ and $300$~K, more than the predicted $2$-$7\%$ change, so we used the resistivity (Fig.~\ref{fig:drift}). Nd-LSCO at $33$~T over $1$-$27$~K (Ref.~\cite{Legros2019}, Fig.~1c, $3{,}246$ points) gives $n=0.955$-$0.985$ depending on the window, inside the predicted range, but its local slope is not monotonic: $0.47~\mu\Omega$\,cm/K at $12$-$27$~K, $0.50$ at $4$-$10$~K and $0.43$ below $3$~K. LSCO at $p=0.23$ and $48$~T over $1.4$-$30$~K~\cite{Cooper2009} gives $n=1.012\pm0.017$, $1.4$ standard deviations above the prediction. The zero-field LSCO crystal of the optics gives $n=1.031\pm0.002$ over $40$-$85$~K, above both the Yukawa-SYK and the conformal value; its slope rises from $0.626$ at $47$~K to $0.637~\mu\Omega$\,cm/K at $77$~K and to $0.83$ at $230$~K, as known for overdoped LSCO~\cite{Cooper2009}. Windows reaching $30$-$35$~K give $n=1.00$-$1.01$, lowered by superconducting fluctuations near $T_{c}$. Magnetoresistance in a field~\cite{GiraldoGallo2018}, superconducting fluctuations and the superlinear term each enter at the $1$-$5\%$ level, the same size as the predicted effect.
+
+\begin{figure}[htb]
+\includegraphics[width=0.48\textwidth]{figS_drift.pdf}
+\caption{Local slope of the resistivity, $d\rho/dT$, from published data. (a)~Nd-LSCO at $p=0.24$ and $33$~T (dots), and LSCO at $p=0.23$ and $48$~T (squares, scaled to the same mean). (b)~LSCO at $p=0.24$, the crystal used for the optics, at $0$ and $16$~T. In the Yukawa-SYK model the slope rises on cooling by $3$-$17\%$ per decade of temperature; a bath with dynamics of its own gives a constant slope.}
+\label{fig:drift}
+\end{figure}
+
+\textit{High-energy photoemission rate.} For underdoped (Pb,Bi)$_{2}$Sr$_{2}$CuO$_{6+\delta}$ ($T_{c}=32$~K), Fig.~1a of Ref.~\cite{Smit2021} shows momentum-distribution widths at $8$ and $205$~K. At $150$-$195$~meV, above the $70$~meV kink, the change of width divided by $\kB\Delta T$ and by the energy slope is $0.70\pm0.13$, and the change at the Fermi level gives $\beta=3.16$. The fixed spectra $\tanh x$ and $\min(1,x)$ predict $1.6$ and $2.0$, and $1-e^{-x}$ predicts $1.0$. The Yukawa-SYK boson at $r=0.6$ predicts $0.72$, but with $\beta=2.88$, about $10\%$ below the measured value. This sample is not at $p^{*}$ and its $8$~K curve is superconducting, so this is only a first look.
+
+\textit{Nd-LSCO.} The ADMR fit~\cite{Grissonnanche2021} gives an isotropic $T$-linear rate $\alpha=1.2\pm0.4$ with its own band ($\gamma_{b}=11.0$~mJ\,K$^{-2}$\,mol$^{-1}$), and with $B=2.87$, $Q=4.6\pm1.6$. Inserted into the zero-field transport equation, the same scattering gives $\Asq=4.2~\Omega$/K, against $7.4\pm0.8~\Omega$/K measured on another crystal~\cite{Daou2009,Legros2019}, which gives $Q=8.3\pm1.4$. Ref.~\cite{Grissonnanche2021} matched its computed resistivity at $33$~T to the data with a factor of $0.8$, and the geometric factors of these small crystals are each uncertain by tens of percent.
+
+\textit{Doping dependence.} Legros et al.\ give low-temperature resistivity slopes for LSCO at $p=0.21$, $0.23$ and $0.26$~\cite{Cooper2009,Legros2019}, and Girod et al.\ measured $B$ at $p=0.22$, $0.24$ and $0.25$~\cite{Girod2021}. Only $p=0.24$ has both; at the other dopings we use the mean measured value, $B=2.1\pm0.3$~mJ\,K$^{-2}$\,mol$^{-1}$. $Q$ falls with doping, from $12$ at $p=0.21$ to $6.1$ at $p=0.26$ with the parabolic band, and from $19$ to $8.5$ with the band of Ref.~\cite{Michon2023} [Fig.~\ref{fig:doping}(a)]. This follows the resistivity slope, since $B$ is nearly constant. Part of the trend comes from the band: with the band of Ref.~\cite{Yoshida2006}, which approaches the van Hove point at higher doping, $Q$ falls only from $24$ to $18$. The rest means that the bath is slower, or $\eta$ larger, at lower doping. $Q$ stays above $4.91$ at every doping and for every band; the weakest point is the parabolic value at $p=0.26$, $6.1\pm1.2$, where $B$ has not been measured. At $p=0.21$ the tight-binding value $Q=19\pm3$ would require $\beta\gtrsim5$, slower than any bath we solved, unless $B$ at that doping is larger than assumed; this is the doping that most needs its own specific-heat measurement.
+
+\textit{The Planckian coefficient.} The same numbers give $\alpha^{*}$ of Ref.~\cite{Legros2019} through Eq.~(\ref{eq:alphastar}). For LSCO at $p=0.24$ and $0.26$ it rises from $0.6$-$0.85$ at $0.5$~K to $1.1$-$1.8$ at $30$~K [Fig.~\ref{fig:doping}(b)]. The values quoted in Ref.~\cite{Legros2019}, $0.9\pm0.3$ for LSCO at $p=0.26$ and $0.7\pm0.4$ for Nd-LSCO at $p=0.24$, lie on these curves. For LSCO at $p=0.26$, $\alpha^{*}=0.9\pm0.3$ with $m^{*}=9.8\,m_{0}$, i.e.\ $\gamma\approx13.8$~mJ\,K$^{-2}$\,mol$^{-1}$, and $B\approx2.1$~\cite{Girod2021} give $Q\approx6$ through Eq.~(\ref{eq:alphastar}). This is a consistency check rather than a test, since Eq.~(\ref{eq:alphastar}) holds by construction. It shows that $\alpha^{*}\approx1$ depends on the temperature at which the mass is read, while $Q$ does not.
+
+\begin{figure}[htb]
+\includegraphics[width=0.48\textwidth]{fig_doping_alphastar.pdf}
+\caption{(a) $Q=\alpha\gamma_{b}/B$ for LSCO at $p=0.21$-$0.26$, from low-temperature resistivity slopes~\cite{Cooper2009,Legros2019,Michon2023} and the $B$ of Ref.~\cite{Girod2021}. Circles: parabolic band; squares: band of Ref.~\cite{Michon2023} (offset horizontally for clarity). Filled: $B$ measured at that doping; open: $B=2.1\pm0.3$~mJ\,K$^{-2}$\,mol$^{-1}$ assumed. Dashed: $Q_{\rm conf}=4.91$. (b) Planckian coefficient $\alpha^{*}(T)=QB/\gamma(T)$ [Eq.~(\ref{eq:alphastar})] with the parabolic band, for LSCO (bands, with $\gamma(T)=B\ln(T_{0}/T)$ and $B\ln T_{0}=16$-$19$~mJ\,K$^{-2}$\,mol$^{-1}$) and for Nd-LSCO (dash-dotted, measured $C/T$ at $0.5$-$10$~K). An overall uncertainty of $\pm18\%$ from $Q$ is not shown. Open symbols: values quoted in Ref.~\cite{Legros2019}, placed at the temperatures where their mass is reached.}
+\label{fig:doping}
+\end{figure}
+
+\textit{Other materials.} For Sr$_{3}$Ru$_{2}$O$_{7}$, if the renormalization is local, the band product $\omega_{p}^{2}\gamma$ follows from the pockets and masses of Ref.~\cite{Tamai2008}, which reproduce $\gamma=127$~mJ\,K$^{-2}$\,mol-Ru$^{-1}$. With the slope at $7.9$~T~\cite{Bruin2013} and $B$ from Ref.~\cite{Rost2011}, $Q=4.7$ ($3.7$-$6.1$). Quantum-oscillation masses~\cite{Mercure2010} change by at most $4\,m_{e}$ toward the critical field while $\gamma$ rises two- to threefold, so they account for at most about $60\%$ of the rise. A measured $\beta$ of $2.0$, $3.2$ or $1.3$ would correspond to the conformal bath ($\eta\approx\frac23$), a Yukawa-SYK boson with additional damping ($\eta\approx0.4$), or a fast boson ($r\approx2$). For heavy fermions we obtain $Q$ from the slope, $B$ and a carrier density $n$: CeCoIn$_{5}$ $0.35$ ($0.18$-$1.17$, $n=10$-$12.5$~nm$^{-3}$), YbRh$_{2}$Si$_{2}$ $0.43$ ($0.17$-$1.09$, $n=5$-$20$~nm$^{-3}$), CeCu$_{5.9}$Au$_{0.1}$ $1.8$ ($0.4$-$3.6$; Ce density assumed, because the Hall coefficient does not saturate) and Ce$_{3}$Pd$_{20}$Si$_{6}$ $0.22$-$0.32$~\cite{TaupinPaschen2022,Custers2003,Bianchi2003,Lohneysen2007}. For $C_{b}$ between $7.37$ and $12.5$ the central values give $\eta\approx0.02$-$0.25$, and the upper ends reach $\eta\approx0.5$ for CeCu$_{5.9}$Au$_{0.1}$. For CeCoIn$_{5}$, terahertz data~\cite{Pracht2026} with $B$ at $5$~T and $\gamma_{b}=3.3$~mJ\,K$^{-2}$\,mol$^{-1}$ give $b\approx17$ ($13$-$29$), but $2$-$7$ under other input choices; a measurement of $\gamma$ in LaCoIn$_{5}$ would fix it.
+
+%=====================================================================
+\section{Baths outside the class}
+\label{app:outside}
+
+Our analysis assumes a local bath with a spectrum that is flat above $\kB T$ and a relaxation rate proportional to $T$. This appendix checks which other baths the two measured laws already exclude.
+
+\textit{The spectrum must be flat above $\kB T$.} Suppose instead that it grows as $\Omega^{s}$. The scattering rate at the Fermi level then grows as $T^{1+s}$, and the specific heat as $C/T\propto T^{s}$. A $T$-linear resistivity and a logarithmic $C/T$ both require $s=0$. For a critical mode with dispersion $\omega\propto q^{z}$ in $d$ dimensions, $s=d/z-1$, so $z=2$ requires $d=2$: the critical fluctuations must be two-dimensional (Fig.~\ref{fig:exponents}a). Three-dimensional examples indeed show $C/T=\gamma_{0}-a\sqrt{T}$ and $\rho\propto T^{3/2}$~\cite{Lohneysen2007}. Modes on fractals~\cite{AlexanderOrbach1982} or vibrations of a membrane~\cite{NelsonPeliti1987} give $s\neq0$.
+
+\textit{The relaxation rate must be proportional to $T$.} A bath that relaxes at a fixed rate behaves as a Fermi liquid below that rate. A bath with a fixed lowest frequency gives $\rho\propto T\ln T$ rather than $\rho\propto T$ (Fig.~\ref{fig:exponents}b). Two-level systems with a flat distribution of splittings scatter electrons with exactly the conformal spectrum, but their own specific heat is $C\propto T$, with no logarithm.
+
+\textit{Familiar excitations in the cuprates.} Several fail one of these conditions or the measured $\beta$. Phonons are not critical at $p^{*}$. Charge-order fluctuations scatter strongly only at hot spots, and their measured relaxation rate, $0.65$-$0.9\,\kB T$ in YBa$_{2}$Cu$_{3}$O$_{7-\delta}$-family films~\cite{Arpaia2019,Arpaia2023}, is faster than the $0.3$-$0.55\,\kB T$ we infer for LSCO. Spin fluctuations relax at $2.9\,\kB T$~\cite{Radaelli2026}, which would give $\beta\approx1$ and $R_{\rm opt}\approx2.3$, far below the measured $8.0$-$9.1$. Superconducting pair fluctuations cannot be the main bath, because the $T$-linear resistivity persists from about $1$ to $300$~K, and heavy fermions such as YbRh$_{2}$Si$_{2}$ show the same behavior far above $T_{c}$; a smaller share, up to about $30\%$, is not excluded. Within the large-$N$ family of couplings $(\psi^{\dagger}\psi)^{n}\phi^{m}$, only $n=m=1$ gives a $T$-linear rate in two dimensions~\cite{SinWang2025}. The same ratio $Q$ applies when the coupling to a bath can be tuned externally: in magic-angle twisted trilayer graphene a displacement field transfers Planckian dissipation from the flat bands to the Dirac carriers, and for a bath with dynamics of its own the transferred dissipation comes with exactly twice the entropy per unit of transferred coupling~\cite{SkrgicStojkovic2026MATTG}.
+
+\begin{figure}[htb]
+\includegraphics[width=0.48\textwidth]{figS_exponents.pdf}
+\caption{(a)~A local bath with spectrum $\propto\Omega^{s}$ gives $C/T\propto T^{s}$ and $\rho\propto T^{1+s}$. Points: modes on a fractal ($d_{s}=4/3$), in fractional dimensions $d=1.8$ and $2.2$, a vibrating membrane, a long-range interaction ($\sigma=1.5$), and a three-dimensional critical mode; only $d=2$ with $z=2$ gives a $T$-linear resistivity. (b)~Logarithmic slope of the scattering rate for a bath with a flat spectrum above a fixed lowest frequency (in units of the cutoff): it stays above $1$. A bath whose lowest frequency scales with $T$ gives exactly $1$.}
+\label{fig:exponents}
+\end{figure}
+
+\end{widetext}
+\end{document}

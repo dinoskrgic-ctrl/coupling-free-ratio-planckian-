@@ -1,0 +1,32 @@
+C_b,eff = alpha_eff/lambda; flat-band values: conformal 7.370, arctan(r=0.45) 11.84
+Zhong x=0.24 (tz=0.03t1)
+    T= 10K conf  7.47 (1.014)  arc 11.97 (1.011)
+    T= 50K conf  7.25 (0.983)  arc 11.72 (0.990)
+    T=100K conf  6.57 (0.891)  arc 10.68 (0.902)
+    T=200K conf  5.77 (0.783)  arc  9.40 (0.794)
+    T=300K conf  5.28 (0.716)  arc  8.62 (0.728)
+Zhong x=0.22 (tz=0.03t1)
+    T= 10K conf  6.74 (0.915)  arc 10.91 (0.921)
+    T= 50K conf  5.43 (0.737)  arc  8.83 (0.746)
+    T=100K conf  4.82 (0.654)  arc  7.85 (0.663)
+    T=200K conf  4.20 (0.570)  arc  6.85 (0.579)
+    T=300K conf  3.84 (0.521)  arc  6.27 (0.530)
+Zhong x=0.26 (tz=0.03t1)
+    T= 10K conf  7.38 (1.002)  arc 11.85 (1.001)
+    T= 50K conf  7.66 (1.039)  arc 12.23 (1.033)
+    T=100K conf  7.50 (1.018)  arc 12.08 (1.021)
+    T=200K conf  6.83 (0.927)  arc 11.10 (0.938)
+    T=300K conf  6.31 (0.856)  arc 10.29 (0.869)
+Michon x=0.24, tz=0.03t
+    T= 10K conf  7.39 (1.003)  arc 11.88 (1.003)
+    T= 50K conf  7.42 (1.007)  arc 11.91 (1.006)
+    T=100K conf  7.52 (1.020)  arc 12.04 (1.017)
+    T=200K conf  7.72 (1.047)  arc 12.34 (1.042)
+    T=300K conf  7.68 (1.041)  arc 12.33 (1.041)
+
+Numerical baseline (flat N, flat Phi) -> divide the ratios above by these:
+   T= 10K conf 1.000  arc 1.000
+   T= 50K conf 1.000  arc 1.000
+   T=100K conf 1.000  arc 1.000
+   T=200K conf 1.000  arc 1.000
+   T=300K conf 1.000  arc 1.000

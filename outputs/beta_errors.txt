@@ -1,0 +1,16 @@
+alpha=4.4 lambda=0.40: C_b=11.00 R_opt= 7.00 (conf 4.69) r=0.525 beta=3.10 slower than conformal by 2.10x
+alpha=4.4 lambda=0.43: C_b=10.23 R_opt= 6.51 (conf 4.69) r=0.606 beta=2.87 slower than conformal by 1.82x
+alpha=4.4 lambda=0.46: C_b= 9.57 R_opt= 6.09 (conf 4.69) r=0.690 beta=2.67 slower than conformal by 1.60x
+alpha=5.0 lambda=0.40: C_b=12.50 R_opt= 7.96 (conf 4.69) r=0.400 beta=3.55 slower than conformal by 2.76x
+alpha=5.0 lambda=0.43: C_b=11.63 R_opt= 7.40 (conf 4.69) r=0.468 beta=3.29 slower than conformal by 2.36x
+alpha=5.0 lambda=0.46: C_b=10.87 R_opt= 6.92 (conf 4.69) r=0.538 beta=3.06 slower than conformal by 2.05x
+alpha=5.5 lambda=0.40: C_b=13.75 R_opt= 8.75 (conf 4.69) r=0.320 beta=3.93 slower than conformal by 3.44x
+alpha=5.5 lambda=0.43: C_b=12.79 R_opt= 8.14 (conf 4.69) r=0.379 beta=3.64 slower than conformal by 2.91x
+alpha=5.5 lambda=0.46: C_b=11.96 R_opt= 7.61 (conf 4.69) r=0.441 beta=3.38 slower than conformal by 2.51x
+alpha=5.7 lambda=0.40: C_b=14.25 R_opt= 9.07 (conf 4.69) r=0.294 beta=4.08 slower than conformal by 3.76x
+alpha=5.7 lambda=0.43: C_b=13.26 R_opt= 8.44 (conf 4.69) r=0.349 beta=3.78 slower than conformal by 3.16x
+alpha=5.7 lambda=0.46: C_b=12.39 R_opt= 7.89 (conf 4.69) r=0.407 beta=3.52 slower than conformal by 2.71x
+alpha=5.9 lambda=0.40: C_b=14.75 R_opt= 9.39 (conf 4.69) r=0.270 beta=4.23 slower than conformal by 4.10x
+alpha=5.9 lambda=0.43: C_b=13.72 R_opt= 8.74 (conf 4.69) r=0.322 beta=3.92 slower than conformal by 3.43x
+alpha=5.9 lambda=0.46: C_b=12.83 R_opt= 8.17 (conf 4.69) r=0.377 beta=3.65 slower than conformal by 2.93x
+FULL ENVELOPE: C_b 9.6-14.8, beta 2.67-4.23, relaxation 1.104/r = 1.60-4.10x
